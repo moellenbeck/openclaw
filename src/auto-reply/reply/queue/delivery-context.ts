@@ -360,6 +360,7 @@ function collectReplyDisposition(
       },
       {
         ownsCompletion: deliver?.ownsCompletion,
+        onPartialReply: deliver?.onPartialReply,
         onYielded: deliver?.onYielded
           ? (runId: string) =>
               Promise.all(

@@ -4,8 +4,24 @@ export function createTerminalStoreFixture() {
   type Store = ConstructorParameters<typeof A2aTaskStore>[0];
   type Value = Parameters<Store["register"]>[1];
   const rows = new Map<string, { key: string; value: Value; createdAt: number }>();
+  type Active = ConstructorParameters<typeof A2aTaskStore>[1];
+  type ActiveValue = Parameters<Active["register"]>[1];
+  const activeRows = new Map<string, { key: string; value: ActiveValue; createdAt: number }>();
+  const active = {
+    rows: activeRows,
+    async entries() {
+      return structuredClone([...activeRows.values()]);
+    },
+    async register(key: string, value: ActiveValue) {
+      activeRows.set(key, { key, value: structuredClone(value), createdAt: Date.now() });
+    },
+    async delete(key: string) {
+      return activeRows.delete(key);
+    },
+  } satisfies Active & { rows: typeof activeRows };
   return {
     rows,
+    active,
     async entries() {
       return structuredClone([...rows.values()]);
     },
@@ -15,5 +31,5 @@ export function createTerminalStoreFixture() {
         rows.delete([...rows.keys()].toSorted()[0]!);
       }
     },
-  } satisfies Store & { rows: typeof rows };
+  } satisfies Store & { rows: typeof rows; active: typeof active };
 }

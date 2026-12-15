@@ -119,6 +119,7 @@ export type QueuedFollowupReplyDelivery = ((
   batch: QueuedFollowupReplyBatch,
 ) => Promise<void> | void) & {
   ownsCompletion?: (originatingChannel: string | undefined) => boolean;
+  onPartialReply?: GetReplyOptions["onPartialReply"];
   onYielded?: (runId: string) => void;
   createSourceRetry?: () => QueuedFollowupReplyDelivery;
 };

@@ -2,6 +2,43 @@ import { createPluginStateKeyedStoreV2ForTests } from "openclaw/plugin-sdk/plugi
 import { createOpenClawTestState } from "openclaw/plugin-sdk/test-state";
 import { expect, it, vi } from "vitest";
 import { A2aTaskStore } from "./task-store.js";
+import { createTerminalStoreFixture } from "./task-store.test-support.js";
+
+it("rejects new admissions at capacity without evicting an unfinished task", async () => {
+  const state = await createOpenClawTestState({ label: "a2a-active-capacity" });
+  try {
+    type Active = Parameters<ConstructorParameters<typeof A2aTaskStore>[1]["register"]>[1];
+    const active = createPluginStateKeyedStoreV2ForTests<Active>(
+      "a2a",
+      {
+        namespace: "a2a-active-capacity",
+        maxEntries: 2,
+        overflowPolicy: "reject-new",
+        env: state.env,
+      },
+      { assertCurrent() {} },
+    );
+    const durable = createTerminalStoreFixture();
+    const store = new A2aTaskStore(durable, active);
+    const first = await store.create("ctx", "alice", "first");
+    const second = await store.create("ctx", "alice", "second");
+    await expect(store.create("ctx", "alice", "third")).rejects.toMatchObject({
+      code: "PLUGIN_STATE_LIMIT_EXCEEDED",
+    });
+    expect((await active.entries()).map((entry) => entry.key).toSorted()).toEqual(
+      [first.id, second.id].toSorted(),
+    );
+    await store.complete(first.id, "done");
+    const third = await store.create("ctx", "alice", "third");
+    const reopened = new A2aTaskStore(durable, active);
+    await reopened.restore();
+    expect((await reopened.create("ctx", "alice", "second")).id).toBe(second.id);
+    expect((await reopened.create("ctx", "alice", "third")).id).toBe(third.id);
+    expect(reopened.get(second.id, "alice")?.status.state).toBe("TASK_STATE_FAILED");
+  } finally {
+    await state.cleanup();
+  }
+});
 
 it("settles a definite production storage-limit rejection without retaining a false success", async () => {
   const state = await createOpenClawTestState({ label: "a2a-terminal-storage-limit" });
@@ -16,9 +53,20 @@ it("settles a definite production storage-limit rejection without retaining a fa
       },
       { assertCurrent() {} },
     );
+    type Active = Parameters<ConstructorParameters<typeof A2aTaskStore>[1]["register"]>[1];
+    const active = createPluginStateKeyedStoreV2ForTests<Active>(
+      "a2a",
+      {
+        namespace: "a2a-active-default",
+        maxEntries: 500,
+        overflowPolicy: "reject-new",
+        env: state.env,
+      },
+      { assertCurrent() {} },
+    );
     const register = vi.spyOn(durable, "register");
-    const store = new A2aTaskStore(durable);
-    const task = store.create("ctx", "alice", "m".repeat(800_000));
+    const store = new A2aTaskStore(durable, active);
+    const task = await store.create("ctx", "alice", "m".repeat(800_000));
     store.start(task.id);
     const waiting = store.wait(task, 0);
     const settled = vi.fn();
@@ -33,7 +81,7 @@ it("settles a definite production storage-limit rejection without retaining a fa
         message: {
           parts: [
             {
-              text: "A2A terminal result could not be stored; it will not survive a Gateway restart (PLUGIN_STATE_LIMIT_EXCEEDED)",
+              text: "A2A terminal result could not be stored; task identity is retained for recovery (PLUGIN_STATE_LIMIT_EXCEEDED)",
             },
           ],
         },
@@ -46,6 +94,12 @@ it("settles a definite production storage-limit rejection without retaining a fa
     await expect(store.stop()).resolves.toBeUndefined();
     expect(register).toHaveBeenCalledOnce();
     expect(await durable.entries()).toEqual([]);
+    expect(await active.entries()).toHaveLength(1);
+    const reopened = new A2aTaskStore(durable, active);
+    await reopened.restore();
+    expect(reopened.get(task.id, "alice")?.status.state).toBe("TASK_STATE_FAILED");
+    expect((await reopened.create("ctx", "alice", "m".repeat(800_000))).id).toBe(task.id);
+    expect(await active.entries()).toEqual([]);
   } finally {
     await state.cleanup();
   }

@@ -42,7 +42,7 @@ type AgentHarnessQuestionPromptPayload = {
   presentation?: MessagePresentation;
   presentationTextMode?: "fallback";
   channelData: {
-    askUser: { questionId: string; optionValues?: string[] };
+    askUser: { questionId: string; kind: "input" | "secret"; optionValues?: string[] };
   };
 };
 
@@ -205,7 +205,11 @@ export function buildAgentHarnessQuestionPromptPayload(params: {
     text: `${prompt}\n\n${questionReplyGuidance(params.questions)}`,
     ...(presentation ? { presentation, presentationTextMode: "fallback" as const } : {}),
     channelData: {
-      askUser: { questionId: params.questionId, ...(optionValues ? { optionValues } : {}) },
+      askUser: {
+        questionId: params.questionId,
+        kind: params.questions.some((entry) => entry.isSecret) ? "secret" : "input",
+        ...(optionValues ? { optionValues } : {}),
+      },
     },
   });
 }

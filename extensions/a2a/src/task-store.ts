@@ -4,7 +4,14 @@ import type { PluginStateKeyedStore } from "openclaw/plugin-sdk/plugin-state-run
 import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
 import { truncateUtf16Safe } from "openclaw/plugin-sdk/text-utility-runtime";
 import { raceWithTimeout } from "openclaw/plugin-sdk/time-runtime";
-import type { A2aMessageRecord, A2aTaskRecord } from "./protocol.js";
+import { createA2aPageToken, readA2aPageToken } from "./pagination.js";
+import {
+  A2aProtocolError,
+  type A2aListTasksParams,
+  type A2aMessageRecord,
+  type A2aTaskRecord,
+  type A2aFilePart,
+} from "./protocol.js";
 
 const A2A_TERMINAL_MAX_TASKS = 500;
 const A2A_TERMINAL_RETENTION_MS = 24 * 60 * 60 * 1000;
@@ -14,10 +21,24 @@ type StoredTerminalTask = {
   task: A2aTaskRecord;
   ownerPeer: string;
   messageKey: string;
+  continuationMessageKeys?: string[];
   finishedAt: number;
 };
 
 type TerminalStore = Pick<PluginStateKeyedStore<StoredTerminalTask, 2>, "entries" | "register">;
+type StoredActiveTask = Omit<StoredTerminalTask, "finishedAt">;
+type ActiveStore = Pick<
+  PluginStateKeyedStore<StoredActiveTask, 2>,
+  "entries" | "register" | "delete"
+>;
+
+export function openActiveStore(runtime: PluginRuntime, accountId: string): ActiveStore {
+  return runtime.state.openKeyedStoreV2<StoredActiveTask>({
+    namespace: `a2a-active-${accountId}`,
+    maxEntries: 500,
+    overflowPolicy: "reject-new",
+  });
+}
 
 export function openTerminalStore(runtime: PluginRuntime, accountId: string): TerminalStore {
   return runtime.state.openKeyedStoreV2<StoredTerminalTask>({
@@ -28,14 +49,25 @@ export function openTerminalStore(runtime: PluginRuntime, accountId: string): Te
 }
 
 type A2aTaskWaiter = (task: A2aTaskRecord) => void;
+type A2aTaskCancellation = {
+  settled: Promise<A2aTaskRecord>;
+  outcome?: A2aTaskRecord;
+};
 
-function isTerminalTask(task: A2aTaskRecord): boolean {
+export function isTerminalTask(task: A2aTaskRecord): boolean {
   return [
     "TASK_STATE_COMPLETED",
     "TASK_STATE_FAILED",
     "TASK_STATE_CANCELED",
     "TASK_STATE_REJECTED",
   ].includes(task.status.state);
+}
+
+export function isInterruptedTask(task: A2aTaskRecord): boolean {
+  return (
+    task.status.state === "TASK_STATE_INPUT_REQUIRED" ||
+    task.status.state === "TASK_STATE_AUTH_REQUIRED"
+  );
 }
 
 function createStatusMessage(contextId: string, text: string): A2aMessageRecord {
@@ -53,13 +85,26 @@ export class A2aTaskStore {
   readonly #messageTasks = new Map<string, A2aTaskRecord>();
   readonly #taskMessageKeys = new Map<string, string>();
   readonly #terminalTasks = new Map<string, number>();
+  readonly #observers = new Map<string, Set<() => void>>();
+  readonly #previews = new Map<string, string>();
   readonly #waiters = new Map<string, Set<A2aTaskWaiter>>();
 
   readonly #writes = new Map<string, Promise<A2aTaskRecord | undefined>>();
+  readonly #admissions = new Map<string, Promise<A2aTaskRecord>>();
+  readonly #continuations = new Map<string, Promise<A2aTaskRecord>>();
+  readonly #continuationMessageKeys = new Map<string, string[]>();
+  readonly #identityWrites = new Map<string, Promise<void>>();
+  readonly #answeringTasks = new Set<string>();
+  readonly #cancelHandlers = new Map<string, () => Promise<void>>();
+  readonly #cancellations = new Map<string, A2aTaskCancellation>();
 
   #lastFinishKey = 0;
+  #stopped = false;
 
-  constructor(private readonly terminalStore: TerminalStore) {}
+  constructor(
+    private readonly terminalStore: TerminalStore,
+    private readonly activeStore: ActiveStore,
+  ) {}
 
   async restore(): Promise<void> {
     const entries = await this.terminalStore.entries();
@@ -75,16 +120,56 @@ export class A2aTaskStore {
       }
       this.#tasks.set(task.id, task);
       this.#taskOwners.set(task.id, ownerPeer);
-      this.#messageTasks.set(messageKey, task);
+      this.#restoreMessageKeys(task, messageKey, value.continuationMessageKeys);
       this.#taskMessageKeys.set(task.id, messageKey);
       this.#terminalTasks.set(task.id, finishedAt);
     }
     this.#pruneTerminalTasks();
+    for (const { key, value } of await this.activeStore.entries()) {
+      const { task, ownerPeer, messageKey } = value;
+      if (
+        key !== task.id ||
+        task.status.state !== "TASK_STATE_SUBMITTED" ||
+        typeof task.contextId !== "string" ||
+        typeof ownerPeer !== "string" ||
+        typeof messageKey !== "string"
+      ) {
+        throw new Error("Invalid persisted A2A active task");
+      }
+      if (this.#tasks.has(task.id)) {
+        if (
+          this.#taskOwners.get(task.id) !== ownerPeer ||
+          this.#taskMessageKeys.get(task.id) !== messageKey
+        ) {
+          throw new Error("Conflicting persisted A2A task ownership");
+        }
+        await this.activeStore.delete(task.id);
+        continue;
+      }
+      if (this.#messageTasks.has(messageKey)) {
+        throw new Error("Conflicting persisted A2A message identity");
+      }
+      this.#tasks.set(task.id, task);
+      this.#taskOwners.set(task.id, ownerPeer);
+      this.#restoreMessageKeys(task, messageKey, value.continuationMessageKeys);
+      this.#taskMessageKeys.set(task.id, messageKey);
+      await this.fail(
+        task.id,
+        "Gateway stopped before task completion; execution outcome may be unknown. The task was not automatically retried. Reconcile any tool effects before starting new work.",
+      );
+    }
   }
 
-  create(contextId: string, ownerPeer: string, messageId: string): A2aTaskRecord {
+  async create(contextId: string, ownerPeer: string, messageId: string): Promise<A2aTaskRecord> {
+    if (this.#stopped) {
+      throw new Error("A2A task store is stopped");
+    }
     this.#pruneTerminalTasks();
     const messageKey = JSON.stringify([ownerPeer, messageId]);
+    const admission = this.#admissions.get(messageKey);
+    if (admission) {
+      return admission;
+    }
     const existing = this.#messageTasks.get(messageKey);
     if (existing) {
       return existing;
@@ -100,7 +185,161 @@ export class A2aTaskStore {
     this.#taskOwners.set(task.id, ownerPeer);
     this.#messageTasks.set(messageKey, task);
     this.#taskMessageKeys.set(task.id, messageKey);
-    return task;
+    const write = Promise.resolve().then(async () => {
+      try {
+        await this.activeStore.register(task.id, {
+          task: structuredClone(task),
+          ownerPeer,
+          messageKey,
+        });
+      } catch (error) {
+        if (
+          error instanceof Error &&
+          "code" in error &&
+          (error.code === "PLUGIN_STATE_LIMIT_EXCEEDED" ||
+            error.code === "PLUGIN_STATE_INVALID_INPUT")
+        ) {
+          this.#tasks.delete(task.id);
+          this.#taskOwners.delete(task.id);
+          this.#messageTasks.delete(messageKey);
+          this.#taskMessageKeys.delete(task.id);
+          this.#admissions.delete(messageKey);
+        }
+        throw error;
+      }
+      return task;
+    });
+    this.#admissions.set(messageKey, write);
+    return write;
+  }
+
+  async continue(
+    taskId: string,
+    ownerPeer: string,
+    messageId: string,
+    answer: (questionId: string) => Promise<void>,
+  ): Promise<A2aTaskRecord> {
+    const task = this.get(taskId, ownerPeer);
+    if (!task) {
+      throw new A2aProtocolError(-32001, "Task not found");
+    }
+    const key = JSON.stringify([ownerPeer, messageId]);
+    const existing = this.#messageTasks.get(key);
+    if (existing && existing !== task) {
+      throw new A2aProtocolError(-32602, "Message ID is already bound to another task");
+    }
+    const pending = this.#continuations.get(key);
+    if (pending) {
+      return pending;
+    }
+    if (existing) {
+      return task;
+    }
+    if (
+      this.#stopped ||
+      task.status.state !== "TASK_STATE_INPUT_REQUIRED" ||
+      this.#writes.has(taskId) ||
+      this.#answeringTasks.has(taskId) ||
+      this.#cancellations.has(taskId)
+    ) {
+      throw new A2aProtocolError(
+        -32004,
+        "Task is not accepting an answer; read its current status",
+      );
+    }
+    const questionId = task.status.message?.messageId;
+    if (!questionId) {
+      throw new A2aProtocolError(-32004, "Task has no answerable question");
+    }
+    const keys = this.#continuationMessageKeys.get(taskId) ?? [];
+    keys.push(key);
+    this.#continuationMessageKeys.set(taskId, keys);
+    this.#messageTasks.set(key, task);
+    this.#answeringTasks.add(taskId);
+    const write = Promise.resolve().then(async () => {
+      try {
+        await this.activeStore.register(taskId, {
+          task: {
+            id: task.id,
+            contextId: task.contextId,
+            status: { state: "TASK_STATE_SUBMITTED", timestamp: task.status.timestamp },
+            history: [],
+            artifacts: [],
+          },
+          ownerPeer,
+          messageKey: this.#taskMessageKeys.get(taskId)!,
+          continuationMessageKeys: [...keys],
+        });
+      } catch (error) {
+        if (this.#isDefiniteStateFailure(error)) {
+          keys.splice(keys.indexOf(key), 1);
+          this.#messageTasks.delete(key);
+          this.#continuations.delete(key);
+        }
+        throw error;
+      }
+    });
+    this.#identityWrites.set(
+      taskId,
+      write.catch((error: unknown) => {
+        if (!this.#isDefiniteStateFailure(error)) {
+          throw error;
+        }
+      }),
+    );
+    void this.#identityWrites.get(taskId)!.catch(() => undefined);
+    const continuation = write
+      .then(async () => {
+        if (
+          this.#stopped ||
+          this.#writes.has(taskId) ||
+          this.#cancellations.has(taskId) ||
+          task.status.state !== "TASK_STATE_INPUT_REQUIRED" ||
+          task.status.message?.messageId !== questionId
+        ) {
+          throw new A2aProtocolError(-32004, "Task question is no longer current");
+        }
+        await answer(questionId);
+        return task;
+      })
+      .finally(() => {
+        this.#answeringTasks.delete(taskId);
+      });
+    this.#continuations.set(key, continuation);
+    return continuation;
+  }
+
+  #isDefiniteStateFailure(error: unknown): boolean {
+    return (
+      error instanceof Error &&
+      "code" in error &&
+      (error.code === "PLUGIN_STATE_LIMIT_EXCEEDED" || error.code === "PLUGIN_STATE_INVALID_INPUT")
+    );
+  }
+
+  #restoreMessageKeys(
+    task: A2aTaskRecord,
+    messageKey: string,
+    continuationKeys: string[] = [],
+  ): void {
+    if (
+      !Array.isArray(continuationKeys) ||
+      continuationKeys.some((key) => typeof key !== "string")
+    ) {
+      throw new Error("Invalid persisted A2A continuation identity");
+    }
+    for (const key of [messageKey, ...continuationKeys]) {
+      if (this.#messageTasks.has(key) && this.#messageTasks.get(key)?.id !== task.id) {
+        throw new Error("Conflicting persisted A2A message identity");
+      }
+      this.#messageTasks.set(key, task);
+    }
+    this.#continuationMessageKeys.set(task.id, continuationKeys);
+  }
+
+  getByMessage(ownerPeer: string, messageId: string): A2aTaskRecord | undefined {
+    this.#pruneTerminalTasks();
+    return this.#messageTasks.get(JSON.stringify([ownerPeer, messageId]));
   }
 
   get(taskId: string, ownerPeer: string): A2aTaskRecord | undefined {
@@ -111,28 +350,242 @@ export class A2aTaskStore {
     return this.#tasks.get(taskId);
   }
 
+  list(ownerPeer: string, params: A2aListTasksParams) {
+    this.#pruneTerminalTasks();
+    const status = params.status === "TASK_STATE_UNSPECIFIED" ? undefined : params.status;
+    const minimumTimestamp = params.statusTimestampAfter
+      ? Date.parse(params.statusTimestampAfter)
+      : undefined;
+    const scope = JSON.stringify([
+      ownerPeer,
+      params.contextId || null,
+      status ?? null,
+      minimumTimestamp ?? null,
+    ]);
+    const after = readA2aPageToken(params.pageToken, scope);
+    const matching = [...this.#tasks.values()]
+      .filter(
+        (task) =>
+          this.#taskOwners.get(task.id) === ownerPeer &&
+          (!params.contextId || task.contextId === params.contextId) &&
+          (!status || task.status.state === status) &&
+          (minimumTimestamp === undefined || Date.parse(task.status.timestamp) >= minimumTimestamp),
+      )
+      .map((task) => ({ task, key: `${new Date(task.status.timestamp).toISOString()}/${task.id}` }))
+      .toSorted((a, b) => (a.key > b.key ? -1 : a.key < b.key ? 1 : 0));
+    const remaining = matching.filter((entry) => after === undefined || entry.key < after);
+    const tasks: A2aTaskRecord[] = [];
+    let bytes = 0;
+    for (const { task } of remaining.slice(0, params.pageSize)) {
+      const projected = {
+        ...task,
+        artifacts: params.includeArtifacts ? task.artifacts : [],
+        history:
+          params.historyLength === undefined
+            ? task.history
+            : params.historyLength === 0
+              ? []
+              : task.history.slice(-params.historyLength),
+      };
+      const size = Buffer.byteLength(JSON.stringify(projected));
+      if (bytes + size > 950 * 1024) {
+        if (tasks.length === 0) {
+          throw new A2aProtocolError(
+            -32000,
+            "Task exceeds list response limit; omit artifacts or limit history",
+          );
+        }
+        break;
+      }
+      bytes += size;
+      tasks.push(structuredClone(projected));
+    }
+    return {
+      tasks,
+      nextPageToken:
+        remaining.length > tasks.length
+          ? createA2aPageToken(scope, remaining[tasks.length - 1]!.key)
+          : "",
+      pageSize: params.pageSize,
+      totalSize: matching.length,
+    };
+  }
+
   start(taskId: string): A2aTaskRecord | undefined {
     const task = this.#tasks.get(taskId);
-    if (task?.status.state !== "TASK_STATE_SUBMITTED") {
+    if (this.#stopped || task?.status.state !== "TASK_STATE_SUBMITTED") {
       return undefined;
     }
     task.status = { state: "TASK_STATE_WORKING", timestamp: new Date().toISOString() };
     return task;
   }
 
-  async complete(taskId: string, text: string | undefined): Promise<A2aTaskRecord | undefined> {
+  bindCancellation(taskId: string, cancel: () => Promise<void>): () => void {
+    this.#cancelHandlers.set(taskId, cancel);
+    return () => {
+      if (this.#cancelHandlers.get(taskId) === cancel) {
+        this.#cancelHandlers.delete(taskId);
+      }
+    };
+  }
+
+  async cancel(taskId: string, ownerPeer: string): Promise<A2aTaskRecord> {
+    const task = this.get(taskId, ownerPeer);
+    if (!task) {
+      throw new A2aProtocolError(-32001, "Task not found");
+    }
+    let pending = this.#cancellations.get(taskId);
+    if (!pending) {
+      const cancel = this.#cancelHandlers.get(taskId);
+      if (this.#stopped || isTerminalTask(task) || this.#writes.has(taskId) || !cancel) {
+        throw new A2aProtocolError(-32002, "Task cannot be canceled");
+      }
+      const cancellation: A2aTaskCancellation = {
+        settled: Promise.resolve()
+          .then(async () => {
+            await cancel();
+            await this.#finishWithMessage(taskId, "TASK_STATE_CANCELED", "Task execution stopped");
+            if (task.status.state !== "TASK_STATE_CANCELED") {
+              throw new A2aProtocolError(
+                -32002,
+                "Task stopped without a confirmed cancellation result",
+              );
+            }
+            return task;
+          })
+          .catch(async (error: unknown) => {
+            this.#cancellations.delete(taskId);
+            if (cancellation.outcome && !isTerminalTask(task) && !this.#stopped) {
+              await this.#finishTask(task, cancellation.outcome);
+            }
+            throw error;
+          })
+          .finally(() => {
+            this.#cancellations.delete(taskId);
+          }),
+      };
+      pending = cancellation;
+      this.#cancellations.set(taskId, pending);
+    }
+    return raceWithTimeout(pending.settled, 10_000, () => {
+      throw new A2aProtocolError(
+        -32002,
+        "Stop requested but not yet confirmed; read the task status",
+      );
+    });
+  }
+
+  interrupt(
+    taskId: string,
+    state: "TASK_STATE_INPUT_REQUIRED" | "TASK_STATE_AUTH_REQUIRED",
+    text: string,
+    messageId: string = randomUUID(),
+  ): A2aTaskRecord | undefined {
+    const task = this.#tasks.get(taskId);
+    if (
+      this.#stopped ||
+      !task ||
+      isTerminalTask(task) ||
+      this.#writes.has(taskId) ||
+      this.#cancellations.has(taskId)
+    ) {
+      return undefined;
+    }
+    task.status = {
+      state,
+      timestamp: new Date().toISOString(),
+      message: {
+        messageId,
+        contextId: task.contextId,
+        taskId,
+        role: "ROLE_AGENT",
+        parts: [{ text: truncateUtf16Safe(text, 128 * 1024) }],
+      },
+    };
+    this.#notify(taskId);
+    this.#resolveWaiters(task);
+    return task;
+  }
+
+  resume(taskId: string, interruptionMessageId?: string): A2aTaskRecord | undefined {
+    const task = this.#tasks.get(taskId);
+    if (
+      this.#stopped ||
+      !task ||
+      !isInterruptedTask(task) ||
+      this.#writes.has(taskId) ||
+      this.#cancellations.has(taskId)
+    ) {
+      return undefined;
+    }
+    if (
+      interruptionMessageId !== undefined &&
+      (!("message" in task.status) || task.status.message?.messageId !== interruptionMessageId)
+    ) {
+      return undefined;
+    }
+    task.status = { state: "TASK_STATE_WORKING", timestamp: new Date().toISOString() };
+    this.#notify(taskId);
+    return task;
+  }
+
+  // Previews are transient projections. Only the existing terminal writer commits results.
+  preview(taskId: string, text: string): void {
+    const task = this.#tasks.get(taskId);
+    if (!task || isTerminalTask(task) || this.#writes.has(taskId)) {
+      return;
+    }
+    this.#previews.set(taskId, truncateUtf16Safe(text, 128 * 1024));
+    this.#notify(taskId);
+  }
+
+  snapshot(task: A2aTaskRecord): A2aTaskRecord {
+    const text = this.#previews.get(task.id);
+    return text === undefined
+      ? task
+      : {
+          ...task,
+          artifacts: [{ artifactId: `${task.id}:reply`, parts: [{ text }] }],
+        };
+  }
+
+  observe(task: A2aTaskRecord, listener: () => void): () => void {
+    const observers = this.#observers.get(task.id) ?? new Set<() => void>();
+    observers.add(listener);
+    this.#observers.set(task.id, observers);
+    return () => {
+      observers.delete(listener);
+      if (observers.size === 0) {
+        this.#observers.delete(task.id);
+      }
+    };
+  }
+
+  #notify(taskId: string): void {
+    for (const listener of this.#observers.get(taskId) ?? []) {
+      listener();
+    }
+  }
+
+  async complete(
+    taskId: string,
+    text: string | undefined,
+    files: readonly A2aFilePart[] = [],
+  ): Promise<A2aTaskRecord | undefined> {
     const task = this.#tasks.get(taskId);
     if (!task || isTerminalTask(task)) {
       return task;
     }
     const terminal = { ...task };
-    if (text?.trim()) {
-      terminal.artifacts = [{ artifactId: randomUUID(), parts: [{ text }] }];
+    if (text?.trim() || files.length) {
+      terminal.artifacts = [
+        { artifactId: `${task.id}:reply`, parts: [...(text?.trim() ? [{ text }] : []), ...files] },
+      ];
     }
     terminal.status = {
       state: "TASK_STATE_COMPLETED",
       timestamp: new Date().toISOString(),
-      ...(!text?.trim()
+      ...(!text?.trim() && files.length === 0
         ? { message: createStatusMessage(task.contextId, "Agent completed without reply text") }
         : {}),
     };
@@ -149,7 +602,7 @@ export class A2aTaskStore {
   }
 
   wait(task: A2aTaskRecord, timeoutMs: number): Promise<A2aTaskRecord> {
-    if (isTerminalTask(task)) {
+    if (isTerminalTask(task) || isInterruptedTask(task)) {
       return Promise.resolve(task);
     }
     const taskId = task.id;
@@ -159,13 +612,15 @@ export class A2aTaskStore {
     this.#waiters.set(taskId, waiters);
     return raceWithTimeout(completed.promise, timeoutMs, () => task).finally(() => {
       waiters.delete(completed.resolve);
-      if (waiters.size === 0) {
+      if (waiters.size === 0 && this.#waiters.get(taskId) === waiters) {
         this.#waiters.delete(taskId);
       }
     });
   }
 
   async stop(): Promise<void> {
+    this.#stopped = true;
+    await Promise.allSettled(this.#admissions.values());
     const results = await Promise.allSettled(
       [...this.#tasks.values()].map((task) =>
         this.fail(task.id, "A2A channel stopped before completing the task"),
@@ -175,7 +630,15 @@ export class A2aTaskStore {
     if (failure?.status === "rejected") {
       throw failure.reason;
     }
+    this.#previews.clear();
+    this.#observers.clear();
     this.#writes.clear();
+    this.#admissions.clear();
+    this.#continuations.clear();
+    this.#continuationMessageKeys.clear();
+    this.#identityWrites.clear();
+    this.#answeringTasks.clear();
+    this.#cancelHandlers.clear();
     this.#messageTasks.clear();
     this.#taskMessageKeys.clear();
     this.#terminalTasks.clear();
@@ -185,7 +648,7 @@ export class A2aTaskStore {
 
   async #finishWithMessage(
     taskId: string,
-    state: "TASK_STATE_FAILED" | "TASK_STATE_REJECTED",
+    state: "TASK_STATE_FAILED" | "TASK_STATE_REJECTED" | "TASK_STATE_CANCELED",
     reason: string,
   ): Promise<A2aTaskRecord | undefined> {
     const task = this.#tasks.get(taskId);
@@ -202,6 +665,11 @@ export class A2aTaskStore {
   }
 
   #finishTask(task: A2aTaskRecord, terminal: A2aTaskRecord): Promise<A2aTaskRecord | undefined> {
+    const cancellation = this.#cancellations.get(task.id);
+    if (!this.#stopped && cancellation && terminal.status.state !== "TASK_STATE_CANCELED") {
+      cancellation.outcome ??= terminal;
+      return Promise.resolve(task);
+    }
     const existing = this.#writes.get(task.id);
     if (existing) {
       return existing;
@@ -210,6 +678,8 @@ export class A2aTaskStore {
     this.#lastFinishKey = Math.max(finishedAt, this.#lastFinishKey + 1);
     const key = `${String(this.#lastFinishKey).padStart(16, "0")}:${task.id}`;
     const write = (async () => {
+      await this.#identityWrites.get(task.id);
+      let persisted = false;
       try {
         await this.terminalStore.register(
           key,
@@ -217,10 +687,14 @@ export class A2aTaskStore {
             task: terminal,
             ownerPeer: this.#taskOwners.get(task.id)!,
             messageKey: this.#taskMessageKeys.get(task.id)!,
+            ...(this.#continuationMessageKeys.has(task.id)
+              ? { continuationMessageKeys: this.#continuationMessageKeys.get(task.id)! }
+              : {}),
             finishedAt,
           },
           { ttlMs: Math.max(1, finishedAt + A2A_TERMINAL_RETENTION_MS - Date.now()) },
         );
+        persisted = true;
       } catch (error) {
         if (
           !(error instanceof Error) ||
@@ -235,22 +709,33 @@ export class A2aTaskStore {
           timestamp: new Date().toISOString(),
           message: createStatusMessage(
             task.contextId,
-            `A2A terminal result could not be stored; it will not survive a Gateway restart (${error.code})`,
+            `A2A terminal result could not be stored; task identity is retained for recovery (${error.code})`,
           ),
         };
       }
-      Object.assign(task, terminal);
-      this.#terminalTasks.set(task.id, finishedAt);
-      const waiters = this.#waiters.get(task.id);
-      this.#waiters.delete(task.id);
-      for (const resolve of waiters ?? []) {
-        resolve(task);
+      if (persisted) {
+        await this.activeStore.delete(task.id);
       }
+      Object.assign(task, terminal);
+      this.#previews.delete(task.id);
+      this.#notify(task.id);
+      if (persisted) {
+        this.#terminalTasks.set(task.id, finishedAt);
+      }
+      this.#resolveWaiters(task);
       this.#pruneTerminalTasks();
       return task;
     })();
     this.#writes.set(task.id, write);
     return write;
+  }
+
+  #resolveWaiters(task: A2aTaskRecord): void {
+    const waiters = this.#waiters.get(task.id);
+    this.#waiters.delete(task.id);
+    for (const resolve of waiters ?? []) {
+      resolve(task);
+    }
   }
 
   #pruneTerminalTasks(): void {
@@ -262,8 +747,15 @@ export class A2aTaskStore {
       const messageKey = this.#taskMessageKeys.get(taskId);
       if (messageKey !== undefined) {
         this.#messageTasks.delete(messageKey);
+        this.#admissions.delete(messageKey);
         this.#taskMessageKeys.delete(taskId);
       }
+      for (const key of this.#continuationMessageKeys.get(taskId) ?? []) {
+        this.#messageTasks.delete(key);
+        this.#continuations.delete(key);
+      }
+      this.#continuationMessageKeys.delete(taskId);
+      this.#identityWrites.delete(taskId);
       this.#writes.delete(taskId);
       this.#terminalTasks.delete(taskId);
       this.#taskOwners.delete(taskId);

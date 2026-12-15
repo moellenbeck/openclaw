@@ -41,7 +41,7 @@ export async function sendQuestionToolPrompt(params: {
     const text = controlUiBase
       ? `🔑 Agent requests credential ${binding.name} (${binding.kind}). Reply is disabled for secrets — open to provide it: ${controlUiBase}/ask/${encodeURIComponent(questionId)}`
       : "Credential request unavailable here: no reachable Control UI link. Open a trusted Control UI or native app and retry, or ask the operator to enable Control UI and configure gateway.publicOrigin. Never send credentials in chat.";
-    await send({ text, channelData: { askUser: { questionId } } });
+    await send({ text, channelData: { askUser: { questionId, kind: "secret" } } });
     if (!controlUiBase) {
       throw new QuestionPromptUnavailableError(text);
     }

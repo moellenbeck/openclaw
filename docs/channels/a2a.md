@@ -38,7 +38,7 @@ Fetch the public A2A Agent Card without authentication:
 curl http://127.0.0.1:18789/.well-known/agent-card.json
 ```
 
-The card advertises the gateway JSON-RPC endpoint, supported text input and output, and one skill for each exposed OpenClaw agent. Set `channels.a2a.exposeAgents` to an array of agent IDs to limit which agents appear. If unset or empty, all configured agents are advertised.
+The card advertises the gateway JSON-RPC endpoint, supported text and file input and output, and one skill for each exposed OpenClaw agent. Set `channels.a2a.exposeAgents` to an array of agent IDs to limit which agents appear. If unset or empty, all configured agents are advertised.
 
 `/.well-known/agent.json` returns the same card for older A2A clients.
 
@@ -90,9 +90,9 @@ By default, the request waits for the agent response. A completed response conta
 }
 ```
 
-Include `message.contextId` on subsequent requests to continue the same conversation with a new task. Omit `message.taskId`: continuing an existing task is not supported, including while that task is working. Context IDs can contain letters, numbers, periods, underscores, colons, and hyphens, and must not exceed 128 characters.
+Include `message.contextId` on subsequent requests to continue the same conversation with a new task. Omit `message.taskId` for a new task. Use it only to answer an existing `INPUT_REQUIRED` task as described below. Context IDs can contain letters, numbers, periods, underscores, colons, and hyphens, and must not exceed 128 characters.
 
-If `message.taskId` is supplied, unknown, expired, or other peers' task IDs return JSON-RPC error `-32001`. An owned task with a conflicting `message.contextId` returns `-32602`; otherwise, the request returns `-32004` for unsupported task continuation. None of these requests starts new work or changes the referenced task.
+If `message.taskId` is supplied, unknown, expired, or other peers' task IDs return JSON-RPC error `-32001`. An owned task with a conflicting `message.contextId` returns `-32602`. A continuation requires a stable `message.messageId` and a task waiting for ordinary input; other states return `-32004`.
 
 To return immediately while the agent continues working, add `"configuration": { "returnImmediately": true }` alongside `"message"` in `params`. The task initially reports `TASK_STATE_WORKING`. Requests that exceed `replyTimeoutMs` also return the current working task instead of canceling it.
 
@@ -129,7 +129,37 @@ curl http://127.0.0.1:18789/a2a/v1 \
 
 The task transitions from `TASK_STATE_WORKING` to `TASK_STATE_COMPLETED`, `TASK_STATE_FAILED`, or `TASK_STATE_REJECTED`. Older clients can use `tasks/get` as a compatibility alias.
 
-`CancelTask` is refused with JSON-RPC error `-32004` rather than acknowledged. A dispatched agent run has no plugin API for stopping it, so reporting `TASK_STATE_CANCELED` would tell the peer the work stopped while the run kept using tools. Refusing keeps the reported state honest.
+Native `ask_user` questions interrupt the task with `TASK_STATE_INPUT_REQUIRED`.
+The question appears in `status.message`; the waiting request or stream returns
+at this point. Send the answer with `SendMessage`, the same `message.taskId`, and
+a new stable `message.messageId`. For multiple questions, use one `question-id:
+answer` line per question. Native validation and sender authorization apply;
+invalid answers leave the question pending. Use a new message ID for a corrected
+answer. A continuation resumes the existing run without starting another turn.
+Repeating an accepted answer ID returns the current task and never answers a
+later question. These IDs survive completion and Gateway restarts with the task.
+
+Native credential requests report `TASK_STATE_AUTH_REQUIRED`. Supply credentials
+through the trusted OpenClaw dialog identified by the status message; A2A text
+cannot resolve credential questions. Once the operator resolves the request, the
+same task continues. Credential values are not included in the A2A result. Native
+foreground command approvals on Gateway and Node hosts also report
+`TASK_STATE_AUTH_REQUIRED`. Resolve the approval in OpenClaw's operator approval
+inbox; an A2A reply cannot approve a command. Approval or denial resumes the same
+run, whose tool result determines the final response. Multiple pending approvals
+keep the task interrupted until all have been resolved.
+
+`CancelTask` (also `tasks/cancel`) requests a stop through the task's native run
+signal. It returns `TASK_STATE_CANCELED` after the active dispatch or queued input
+has stopped and the result has been stored. Repeating the original message ID
+returns that task without executing it again.
+
+A foreign peer receives `-32001`. Terminal tasks and work whose independent stop
+handle has been retired receive `-32002` (`TaskNotCancelableError`). This includes
+messages already steered into another run and work handed off to a retained
+completion owner. If stopping takes more than ten seconds, the call also returns
+`-32002`; use `GetTask` to observe the eventual outcome. A stop request does not
+undo tool effects that have already occurred.
 
 ## Configure outbound peers
 
@@ -154,12 +184,118 @@ Add a peer URL when OpenClaw should send messages to another A2A agent. Set `out
 
 Address outbound messages to `a2a:hermes`. The plugin sends `SendMessage` directly to the configured URL without performing Agent Card discovery. Outbound messages reuse a stable conversation context per peer. A peer without a configured `url` cannot receive outbound messages.
 
+The shared `message` tool supports `send` and `read` for configured outbound peers.
+`send` follows an accepted remote task for up to 30 seconds, using `GetTask` at
+2.5-second intervals while it remains submitted or working. Its result includes
+`messageId` (the remote task ID) and `a2a.task`, including status messages and
+artifacts. A direct Message response is returned as `a2a.message`.
+
+`ok: true` confirms delivery to the peer. Check `a2a.outcome` separately: it can
+be `completed`, `failed`, `canceled`, `rejected`, `input_required`, `auth_required`,
+or `pending`. A remote execution failure does not turn an accepted delivery into
+a retryable send failure. If tracking times out, is canceled, or fails, the result
+retains the task and returns `tracking: "interrupted"` with a `nextAction` for
+reading it. Do not send the same task again to obtain its result.
+
+For `input_required`, `nextAction` identifies a `send` with `replyTo` set to the
+remote task ID. Add the answer as `message` and use the same configured peer.
+The plugin sends that ID as A2A `message.taskId` and requires the response to
+identify the same task. For `auth_required`, resolve authentication through the
+remote agent's trusted surface, then use the returned `read` action.
+
+Use `message` with `action: "read"`, `channel: "a2a"`, `target: "hermes"`, and
+`messageId: "<remote-task-id>"` to resume checking a task under the shared message
+read permissions. Ordinary channel deliveries retain acceptance metadata in the
+receipt and do not wait for the remote agent's inference.
+
 Agent replies, including queued followups, deliver only terminal reply content to A2A peers.
 Host status notices, including metadata-only diagnostics, and run-failure messages are not
 forwarded as new peer messages or task artifacts. A failed agent run instead marks its
 originating task `TASK_STATE_FAILED` with the reason `Agent run failed`, including when the
 run was queued. If collect mode combines requests, a failed run marks every originating
 task failed. This does not change error reporting on human-facing channels.
+
+## List tasks
+
+`ListTasks` returns only tasks owned by the authenticated peer, including active
+and retained terminal tasks. Optional filters are `contextId`, `status` (an A2A
+`TASK_STATE_*` value), and `statusTimestampAfter` (RFC 3339, inclusive).
+Results are ordered by most recent status timestamp, then task ID.
+
+`pageSize` defaults to 50 and accepts 1–100. Pass `nextPageToken` back as
+`pageToken` with the same peer and filters. The response includes `tasks`,
+`nextPageToken`, `pageSize`, and `totalSize` before pagination. A page may contain
+fewer tasks to stay below the HTTP response limit. A status change can move a task
+between pages; restart enumeration when reconciling a changing task set.
+
+Artifacts are omitted by default; set `includeArtifacts: true` to include retained
+results. `historyLength` limits each history to its most recent messages; zero
+returns no history. This plugin currently does not retain full conversation
+history in A2A tasks. Transient streaming previews are not listed. Existing task
+retention limits apply, and terminal results remain listable after restart.
+
+## Push notifications
+
+The Agent Card advertises `pushNotifications: true`. Use the A2A 1.0 methods
+`CreateTaskPushNotificationConfig`, `GetTaskPushNotificationConfig`,
+`ListTaskPushNotificationConfigs`, and `DeleteTaskPushNotificationConfig`.
+Create takes a flat object with `taskId`, `url`, and an optional `id`. Get and
+Delete require `taskId` and `id`. List accepts `taskId`, `pageSize` (1–100,
+default 50), and an opaque `pageToken`. Only the task's peer can manage its
+configurations. Reusing an ID with changed settings is rejected; delete it first.
+
+To subscribe during submission, set `configuration.taskPushNotificationConfig`
+in SendMessage or SendStreamingMessage. An omitted ID becomes `initial` and
+message retries reuse it. The configuration is saved before new agent work starts.
+
+Callbacks receive an A2A StreamResponse containing `{ "task": ... }`. Changes
+are coalesced to the latest task snapshot; transient token previews are excluded.
+Optional `token` becomes `X-A2A-Notification-Token`. Optional `authentication`
+accepts `scheme: "Bearer"` or `"Basic"` and preformatted `credentials`; those
+credentials are used only for this callback. HTTPS is recommended for public
+endpoints. Private destinations require the exact origin already configured in
+that peer's URL. Redirects are rejected, and each delivery rechecks the address.
+
+Configurations and successful-delivery fingerprints use native SQLite plugin
+state. Each configuration expires 24 hours after creation; an account accepts
+500 configurations, at most four per task. Four deliveries can run concurrently.
+Each changed snapshot gets at most five attempts with a ten-second request limit
+and 1, 2, 4, and 8-second retry delays. Delivery failure is logged without callback
+credentials or message content and does not change the task result. Delete stops
+pending retries and waits for an in-flight request to stop.
+
+After restart, undelivered current snapshots are retried. A crash between remote
+acceptance and local acknowledgement can produce duplicates; recipients should
+deduplicate using task ID and status timestamp. An unfinished task becomes the
+existing recovery failure, and its notification is delivered without rerunning
+agent work. These are bounded retries, not a permanent event archive.
+
+## Files
+
+A message part can contain `raw` (base64 bytes) or `url` (HTTP/HTTPS), with optional
+`filename` and `mediaType`. Each part must contain exactly one of `text`, `data`,
+`raw`, or `url`. File-only messages are accepted. Send files in a new task; answers
+to native questions currently require text.
+
+Incoming files pass through the native media store before agent dispatch. A message
+can carry up to eight files, each limited to 10 MiB. The JSON-RPC request still has
+a 1 MiB body limit, including base64 overhead; use URLs for larger inputs. Remote
+URLs use the normal SSRF guard, without redirects. A configured peer origin is
+explicitly allowed, and only that origin receives the peer's `outboundToken`.
+
+Final reply files become artifact URL parts. Download them with the same bearer
+token that submitted the task. Other peers receive 404. Downloads support GET and
+HEAD, use attachment headers, and disable caching. Files use the existing native
+blob store, survive Gateway restarts, and expire after 24 hours. Per account,
+capacity is 500 files or 100 MiB; new files are rejected when capacity is full.
+Only files readable within the routed agent's media roots can be published.
+
+The `message` tool accepts `media` or `mediaUrls`, including file-only sends. It
+uses the media access granted by the tool runtime. Up to 512 KiB of combined file
+bytes are sent inline; larger files use authenticated hosted URLs and require
+`channels.a2a.advertisedUrl` to be reachable by the receiving peer. The receiving
+peer uses its configured inbound token to download those files. Native media
+channel deliveries use the same path.
 
 ## Configuration reference
 
@@ -205,9 +341,9 @@ Outbound destinations come only from operator-configured peer URLs. Inbound call
 
 ## A2A 1.0 limitations
 
-The current plugin supports text messages and structured JSON data parts, which are appended as compact JSON text. File URL and raw binary parts are ignored. Streaming, server-sent events, push notifications, task cancellation, task listing, extended Agent Cards, and multi-tenant routing are not supported.
+The plugin supports text, file parts, and structured JSON data parts, which are appended as compact JSON text. Extended Agent Cards and multi-tenant routing are not supported.
 
-The Agent Card advertises `pushNotifications: false`. Push notification configuration methods return JSON-RPC error `-32003` (`PushNotificationNotSupportedError`), as required by the [A2A 1.0 specification](https://a2a-protocol.org/v1.0.0/specification/#334-capability-validation). Other recognized unsupported methods return `-32004`; unknown method names return `-32601`.
+Recognized unsupported methods return `-32004`; unknown method names return `-32601`.
 
 A repeated `messageId` from the same authenticated peer returns the existing task and its current
 state while that task is retained. It does not start another agent turn, even if the retry omits
@@ -215,9 +351,67 @@ state while that task is retained. It does not start another agent turn, even if
 the turn, including when messages in one context finish out of order. A finished turn with no
 reply text completes without an artifact; stopping the channel fails unfinished tasks.
 
-Completed and other terminal tasks are persisted per account before they are returned to peers. They survive Gateway restarts for up to 24 hours from their original completion time, with a maximum of 500 retained entries in finish order. Peer ownership and message deduplication survive with each retained task. Active inference is not resumed after a restart; stopping the channel records unfinished tasks as failed.
+Task identity, peer ownership, and message deduplication are persisted before the
+first agent invocation. Concurrent repeats wait for that admission write and
+share one task. Up to 500 unfinished tasks can be retained; reaching that limit
+rejects new work without evicting an unfinished task. Active identities have no
+time-based expiry.
 
-A definite storage validation refusal (for example, a result exceeding the plugin-state size limit) becomes a visible failed task whose status explains that it will not survive a restart; any completed artifact remains available until the process stops or retention expires. An uncertain write acknowledgement is not replaced with a synthetic failure, because the original result may already have committed.
+Completed and other terminal tasks are persisted per account before they are
+returned to peers. They survive Gateway restarts for up to 24 hours from their
+original completion time, with a maximum of 500 retained entries in finish
+order. Peer ownership and message deduplication survive with each retained task.
+
+After a hard crash, an unfinished task keeps its ID and becomes
+`TASK_STATE_FAILED`, with a status message explaining that its execution outcome
+may be unknown. Active inference is not resumed. Repeating the original message
+returns that failed task without executing tools again. Reconcile any external
+effects before starting new work with a new message ID. A committed terminal
+result takes precedence over a leftover active record. A graceful channel stop
+also records unfinished tasks as failed.
+
+A definite result-storage validation refusal (for example, a result exceeding
+the plugin-state size limit) becomes a visible failed task. Its identity remains
+durable even if the oversized result cannot be retained. Any completed artifact
+remains available in memory until the process stops. Such an identity does not
+expire before recovery has durably recorded its failed outcome.
+An uncertain write acknowledgement is not replaced with a synthetic result,
+because the original write may already have committed. Recovery reconciles the
+durable records before admitting HTTP requests.
+
+## Stream a task
+
+`SendStreamingMessage` accepts the same message as `SendMessage` and returns
+`text/event-stream`. `SubscribeToTask` takes `{ "id": "<task-id>" }` and reconnects
+to an existing task owned by the authenticated peer. Each SSE `data` frame is a
+JSON-RPC response containing a `StreamResponse`: an opening `task` snapshot,
+followed by `artifactUpdate` and terminal `statusUpdate` events. Only the opening
+event contains a full task. Slow readers receive the latest replacement artifact
+and status rather than intermediate updates.
+
+Answer previews replace the prior text (`append: false`); they are provisional,
+bounded to 128 Ki UTF-16 code units, and never stored as completed answers.
+Direct and queued runs expose native answer previews through their current
+completion owner. Steered tasks receive new previews after joining the shared run;
+earlier previews are not copied to the newly steered task. These previews retain
+the existing send policy and completion routing.
+Reasoning and host notices are excluded from answer previews.
+When a run finishes without reply text or fails, a final empty replacement clears
+any preview already sent to that subscriber; `GetTask` contains no preview artifact.
+
+Disconnecting stops only the subscription. Reconnect with `SubscribeToTask`, or
+retry `SendStreamingMessage` with the original `messageId`; neither starts new
+work while the task is retained. Retrying `SendStreamingMessage` for a terminal
+task returns one snapshot and closes. `SubscribeToTask` on a terminal task returns
+`-32004` (`UnsupportedOperationError`); use `GetTask` to retrieve its result.
+Only final results survive a Gateway restart.
+
+Streams require a single JSON-RPC request with an `id`; streaming notifications
+and batch entries cannot open subscriptions. Each account permits 64 concurrent
+subscriptions, each lasting at most 120 seconds, with 1 MiB per-frame limits.
+Slow readers receive the latest replacement update rather than an accumulated chunk queue.
+The ordinary per-peer request limit applies. Reconnect after the stream closes
+while the task is still working. No token-by-token replay log is retained.
 
 ## Related
 
@@ -226,3 +420,9 @@ A definite storage validation refusal (for example, a result exceeding the plugi
 - [Gateway security](/gateway/security)
 - [Channel plugin SDK](/plugins/sdk-channel-plugins)
 - [A2A plugin reference](/plugins/reference/a2a) — manifest, config, and tool reference for the plugin
+
+Queued followups publish answer previews through their retained native delivery
+owner after the queued run starts. A task waiting behind another run has no
+preview from that earlier run. A message steered into an active run receives
+subsequent previews from the shared run; earlier previews are not copied onto the
+new task. Preview text stays transient until the native result completes.

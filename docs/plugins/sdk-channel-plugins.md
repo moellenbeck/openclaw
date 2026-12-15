@@ -514,6 +514,13 @@ when initialization must finish before the child runs.
       a successor yields again to wait for another group of registered subagents.
       For collected inputs, the primary source opts in for the group and each source
       receives one terminal batch. The turn's admitted send policy governs its answer.
+      A completion owner may also supply `onPartialReply` on that batch callback
+      to receive filtered answer previews when its turn runs as a queued followup.
+      The host applies the admitted send policy and stops callbacks on abort or
+      ownership replacement. Collected turns forward previews only to the primary
+      content recipient. The original direct `replyOptions.onPartialReply` callback
+      is not reused for deferred work. These previews are provisional and must not
+      settle or persist the task result.
       A waiting acknowledgment stays out of the result. Forward the source service's
       abort signal through `turnAdoptionLifecycle.abortSignal` to release outstanding custody,
       including queued turns. A plain `abortSignal` detaches when a user turn queues.

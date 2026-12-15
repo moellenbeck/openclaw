@@ -4,6 +4,7 @@ import {
   GatewayProtocolRequestError,
   GatewayProtocolRequestTimeoutError,
 } from "../../packages/gateway-client/src/protocol-request.js";
+import { emitAgentEvent } from "../infra/agent-events.js";
 import { isApprovalNotFoundError } from "../infra/approval-errors.js";
 import { formatErrorMessage } from "../infra/errors.js";
 import { buildExecApprovalUnavailableReplyPayload } from "../infra/exec-approval-reply.js";
@@ -293,6 +294,42 @@ function classifyExecApprovalWaitFailure(error: unknown) {
     return "gateway-rejected";
   }
   return "unknown";
+}
+
+export async function withExecApprovalLifecycle<T>(
+  params: {
+    runId?: string;
+    sessionKey?: string;
+    sessionId?: string;
+    toolCallId?: string;
+    approvalId: string;
+    command: string;
+    host: "gateway" | "node";
+  },
+  wait: () => Promise<T>,
+): Promise<T> {
+  const emit = (phase: "waiting-approval" | "approval-resolved") => {
+    if (params.runId) {
+      emitAgentEvent({
+        runId: params.runId,
+        sessionKey: params.sessionKey,
+        sessionId: params.sessionId,
+        stream: "lifecycle",
+        data: {
+          phase,
+          approvalId: params.approvalId,
+          toolCallId: params.toolCallId,
+          ...(phase === "waiting-approval" ? { command: params.command, host: params.host } : {}),
+        },
+      });
+    }
+  };
+  emit("waiting-approval");
+  try {
+    return await wait();
+  } finally {
+    emit("approval-resolved");
+  }
 }
 
 export async function resolveExecApprovalWaitOutcome<TTimeoutContext = undefined>(

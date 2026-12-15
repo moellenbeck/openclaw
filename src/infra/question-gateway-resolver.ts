@@ -1,4 +1,5 @@
 import type {
+  QuestionAnswers,
   QuestionGetResult,
   QuestionResolveResult,
 } from "../../packages/gateway-protocol/src/schema/questions.js";
@@ -61,6 +62,29 @@ export type ResolveQuestionOverGatewayParamsV2 = QuestionResolutionBase &
     gatewayUrl?: never;
   };
 
+export type ResolveQuestionTextOverGatewayParamsV2 = QuestionResolutionBase & {
+  version: 2;
+  caller: ChannelQuestionCaller;
+  inputText: string;
+  authorize?: QuestionResolutionAuthorizer;
+  senderId?: never;
+  gatewayUrl?: never;
+  optionValue?: never;
+  optionIndex?: never;
+  customInput?: never;
+};
+
+export type ResolveQuestionTextOverGatewayResult =
+  | { status: "answered"; questionId: string }
+  | Extract<ResolveQuestionOverGatewayResult, { status: "already-terminal" }>
+  | ResolveQuestionOverGatewayDenial;
+
+export function resolveQuestionTextOverGateway(
+  params: ResolveQuestionTextOverGatewayParamsV2,
+): Promise<ResolveQuestionTextOverGatewayResult> {
+  return resolveQuestionOverGateway(params);
+}
+
 function terminalResolution(
   error: unknown,
 ): Extract<ResolveQuestionOverGatewayResult, { status: "already-terminal" }> {
@@ -86,6 +110,9 @@ export type AuthorizedResolveQuestionOverGatewayParams = ResolveQuestionOverGate
 };
 
 export async function resolveQuestionOverGateway(
+  params: ResolveQuestionTextOverGatewayParamsV2,
+): Promise<ResolveQuestionTextOverGatewayResult>;
+export async function resolveQuestionOverGateway(
   params: ResolveQuestionOverGatewayParamsV2,
 ): Promise<ResolveQuestionOverGatewayResult | ResolveQuestionOverGatewayDenial>;
 export async function resolveQuestionOverGateway(
@@ -97,12 +124,21 @@ export async function resolveQuestionOverGateway(
 export async function resolveQuestionOverGateway(
   params:
     | (ResolveQuestionOverGatewayParams & { authorize?: QuestionResolutionAuthorizer })
-    | ResolveQuestionOverGatewayParamsV2,
-): Promise<ResolveQuestionOverGatewayResult | ResolveQuestionOverGatewayDenial> {
+    | ResolveQuestionOverGatewayParamsV2
+    | ResolveQuestionTextOverGatewayParamsV2,
+): Promise<ResolveQuestionOverGatewayResult | ResolveQuestionTextOverGatewayResult> {
   if (!QUESTION_RECORD_ID_PATTERN.test(params.questionId)) {
     throw new Error("question resolution requires a valid question record id");
   }
+  const inputText = "inputText" in params ? params.inputText : undefined;
+  if (inputText !== undefined && params.version !== 2) {
+    throw new Error("text question resolution requires a native channel caller");
+  }
+  if (inputText !== undefined && !inputText.trim()) {
+    throw new Error("question resolution requires non-empty input text");
+  }
   if (
+    inputText === undefined &&
     params.customInput !== true &&
     params.optionValue === undefined &&
     !Number.isInteger(params.optionIndex)
@@ -144,7 +180,10 @@ export async function resolveQuestionOverGateway(
     return { status: "already-terminal", reason: "already-terminal" };
   }
   const question = record.questions.length === 1 ? record.questions[0] : undefined;
-  if (!question || question.multiSelect || question.isSecret) {
+  if (inputText !== undefined && record.questions.some((entry) => entry.isSecret)) {
+    throw new Error("Secret questions require a trusted OpenClaw credential dialog");
+  }
+  if (inputText === undefined && (!question || question.multiSelect || question.isSecret)) {
     throw new Error("question button resolution requires one tappable question");
   }
   if (params.version === 2) {
@@ -161,6 +200,42 @@ export async function resolveQuestionOverGateway(
       return { status: "denied" };
     }
   }
+  const resolveAnswers = async (answers: QuestionAnswers) => {
+    if (params.authorize && !(await params.authorize())) {
+      return { status: "denied" as const };
+    }
+    try {
+      await request<QuestionResolveResult>({
+        ...gatewayOptions,
+        method: "question.resolve",
+        params: {
+          id: params.questionId,
+          answers,
+          resolvedBy: senderId?.trim() || undefined,
+        },
+      });
+    } catch (error) {
+      return terminalResolution(error);
+    }
+    return undefined;
+  };
+  if (inputText !== undefined) {
+    const { buildAgentHarnessUserInputAnswers } =
+      await import("../agents/harness/user-input-bridge.js");
+    const parsed = buildAgentHarnessUserInputAnswers(
+      record.questions.map(({ questionId: id, ...entry }) => Object.assign(entry, { id })),
+      inputText,
+    );
+    const failure = await resolveAnswers({
+      answers: Object.fromEntries(
+        Object.entries(parsed.answers).map(([id, answer]) => [id, answer.answers]),
+      ),
+    });
+    return failure ?? { status: "answered", questionId: params.questionId };
+  }
+  if (!question) {
+    throw new Error("question button resolution requires one tappable question");
+  }
   if (params.customInput === true) {
     if (!question.isOther) {
       throw new Error("question does not allow a custom answer");
@@ -172,21 +247,9 @@ export async function resolveQuestionOverGateway(
   if (!optionValue) {
     throw new Error("question resolution index does not match a declared option");
   }
-  if (params.authorize && !(await params.authorize())) {
-    return { status: "denied" };
-  }
-  try {
-    await request<QuestionResolveResult>({
-      ...gatewayOptions,
-      method: "question.resolve",
-      params: {
-        id: params.questionId,
-        answers: { answers: { [question.questionId]: [optionValue] } },
-        resolvedBy: senderId?.trim() || undefined,
-      },
-    });
-  } catch (error) {
-    return terminalResolution(error);
+  const failure = await resolveAnswers({ answers: { [question.questionId]: [optionValue] } });
+  if (failure) {
+    return failure;
   }
   return { status: "answered", questionId: question.questionId, optionValue };
 }

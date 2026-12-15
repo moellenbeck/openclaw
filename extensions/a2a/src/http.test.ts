@@ -6,6 +6,7 @@ import { VERSION } from "openclaw/plugin-sdk/cli-runtime";
 import type { OpenClawConfig } from "openclaw/plugin-sdk/config-contracts";
 import { createDeferred } from "openclaw/plugin-sdk/extension-shared";
 import { resetPluginRuntimeStateForTest } from "openclaw/plugin-sdk/plugin-test-runtime";
+import { questionGatewayRuntime } from "openclaw/plugin-sdk/question-gateway-runtime";
 import { getRuntimeConfig } from "openclaw/plugin-sdk/runtime-config-snapshot";
 import {
   createMockIncomingRequest,
@@ -106,7 +107,7 @@ async function startHttpHarness(options?: {
   a2aConfig?: Partial<A2aChannelConfig>;
   onDispatch?: (message: Parameters<typeof dispatchA2aInbound>[0]) => Promise<void>;
 }) {
-  const { registry, controller, ctx } = createA2aGatewayFixture({
+  const { registry, controller, ctx, fileStore } = createA2aGatewayFixture({
     cfg: options?.config ?? {},
     version: VERSION,
     terminalStore: options?.terminalStore,
@@ -179,7 +180,7 @@ async function startHttpHarness(options?: {
     return {
       status: response.statusCode,
       json: async (): Promise<unknown> => JSON.parse(response.body ?? ""),
-      text: async () => response.body ?? "",
+      text: async () => String(response.body ?? ""),
     };
   };
 
@@ -190,6 +191,7 @@ async function startHttpHarness(options?: {
       await lifecycle;
     },
     taskStore,
+    fileStore,
     handler,
     runtime,
     onDispatch,
@@ -236,6 +238,136 @@ function sendRequest({
   );
 }
 
+it("keeps credential questions in the trusted dialog and checks source handoff before publishing", async () => {
+  const harness = await startHttpHarness({ onDispatch: async () => {} });
+  const response = await harness.post(
+    sendRequest({ messageId: "credential-source", returnImmediately: true }),
+  );
+  const {
+    result: { task },
+  } = (await response.json()) as { result: { task: { id: string } } };
+  const sender = a2aChannelPlugin.message?.send?.payload;
+  if (!sender) {
+    throw new Error("missing native question sender");
+  }
+  const payload = {
+    text: "Use the trusted credential dialog",
+    channelData: {
+      askUser: { questionId: "ask_2123456789abcdef0123456789abcdef", kind: "secret" },
+    },
+  };
+  const request = {
+    cfg: {},
+    accountId: "default",
+    to: "alpha",
+    text: payload.text,
+    replyToId: "credential-source",
+    payload,
+  };
+  await expect(
+    sender({
+      ...request,
+      assertDirectAdapterHandoff: () => {
+        throw new Error("source retired");
+      },
+    }),
+  ).rejects.toThrow("source retired");
+  expect(harness.taskStore.get(task.id, "alpha")?.status.state).toBe("TASK_STATE_WORKING");
+  await expect(sender({ ...request, to: "beta" })).rejects.toThrow("original active source task");
+  await sender(request);
+  await expectReply(harness.post(taskRequest(task.id)), {
+    result: { id: task.id, status: { state: "TASK_STATE_AUTH_REQUIRED" } },
+  });
+  const answer = vi.spyOn(questionGatewayRuntime, "resolveText");
+  await expectReply(
+    harness.post(
+      sendRequest({
+        taskId: task.id,
+        messageId: "credential-answer",
+        text: "synthetic-not-a-credential",
+      }),
+    ),
+    rpcError(-32004),
+  );
+  expect(answer).not.toHaveBeenCalled();
+});
+
+it("delivers native questions on the source task and deduplicates HTTP continuation", async () => {
+  const firstQuestion = "ask_0123456789abcdef0123456789abcdef";
+  const secondQuestion = "ask_1123456789abcdef0123456789abcdef";
+  const harness = await startHttpHarness({
+    onDispatch: async (message) => {
+      const sender = a2aChannelPlugin.message?.send?.payload;
+      if (!sender) {
+        throw new Error("missing native question sender");
+      }
+      await sender({
+        cfg: {},
+        accountId: "default",
+        to: message.peerName,
+        text: "Region?",
+        replyToId: message.messageId,
+        payload: {
+          text: "Region?",
+          channelData: { askUser: { questionId: firstQuestion, kind: "input" } },
+        },
+      });
+    },
+  });
+  const sent = await harness.post(sendRequest({ messageId: "question-source" }));
+  const {
+    result: { task },
+  } = (await sent.json()) as {
+    result: { task: { id: string; contextId: string; status: { state: string } } };
+  };
+  expect(task.status.state).toBe("TASK_STATE_INPUT_REQUIRED");
+  const answer = vi
+    .spyOn(questionGatewayRuntime, "resolveText")
+    .mockImplementation(async (params) => {
+      expect(params.caller).toEqual({ channelId: "a2a", accountId: "default", senderId: "alpha" });
+      expect(await params.authorize?.()).toBe(true);
+      harness.taskStore.resume(task.id, params.questionId);
+      if (params.questionId === firstQuestion) {
+        harness.taskStore.interrupt(task.id, "TASK_STATE_INPUT_REQUIRED", "Name?", secondQuestion);
+      } else {
+        await harness.taskStore.complete(task.id, "Questions answered");
+      }
+      return { status: "answered", questionId: params.questionId };
+    });
+  await expectReply(harness.post(sendRequest({ taskId: task.id, text: "EU" })), rpcError(-32602));
+  const firstAnswer = sendRequest({ taskId: task.id, messageId: "answer-region", text: "EU" });
+  await expectReply(harness.post(firstAnswer, "beta-secret"), rpcError(-32001));
+  await expectReply(
+    harness.post(firstAnswer),
+    taskResult({
+      id: task.id,
+      status: { state: "TASK_STATE_INPUT_REQUIRED", message: { messageId: secondQuestion } },
+    }),
+  );
+  await expectReply(
+    harness.post(firstAnswer),
+    taskResult({ id: task.id, status: { state: "TASK_STATE_INPUT_REQUIRED" } }),
+  );
+  expect(answer).toHaveBeenCalledOnce();
+  await expectReply(
+    harness.post(
+      sendRequest({
+        taskId: task.id,
+        contextId: "wrong",
+        messageId: "wrong-context",
+        text: "Demo",
+      }),
+    ),
+    rpcError(-32602),
+  );
+  await expectReply(
+    harness.post(sendRequest({ taskId: task.id, messageId: "answer-name", text: "Demo" })),
+    taskResult({ id: task.id, status: { state: "TASK_STATE_COMPLETED" } }),
+  );
+  expect(answer).toHaveBeenCalledTimes(2);
+  expect(harness.onDispatch).toHaveBeenCalledOnce();
+});
+
 it("serves the same retained terminal task only to its owner after an account restarts", async () => {
   const terminalStore = createTerminalStoreFixture();
   const first = await startHttpHarness({ terminalStore });
@@ -253,6 +385,33 @@ it("serves the same retained terminal task only to its owner after an account re
 });
 
 describe("A2A message replay", () => {
+  it("joins concurrent admission and starts no agent work before the durable write", async () => {
+    const terminalStore = createTerminalStoreFixture();
+    const gate = createDeferred<void>();
+    const register = terminalStore.active.register;
+    const persisted = vi
+      .spyOn(terminalStore.active, "register")
+      .mockImplementation(async (...args) => {
+        await gate.promise;
+        await register(...args);
+      });
+    const harness = await startHttpHarness({ terminalStore, onDispatch: async () => {} });
+    const request = sendRequest({ messageId: "admission", returnImmediately: true });
+    const first = harness.post(request);
+    const second = harness.post(request);
+    try {
+      await vi.waitFor(() => expect(persisted).toHaveBeenCalledOnce());
+      expect(harness.onDispatch).not.toHaveBeenCalled();
+    } finally {
+      gate.resolve();
+    }
+    const replies = await Promise.all([first, second]);
+    const results = await Promise.all(replies.map((reply) => reply.json()));
+    expect(results[0]).toMatchObject({ result: { task: { id: expect.any(String) } } });
+    expect(results[1]).toEqual(results[0]);
+    expect(harness.onDispatch).toHaveBeenCalledOnce();
+  });
+
   it("returns the existing task for a peer message ID before and after completion", async () => {
     const dispatch = vi.fn(async () => {});
     const harness = await startHttpHarness({ onDispatch: dispatch });
@@ -310,9 +469,21 @@ describe("A2A HTTP agent discovery", () => {
           },
         ],
         version: VERSION,
-        capabilities: { streaming: false, pushNotifications: false },
-        defaultInputModes: ["text/plain"],
-        defaultOutputModes: ["text/plain"],
+        capabilities: { streaming: true, pushNotifications: true },
+        defaultInputModes: [
+          "text/plain",
+          "application/octet-stream",
+          "image/*",
+          "audio/*",
+          "video/*",
+        ],
+        defaultOutputModes: [
+          "text/plain",
+          "application/octet-stream",
+          "image/*",
+          "audio/*",
+          "video/*",
+        ],
         skills: ["writer", "reviewer"].map((id) => ({
           id,
           name: id,
@@ -519,8 +690,8 @@ describe("A2A HTTP authentication and request limits", () => {
 
   it("preserves batch response IDs when aggregate results exceed the response limit", async () => {
     const harness = await startHttpHarness();
-    const taskA = harness.taskStore.create("ctx-large-a", "alpha", "large-a");
-    const taskB = harness.taskStore.create("ctx-large-b", "alpha", "large-b");
+    const taskA = await harness.taskStore.create("ctx-large-a", "alpha", "large-a");
+    const taskB = await harness.taskStore.create("ctx-large-b", "alpha", "large-b");
     await harness.taskStore.complete(taskA.id, "a".repeat(600 * 1024));
     await harness.taskStore.complete(taskB.id, "b".repeat(600 * 1024));
     const stringifySpy = vi.spyOn(JSON, "stringify");
@@ -566,9 +737,9 @@ describe("A2A JSON-RPC protocol boundary", () => {
       -32602,
     ],
     [
-      "file-only message",
+      "unsafe file URL",
       rpc("SendMessage", {
-        message: { role: "user", parts: [{ url: "https://example.test/file" }] },
+        message: { role: "user", parts: [{ url: "file:///etc/passwd" }] },
       }),
       -32602,
     ],
@@ -579,14 +750,14 @@ describe("A2A JSON-RPC protocol boundary", () => {
   });
 
   it.each([
-    ["CreateTaskPushNotificationConfig", -32003],
-    ["SetTaskPushNotificationConfig", -32003],
-    ["GetTaskPushNotificationConfig", -32003],
-    ["ListTaskPushNotificationConfig", -32003],
-    ["ListTaskPushNotificationConfigs", -32003],
-    ["DeleteTaskPushNotificationConfig", -32003],
-    ["SendStreamingMessage", -32004],
-    ["SubscribeToTask", -32004],
+    ["CreateTaskPushNotificationConfig", -32602],
+    ["SetTaskPushNotificationConfig", -32601],
+    ["GetTaskPushNotificationConfig", -32602],
+    ["ListTaskPushNotificationConfig", -32601],
+    ["ListTaskPushNotificationConfigs", -32602],
+    ["DeleteTaskPushNotificationConfig", -32602],
+    ["SendStreamingMessage", -32602],
+    ["SubscribeToTask", -32602],
     ["GetExtendedAgentCard", -32004],
     ["UnknownTaskPushNotificationConfig", -32601],
   ])("rejects %s with capability-specific error %s", async (method, code) => {
@@ -692,10 +863,32 @@ describe("A2A JSON-RPC protocol boundary", () => {
     const harness = await startHttpHarness({ onDispatch: async () => {} });
     const id = await workingTask(harness);
 
-    await expectReply(harness.post(taskRequest(id, "cancel", "tasks/cancel")), rpcError(-32004));
+    await expectReply(harness.post(taskRequest(id, "cancel", "tasks/cancel")), rpcError(-32002));
+    await expectReply(
+      harness.post(taskRequest(id, "foreign", "CancelTask"), "beta-secret"),
+      rpcError(-32001),
+    );
     await expectReply(harness.post(taskRequest(id, "after")), {
       result: { status: { state: "TASK_STATE_WORKING" } },
     });
+  });
+
+  it("returns and replays the persisted task after its cancellation owner confirms stopping", async () => {
+    const stop = vi.fn(async () => {});
+    const harness = await startHttpHarness({
+      onDispatch: async (message) => {
+        message.store.bindCancellation(message.taskId, stop);
+      },
+    });
+    const id = await workingTask(harness);
+    await expectReply(harness.post(taskRequest(id, "cancel", "CancelTask")), {
+      result: { id, status: { state: "TASK_STATE_CANCELED" } },
+    });
+    expect(stop).toHaveBeenCalledOnce();
+    await expectReply(harness.post(taskRequest(id, "after")), {
+      result: { id, status: { state: "TASK_STATE_CANCELED" } },
+    });
+    await expectReply(harness.post(taskRequest(id, "again", "CancelTask")), rpcError(-32002));
   });
 
   it("transitions the task to FAILED when inbound dispatch throws", async () => {
@@ -717,6 +910,45 @@ describe("A2A JSON-RPC protocol boundary", () => {
 });
 
 describe("A2A SendMessage task references", () => {
+  it("serves hosted file bytes only to their owning peer", async () => {
+    const harness = await startHttpHarness();
+    const id = "00000000-0000-4000-8000-000000000001";
+    await harness.fileStore.register(id, Buffer.from("file"), {
+      ownerPeer: "alpha",
+      fileName: "report.txt",
+      contentType: "text/plain",
+    });
+    const endpoint = `/a2a/v1?file=${id}`;
+    const result = await harness.get(endpoint, {
+      headers: { authorization: "Bearer alpha-secret" },
+    });
+    expect(result.status).toBe(200);
+    expect(await result.text()).toBe("file");
+    expect(
+      (await harness.get(endpoint, { headers: { authorization: "Bearer beta-secret" } })).status,
+    ).toBe(404);
+    expect((await harness.get(endpoint)).status).toBe(401);
+  });
+
+  it("admits file-only messages once and passes their ordered parts to native inbound dispatch", async () => {
+    const harness = await startHttpHarness();
+    const files = [{ raw: "ZmlsZQ==", filename: "report.txt", mediaType: "text/plain" }];
+    const request = rpc("SendMessage", {
+      message: { messageId: "file-message", role: "ROLE_USER", parts: files },
+    });
+    await expectReply(
+      harness.post(request),
+      taskResult({ status: { state: "TASK_STATE_COMPLETED" } }),
+    );
+    expect(harness.onDispatch).toHaveBeenCalledOnce();
+    expect(harness.onDispatch.mock.calls[0]![0]).toMatchObject({ files });
+    await expectReply(
+      harness.post(request),
+      taskResult({ status: { state: "TASK_STATE_COMPLETED" } }),
+    );
+    expect(harness.onDispatch).toHaveBeenCalledOnce();
+  });
+
   it.each([
     ["unknown", -32001],
     ["foreign", -32001],
@@ -728,7 +960,7 @@ describe("A2A SendMessage task references", () => {
     const referenced =
       kind === "unknown"
         ? undefined
-        : harness.taskStore.create(
+        : await harness.taskStore.create(
             "existing-context",
             kind === "foreign" ? "beta" : "alpha",
             "existing-message",
@@ -739,6 +971,7 @@ describe("A2A SendMessage task references", () => {
     const response = await harness.post(
       sendRequest({
         taskId: referenced?.id ?? "missing",
+        messageId: "referenced-message",
         contextId: kind === "conflicting context" ? "other-context" : undefined,
         returnImmediately: true,
       }),
@@ -757,7 +990,7 @@ describe("A2A SendMessage task references", () => {
 
   it("accepts a context-only follow-up as a new task", async () => {
     const harness = await startHttpHarness();
-    const original = harness.taskStore.create("shared-context", "alpha", "original-message");
+    const original = await harness.taskStore.create("shared-context", "alpha", "original-message");
     await harness.taskStore.complete(original.id, "original reply");
 
     await expectReply(
@@ -826,4 +1059,264 @@ describe("A2A HTTP authentication with unresolved token references", () => {
       expect(dispatched).toEqual(["kept"]);
     });
   });
+});
+
+it("streams native task progress, reconnects without dispatch, and isolates peers", async () => {
+  const harness = await startHttpHarness({ onDispatch: async () => {} });
+  await withServer(
+    (req, res) => {
+      void harness.handler(req, res);
+    },
+    async (baseUrl) => {
+      const post = (body: unknown, token = "alpha-secret") =>
+        fetch(`${baseUrl}/a2a/v1`, {
+          method: "POST",
+          headers: { ...wireHeaders, authorization: `Bearer ${token}` },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(10_000),
+        });
+      const request = {
+        ...sendRequest({ messageId: "stream-once" }),
+        method: "SendStreamingMessage",
+      };
+      const response = await post(request);
+      expect(response.headers.get("content-type")).toContain("text/event-stream");
+      const reader = response.body!.getReader();
+      const first = new TextDecoder().decode((await reader.read()).value);
+      const {
+        result: { task },
+      } = JSON.parse(first.split("data: ")[1]!.trim());
+      expect(task.status.state).toBe("TASK_STATE_WORKING");
+      harness.taskStore.preview(task.id, "Native progress");
+      const progress = new TextDecoder().decode((await reader.read()).value);
+      expect(progress).toContain("Native progress");
+      await reader.cancel();
+      await expectReply(
+        post(taskRequest(task.id, "foreign", "SubscribeToTask"), "beta-secret"),
+        rpcError(-32001),
+      );
+      const reconnected = await post(taskRequest(task.id, "reconnect", "SubscribeToTask"));
+      const replay = await post(request);
+      await harness.taskStore.complete(task.id, "Final answer");
+      for (const stream of [reconnected, replay]) {
+        const body = await stream.text();
+        expect(body).toContain("Native progress");
+        expect(body).toContain("Final answer");
+        expect(body).toContain("TASK_STATE_COMPLETED");
+      }
+      expect(harness.onDispatch).toHaveBeenCalledTimes(1);
+      const terminal = await post(request);
+      const events = (await terminal.text()).trim().split("\n\n");
+      expect(events).toHaveLength(1);
+      expect(JSON.parse(events[0]!.slice(6)).result.task.status.state).toBe("TASK_STATE_COMPLETED");
+      await expectReply(
+        post(taskRequest(task.id, "terminal-subscribe", "SubscribeToTask")),
+        rpcError(-32004),
+      );
+    },
+  );
+});
+
+it("stores peer-owned push configuration and delivers authenticated task snapshots", async () => {
+  const received: { authorization?: string; token?: string; body: unknown }[] = [];
+  await withServer(
+    (req, res) => {
+      void (async () => {
+        let body = "";
+        for await (const chunk of req) body += chunk;
+        received.push({
+          authorization: req.headers.authorization,
+          token: String(req.headers["x-a2a-notification-token"] ?? ""),
+          body: JSON.parse(body),
+        });
+        res.writeHead(204).end();
+      })();
+    },
+    async (url) => {
+      const harness = await startHttpHarness({
+        a2aConfig: {
+          peers: { alpha: { token: "alpha-secret", url }, beta: { token: "beta-secret" } },
+        },
+        onDispatch: async () => {},
+      });
+      const taskId = await workingTask(harness);
+      const config = {
+        taskId,
+        id: "notice",
+        url,
+        token: "notification-token",
+        authentication: { scheme: "Bearer", credentials: "callback-only" },
+      };
+      await expectReply(harness.post(rpc("CreateTaskPushNotificationConfig", config)), {
+        result: config,
+      });
+      await vi.waitFor(() => expect(received.length).toBeGreaterThan(0));
+      await expectReply(
+        harness.post(rpc("GetTaskPushNotificationConfig", { taskId, id: "notice" }), "beta-secret"),
+        rpcError(-32001),
+      );
+      await expectReply(harness.post(rpc("ListTaskPushNotificationConfigs", { taskId })), {
+        result: { configs: [config], nextPageToken: "" },
+      });
+      await harness.taskStore.complete(taskId, "finished");
+      await vi.waitFor(() =>
+        expect(received.at(-1)).toMatchObject({
+          authorization: "Bearer callback-only",
+          token: "notification-token",
+          body: { task: { id: taskId, status: { state: "TASK_STATE_COMPLETED" } } },
+        }),
+      );
+      await expectReply(
+        harness.post(rpc("DeleteTaskPushNotificationConfig", { taskId, id: "notice" })),
+        { result: {} },
+      );
+      await expectReply(
+        harness.post(rpc("GetTaskPushNotificationConfig", { taskId, id: "notice" })),
+        rpcError(-32001),
+      );
+      await harness.stop();
+    },
+  );
+});
+
+it("bounds push retries for changed snapshots and ignores transient previews", async () => {
+  const states: string[] = [];
+  let firstResponse: (() => void) | undefined;
+  await withServer(
+    (req, res) => {
+      void (async () => {
+        let body = "";
+        for await (const chunk of req) body += chunk;
+        states.push(JSON.parse(body).task.status.state);
+        if (states.length === 1) {
+          firstResponse = () => res.writeHead(503).end();
+        } else {
+          res.writeHead(503).end();
+        }
+      })();
+    },
+    async (url) => {
+      const harness = await startHttpHarness({
+        a2aConfig: { peers: { alpha: { token: "alpha-secret", url } } },
+        onDispatch: async () => {},
+      });
+      const taskId = await workingTask(harness);
+      await expectReply(
+        harness.post(rpc("CreateTaskPushNotificationConfig", { taskId, id: "bounded", url })),
+        { result: { id: "bounded" } },
+      );
+      await vi.waitFor(() => expect(firstResponse).toBeDefined());
+      for (let index = 0; index < 10; index++)
+        harness.taskStore.preview(taskId, `preview ${index}`);
+      await harness.taskStore.complete(taskId, "done");
+      firstResponse!();
+      await vi.waitFor(
+        () => expect(states.filter((state) => state === "TASK_STATE_COMPLETED")).toHaveLength(5),
+        { timeout: 22_000 },
+      );
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      expect(states).toEqual([
+        "TASK_STATE_WORKING",
+        ...Array.from({ length: 5 }, () => "TASK_STATE_COMPLETED"),
+      ]);
+      await expectReply(harness.post(taskRequest(taskId)), {
+        result: { status: { state: "TASK_STATE_COMPLETED" } },
+      });
+      await harness.stop();
+    },
+  );
+}, 30_000);
+
+it("lists only peer-owned tasks with filters, bounded history, artifacts, and scoped pagination", async () => {
+  const harness = await startHttpHarness({ onDispatch: async () => {} });
+  const ids: string[] = [];
+  for (const [messageId, peer, contextId] of [
+    ["one", "alpha-secret", "listed"],
+    ["two", "alpha-secret", "listed"],
+    ["foreign", "beta-secret", "listed"],
+    ["separate", "alpha-secret", "elsewhere"],
+  ]) {
+    const response = await harness.post(
+      sendRequest({ messageId, contextId, returnImmediately: true }),
+      peer,
+    );
+    const { result } = (await response.json()) as { result: { task: { id: string } } };
+    ids.push(result.task.id);
+  }
+  await harness.taskStore.complete(ids[0]!, "first result");
+  const completed = harness.taskStore.get(ids[0]!, "alpha")!;
+  completed.status.timestamp = "2026-01-01T10:00:00.000Z";
+  completed.history = [
+    { messageId: "h1", role: "ROLE_USER", parts: [{ text: "first" }] },
+    { messageId: "h2", role: "ROLE_AGENT", parts: [{ text: "last" }] },
+  ];
+  harness.taskStore.get(ids[1]!, "alpha")!.status.timestamp = "2026-01-02T10:00:00.000Z";
+  const first = await harness.post(rpc("ListTasks", { contextId: "listed", pageSize: 1 }));
+  const { result: page } = (await first.json()) as {
+    result: {
+      tasks: { id: string; artifacts: unknown[] }[];
+      nextPageToken: string;
+      pageSize: number;
+      totalSize: number;
+    };
+  };
+  expect(page).toMatchObject({ tasks: [{ id: ids[1], artifacts: [] }], pageSize: 1, totalSize: 2 });
+  expect(page.nextPageToken).not.toBe("");
+  await expectReply(
+    harness.post(
+      rpc("ListTasks", { contextId: "listed", pageSize: 1, pageToken: page.nextPageToken }),
+    ),
+    { result: { tasks: [{ id: ids[0], artifacts: [] }], nextPageToken: "", totalSize: 2 } },
+  );
+  await expectReply(
+    harness.post(
+      rpc("ListTasks", {
+        contextId: "listed",
+        status: "TASK_STATE_COMPLETED",
+        includeArtifacts: true,
+        historyLength: 1,
+      }),
+    ),
+    {
+      result: {
+        tasks: [
+          {
+            id: ids[0],
+            artifacts: [{ parts: [{ text: "first result" }] }],
+            history: [{ messageId: "h2" }],
+          },
+        ],
+        totalSize: 1,
+      },
+    },
+  );
+  await expectReply(
+    harness.post(
+      rpc("ListTasks", { contextId: "listed", statusTimestampAfter: "2026-01-02T10:00:00Z" }),
+    ),
+    { result: { tasks: [{ id: ids[1] }], totalSize: 1 } },
+  );
+  await expectReply(harness.post(rpc("ListTasks", { contextId: "listed" }), "beta-secret"), {
+    result: { tasks: [{ id: ids[2] }], totalSize: 1 },
+  });
+  await expectReply(
+    harness.post(rpc("ListTasks", { contextId: "elsewhere", pageToken: page.nextPageToken })),
+    rpcError(-32602),
+  );
+  await expectReply(
+    harness.post(
+      rpc("ListTasks", { contextId: "listed", pageToken: page.nextPageToken }),
+      "beta-secret",
+    ),
+    rpcError(-32602),
+  );
+  for (const params of [
+    { pageSize: 0 },
+    { pageSize: 101 },
+    { status: "invalid" },
+    { historyLength: -1 },
+    { statusTimestampAfter: "yesterday" },
+  ]) {
+    await expectReply(harness.post(rpc("ListTasks", params)), rpcError(-32602));
+  }
 });

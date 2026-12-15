@@ -1,5 +1,4 @@
 import { normalizeStringEntries } from "@openclaw/normalization-core/string-normalization";
-import { emitAgentEvent } from "../infra/agent-events.js";
 import { lookupCronRunExecSource } from "../infra/cron-run-exec-source.js";
 import { emitTrustedSecurityEvent } from "../infra/diagnostic-events.js";
 import {
@@ -78,6 +77,7 @@ import {
   createExecApprovalRequestRoute,
   execDeniedError,
   resolveExecApprovalWaitOutcome,
+  withExecApprovalLifecycle,
   resolveExecHostApprovalContext,
   sendExecApprovalFollowupResult,
 } from "./bash-tools.exec-host-shared.js";
@@ -911,29 +911,10 @@ export async function processGatewayAllowlist(
       });
 
     if (unavailableReason === null && params.approvalFollowupMode === undefined) {
-      const emitApprovalLifecycle = (phase: "waiting-approval" | "approval-resolved") => {
-        if (params.runId) {
-          emitAgentEvent({
-            runId: params.runId,
-            sessionKey: params.sessionKey,
-            sessionId: params.sessionId,
-            stream: "lifecycle",
-            data: {
-              phase,
-              approvalId,
-              toolCallId: params.toolCallId,
-              ...(phase === "waiting-approval" ? { command: params.command, host: "gateway" } : {}),
-            },
-          });
-        }
-      };
-      emitApprovalLifecycle("waiting-approval");
-      let approvalDecision: Awaited<ReturnType<typeof resolveApprovalForExecution>>;
-      try {
-        approvalDecision = await resolveApprovalForExecution(() => undefined);
-      } finally {
-        emitApprovalLifecycle("approval-resolved");
-      }
+      const approvalDecision = await withExecApprovalLifecycle(
+        { ...params, approvalId, host: "gateway" },
+        () => resolveApprovalForExecution(() => undefined),
+      );
       if (approvalDecision.runAborted) {
         params.signal?.throwIfAborted();
       }

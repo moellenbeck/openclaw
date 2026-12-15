@@ -15,6 +15,7 @@ export function createChannelQuestionPromptDelivery(params: {
   to?: string | number | null;
   accountId?: string;
   threadId?: string | number | null;
+  replyToId?: string;
 }): QuestionPromptDelivery | undefined {
   const cfg = params.cfg;
   const channel = normalizeMessageChannel(params.channel);
@@ -31,6 +32,7 @@ export function createChannelQuestionPromptDelivery(params: {
         to,
         accountId: params.accountId,
         threadId: params.threadId ?? undefined,
+        replyToId: params.replyToId,
         payloads: [payload],
         bestEffort: false,
         durability: "required",

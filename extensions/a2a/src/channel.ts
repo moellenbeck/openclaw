@@ -11,10 +11,15 @@ import {
   createMessageReceiptFromOutboundResults,
   defineChannelMessageAdapter,
   waitUntilAbort,
+  type ChannelMessageSendTextContext,
+  type ChannelMessageSendMediaContext,
+  type ChannelMessageSendPayloadContext,
 } from "openclaw/plugin-sdk/channel-outbound";
 import { isTrustedProxyAddress } from "openclaw/plugin-sdk/core";
 import { channelReadyPatch, channelStoppedPatch } from "openclaw/plugin-sdk/gateway-runtime";
 import { sendJsonNoStore as writeJsonResponse } from "openclaw/plugin-sdk/http-response-runtime";
+import { buildHostedOutboundMediaResponseHeaders } from "openclaw/plugin-sdk/outbound-media";
+import { resolveOutboundMediaUrls } from "openclaw/plugin-sdk/reply-payload";
 import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
 import {
   createComputedAccountStatusAdapter,
@@ -35,19 +40,32 @@ import {
 } from "openclaw/plugin-sdk/webhook-request-guards";
 import { DEFAULT_ACCOUNT_ID } from "./accounts.js";
 import { A2A_CHANNEL_ID, a2aChannelSetupPlugin } from "./channel-base.js";
+import { openA2aFileStore, publishA2aReplyFiles, readA2aFile } from "./file-store.js";
 import { dispatchA2aInbound } from "./inbound.js";
+import { a2aMessageActions } from "./message-actions.js";
 import { sendA2aChannelText } from "./outbound.js";
 import {
   A2aProtocolError,
+  A2aListTasksParamsSchema,
   A2aRpcRequestSchema,
+  A2aPushConfigSchema,
+  A2aPushRequestSchema,
   A2aSendMessageParamsSchema,
   A2aTaskRequestParamsSchema,
   extractA2aMessageText,
+  extractA2aMessageFiles,
   resolveA2aRpcMethod,
 } from "./protocol.js";
+import { A2aPushNotifications, openA2aPushStore } from "./push.js";
+import {
+  bindA2aQuestionTaskStore,
+  deliverA2aQuestion,
+  readA2aQuestionPrompt,
+} from "./question-delivery.js";
 import { filterA2aReplyPayload } from "./reply-payload.js";
 import { getA2aChannelRuntime } from "./runtime.js";
-import { A2aTaskStore, openTerminalStore } from "./task-store.js";
+import { A2aTaskStore, isTerminalTask, openTerminalStore, openActiveStore } from "./task-store.js";
+import { streamA2aTask } from "./task-stream.js";
 import type { A2aChannelConfig, ResolvedA2aChannelAccount } from "./types.js";
 
 const MAX_REQUEST_BODY_BYTES = 1024 * 1024;
@@ -132,34 +150,103 @@ function normalizeA2aChannelTarget(raw: string): string | undefined {
   return /^[a-z0-9][a-z0-9._-]{0,63}$/.test(target) ? target : undefined;
 }
 
+async function sendA2aMessageText(ctx: ChannelMessageSendTextContext) {
+  const result = await sendA2aChannelText({
+    cfg: ctx.cfg,
+    accountId: ctx.accountId,
+    to: ctx.to,
+    text: ctx.text,
+    taskId: ctx.replyToIdSource === "implicit" ? undefined : (ctx.replyToId ?? undefined),
+    abortSignal: ctx.signal,
+    assertDirectAdapterHandoff: ctx.assertDirectAdapterHandoff,
+  });
+  return {
+    messageId: result.messageId,
+    receipt: createMessageReceiptFromOutboundResults({
+      results: [
+        { channel: A2A_CHANNEL_ID, messageId: result.messageId, meta: { a2a: result.a2a } },
+      ],
+      kind: "text",
+    }),
+  };
+}
+
+async function sendA2aMessageFiles(
+  ctx: ChannelMessageSendMediaContext | ChannelMessageSendPayloadContext,
+) {
+  const { sendA2aChannelFiles } = await import("./outbound-files.js");
+  const result = await sendA2aChannelFiles({
+    ...ctx,
+    text: "payload" in ctx ? (ctx.payload.text ?? ctx.text) : ctx.text,
+    mediaUrls: "payload" in ctx ? resolveOutboundMediaUrls(ctx.payload) : [ctx.mediaUrl],
+    taskId: ctx.replyToIdSource === "implicit" ? undefined : (ctx.replyToId ?? undefined),
+    abortSignal: ctx.signal,
+  });
+  return {
+    messageId: result.messageId,
+    receipt: createMessageReceiptFromOutboundResults({
+      results: [
+        { channel: A2A_CHANNEL_ID, messageId: result.messageId, meta: { a2a: result.a2a } },
+      ],
+      kind: "media",
+    }),
+  };
+}
+
 const a2aChannelMessageAdapter = defineChannelMessageAdapter({
   id: A2A_CHANNEL_ID,
-  durableFinal: { capabilities: { text: true } },
+  durableFinal: {
+    capabilities: { text: true, media: true },
+  },
   send: {
-    text: async (ctx) => {
-      const result = await sendA2aChannelText({
-        cfg: ctx.cfg,
-        accountId: ctx.accountId,
-        to: ctx.to,
-        text: ctx.text,
-        assertDirectAdapterHandoff: ctx.assertDirectAdapterHandoff,
+    payload: async (ctx) => {
+      if (!readA2aQuestionPrompt(ctx.payload)) {
+        if (
+          ctx.payload.channelData ||
+          ctx.payload.presentation ||
+          ctx.payload.interactive ||
+          ctx.payload.attachments?.length ||
+          ctx.payload.location
+        ) {
+          throw new Error("A2A structured payload is not supported");
+        }
+        if (resolveOutboundMediaUrls(ctx.payload).length) {
+          return sendA2aMessageFiles(ctx);
+        }
+        return sendA2aMessageText({ ...ctx, text: ctx.payload.text ?? ctx.text });
+      }
+      const peerName = normalizeA2aChannelTarget(ctx.to);
+      if (!peerName) {
+        throw new Error("A2A question target is invalid");
+      }
+      const messageId = await deliverA2aQuestion({
+        ...ctx,
+        accountId: ctx.accountId ?? DEFAULT_ACCOUNT_ID,
+        peerName,
       });
       return {
-        messageId: result.messageId,
+        messageId,
         receipt: createMessageReceiptFromOutboundResults({
-          results: [{ channel: A2A_CHANNEL_ID, messageId: result.messageId }],
+          results: [{ channel: A2A_CHANNEL_ID, messageId }],
           kind: "text",
         }),
       };
     },
+    text: sendA2aMessageText,
+    media: sendA2aMessageFiles,
   },
 });
 
 export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = createChatChannelPlugin({
   base: {
     ...a2aChannelSetupPlugin,
+    actions: a2aMessageActions,
+    agentPrompt: { questionInputMode: "buttons" },
     messaging: {
-      transformReplyPayload: ({ payload }) => filterA2aReplyPayload(payload),
+      transformReplyPayload: ({ payload }) =>
+        readA2aQuestionPrompt(payload)
+          ? { ...payload, presentation: undefined, presentationTextMode: undefined }
+          : filterA2aReplyPayload(payload),
       normalizeTarget: normalizeA2aChannelTarget,
       inferTargetChatType: () => "direct",
       targetResolver: {
@@ -257,17 +344,23 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
         const version = runtime.version;
         // SAFETY: Gateway injects its full runtime despite the narrowed public contract.
         const channelRuntime = (ctx.channelRuntime ?? runtime.channel) as PluginRuntime["channel"];
-        const store = new A2aTaskStore(openTerminalStore(runtime, account.accountId));
+        const store = new A2aTaskStore(
+          openTerminalStore(runtime, account.accountId),
+          openActiveStore(runtime, account.accountId),
+        );
+        const fileStore = openA2aFileStore(runtime, account.accountId);
         await store.restore();
+        const push = new A2aPushNotifications(
+          openA2aPushStore(runtime, account.accountId),
+          store,
+          account,
+          (message) => ctx.log?.warn(message),
+        );
+        await push.restore();
+        const releaseQuestionStore = bindA2aQuestionTaskStore(account.accountId, store);
+        let activeStreams = 0;
         const unregisterRoutes: Array<() => void> = [];
-        function createAgentCard(request: IncomingMessage) {
-          const exposed = a2aConfig.exposeAgents;
-          const agentIds = listAgentIds(config).filter(
-            (agentId) => !exposed?.length || exposed.includes(agentId),
-          );
-          const instanceName =
-            (agentIds[0] ? resolveAgentConfig(config, agentIds[0])?.name?.trim() : undefined) ||
-            "OpenClaw";
+        function resolveA2aEndpoint(request: IncomingMessage) {
           let advertisedOrigin = a2aConfig.advertisedUrl;
           if (advertisedOrigin == null) {
             const trustedProxies = runtime.config.current().gateway?.trustedProxies;
@@ -276,23 +369,45 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
               trustedProxies ? [...trustedProxies] : undefined,
             );
           }
+          return `${advertisedOrigin.replace(/\/+$/, "")}/a2a/v1`;
+        }
+        function createAgentCard(request: IncomingMessage) {
+          const exposed = a2aConfig.exposeAgents;
+          const agentIds = listAgentIds(config).filter(
+            (agentId) => !exposed?.length || exposed.includes(agentId),
+          );
+          const instanceName =
+            (agentIds[0] ? resolveAgentConfig(config, agentIds[0])?.name?.trim() : undefined) ||
+            "OpenClaw";
           return {
             name: instanceName,
             description: "OpenClaw agent gateway using the Agent2Agent protocol.",
             supportedInterfaces: [
               {
-                url: `${advertisedOrigin.replace(/\/+$/, "")}/a2a/v1`,
+                url: resolveA2aEndpoint(request),
                 protocolBinding: "JSONRPC",
                 protocolVersion: "1.0",
               },
             ],
             version,
             capabilities: {
-              streaming: false,
-              pushNotifications: false,
+              streaming: true,
+              pushNotifications: true,
             },
-            defaultInputModes: ["text/plain"],
-            defaultOutputModes: ["text/plain"],
+            defaultInputModes: [
+              "text/plain",
+              "application/octet-stream",
+              "image/*",
+              "audio/*",
+              "video/*",
+            ],
+            defaultOutputModes: [
+              "text/plain",
+              "application/octet-stream",
+              "image/*",
+              "audio/*",
+              "video/*",
+            ],
             skills: agentIds.map((agentId) => ({
               id: agentId,
               name: agentId,
@@ -326,6 +441,8 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
           async function processRpcRequest(
             input: unknown,
             peerName: string,
+            httpRequest: IncomingMessage,
+            streamResponse?: ServerResponse,
           ): Promise<A2aRpcResponse | undefined> {
             const parsed = A2aRpcRequestSchema.safeParse(input);
             const candidateId = isRecord(input) ? input.id : undefined;
@@ -352,13 +469,78 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 throw new A2aProtocolError(-32601, `Method not found: ${request.method}`);
               }
               if (method === "unsupported") {
-                throw new A2aProtocolError(
-                  -32004,
-                  "Unsupported operation; supported methods are SendMessage and GetTask",
-                );
+                throw new A2aProtocolError(-32004, "Unsupported A2A operation");
               }
 
-              if (method === "SendMessage") {
+              const streaming = method === "SendStreamingMessage" || method === "SubscribeToTask";
+              if (streaming && (!streamResponse || notification)) {
+                throw new A2aProtocolError(
+                  -32600,
+                  "Streaming requires a single request with an id",
+                );
+              }
+              if (streaming && activeStreams >= 64) {
+                throw new A2aProtocolError(-32000, "A2A stream capacity reached; retry later");
+              }
+              const openStream = (task: Parameters<typeof streamA2aTask>[0]["task"]) => {
+                if (!streamResponse) {
+                  return;
+                }
+                activeStreams++;
+                streamA2aTask({
+                  response: streamResponse,
+                  id,
+                  task,
+                  store,
+                  signal: ctx.abortSignal,
+                  release: () => {
+                    activeStreams--;
+                  },
+                });
+              };
+
+              if (method === "ListTasks") {
+                const params = A2aListTasksParamsSchema.safeParse(request.params ?? {});
+                if (!params.success) {
+                  throw new A2aProtocolError(-32602, "Invalid ListTasks filters or pagination");
+                }
+                result = store.list(peerName, params.data);
+              } else if (method === "CreateTaskPushNotificationConfig") {
+                const parsedConfig = A2aPushConfigSchema.safeParse(request.params);
+                if (!parsedConfig.success || !parsedConfig.data.taskId) {
+                  throw new A2aProtocolError(
+                    -32602,
+                    "Push configuration requires taskId and a valid URL",
+                  );
+                }
+                const { taskId } = parsedConfig.data;
+                if (!store.get(taskId, peerName)) {
+                  throw new A2aProtocolError(-32001, "Task not found");
+                }
+                result = await push.create(
+                  { ...parsedConfig.data, taskId, id: parsedConfig.data.id ?? randomUUID() },
+                  peerName,
+                );
+              } else if (
+                method === "GetTaskPushNotificationConfig" ||
+                method === "ListTaskPushNotificationConfigs" ||
+                method === "DeleteTaskPushNotificationConfig"
+              ) {
+                const params = A2aPushRequestSchema.safeParse(request.params);
+                if (
+                  !params.success ||
+                  (method !== "ListTaskPushNotificationConfigs" && !params.data.id)
+                ) {
+                  throw new A2aProtocolError(-32602, "Invalid push configuration request");
+                }
+                const { taskId, id: configId, pageSize, pageToken } = params.data;
+                result =
+                  method === "ListTaskPushNotificationConfigs"
+                    ? push.list(taskId, peerName, pageSize, pageToken)
+                    : method === "GetTaskPushNotificationConfig"
+                      ? push.get(taskId, configId!, peerName)
+                      : await push.delete(taskId, configId!, peerName);
+              } else if (method === "SendMessage" || method === "SendStreamingMessage") {
                 const send = A2aSendMessageParamsSchema.safeParse(request.params);
                 if (!send.success) {
                   throw new A2aProtocolError(
@@ -366,15 +548,37 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                     "Invalid SendMessage params: message and parts required",
                   );
                 }
+                const notificationConfig = send.data.configuration?.taskPushNotificationConfig;
+                if (notificationConfig) {
+                  await push.validate(notificationConfig, peerName);
+                  if (
+                    notificationConfig.taskId &&
+                    notificationConfig.taskId !== send.data.message.taskId
+                  ) {
+                    throw new A2aProtocolError(-32602, "Push taskId must match the message taskId");
+                  }
+                }
+                const fileEndpoint = resolveA2aEndpoint(httpRequest);
                 const message = send.data.message;
-                const text = extractA2aMessageText(message.parts);
+                const files = extractA2aMessageFiles(message.parts);
+                const text =
+                  extractA2aMessageText(message.parts) ??
+                  (files.length ? "<media:attachment>" : undefined);
                 if (!text) {
                   throw new A2aProtocolError(
                     -32602,
-                    "Message must contain at least one usable text part",
+                    "Message must contain at least one usable text or file part",
                   );
                 }
+                const messageId = message.messageId ?? randomUUID();
+                let task;
                 if (message.taskId !== undefined) {
+                  if (files.length) {
+                    throw new A2aProtocolError(
+                      -32004,
+                      "Question answers require text; send files in a new task",
+                    );
+                  }
                   const referencedTask = store.get(message.taskId, peerName);
                   if (!referencedTask) {
                     throw new A2aProtocolError(-32001, "Task not found");
@@ -388,29 +592,84 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                       "Message contextId does not match the referenced task",
                     );
                   }
-                  throw new A2aProtocolError(
-                    -32004,
-                    "Task continuation is not supported; omit taskId and reuse contextId to start a new task",
+                  if (message.messageId === undefined) {
+                    throw new A2aProtocolError(
+                      -32602,
+                      "Task continuation requires a stable messageId",
+                    );
+                  }
+                  task = await store.continue(
+                    referencedTask.id,
+                    peerName,
+                    messageId,
+                    async (questionId) => {
+                      const { questionGatewayRuntime } =
+                        await import("openclaw/plugin-sdk/question-gateway-runtime");
+                      const outcome = await questionGatewayRuntime.resolveText({
+                        cfg: config,
+                        version: 2,
+                        questionId,
+                        inputText: text,
+                        caller: {
+                          channelId: A2A_CHANNEL_ID,
+                          accountId: account.accountId,
+                          senderId: peerName,
+                        },
+                        authorize: () =>
+                          referencedTask.status.state === "TASK_STATE_INPUT_REQUIRED" &&
+                          referencedTask.status.message?.messageId === questionId,
+                      });
+                      if (outcome.status !== "answered") {
+                        throw new A2aProtocolError(
+                          -32004,
+                          outcome.status === "denied"
+                            ? "Question answer was not authorized"
+                            : "Question is no longer pending",
+                        );
+                      }
+                    },
+                  );
+                } else {
+                  task = await store.create(
+                    message.contextId ?? `ctx-${randomUUID()}`,
+                    peerName,
+                    messageId,
                   );
                 }
-                const messageId = message.messageId ?? randomUUID();
-                const task = store.create(
-                  message.contextId ?? `ctx-${randomUUID()}`,
-                  peerName,
-                  messageId,
-                );
-                if (store.start(task.id)) {
+                if (notificationConfig) {
+                  await push.create(
+                    {
+                      ...notificationConfig,
+                      taskId: task.id,
+                      id: notificationConfig.id ?? "initial",
+                    },
+                    peerName,
+                  );
+                }
+                if (message.taskId === undefined && store.start(task.id)) {
                   void runDetachedWebhookWork(async () => {
                     await dispatchA2aInbound({
                       account,
                       config,
                       channelRuntime,
+                      events: runtime.events,
+                      publishReplyMedia: (payloads, agentId, signal) =>
+                        publishA2aReplyFiles({
+                          store: fileStore,
+                          payloads,
+                          cfg: config,
+                          agentId,
+                          ownerPeer: peerName,
+                          endpoint: fileEndpoint,
+                          signal,
+                        }),
                       store,
                       taskId: task.id,
                       contextId: task.contextId,
                       messageId,
                       peerName,
                       text,
+                      files,
                       signal: ctx.abortSignal,
                     });
                   })
@@ -420,6 +679,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                     });
                 }
 
+                if (streaming) {
+                  openStream(task);
+                  return undefined;
+                }
                 if (!send.data.configuration?.returnImmediately) {
                   const timeoutMs = a2aConfig.replyTimeoutMs ?? DEFAULT_REPLY_TIMEOUT_MS;
                   await store.wait(task, timeoutMs);
@@ -434,7 +697,17 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 if (!task) {
                   throw new A2aProtocolError(-32001, "Task not found");
                 }
-                result = task;
+                if (streaming) {
+                  if (isTerminalTask(task)) {
+                    throw new A2aProtocolError(
+                      -32004,
+                      "Cannot subscribe to a terminal task; use GetTask to read its result",
+                    );
+                  }
+                  openStream(task);
+                  return undefined;
+                }
+                result = method === "CancelTask" ? await store.cancel(task.id, peerName) : task;
               }
             } catch (error) {
               if (notification) {
@@ -460,6 +733,38 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 pathname === "/.well-known/agent.json")
             ) {
               writeJsonResponse(response, 200, createAgentCard(request));
+              return true;
+            }
+
+            if ((request.method === "GET" || request.method === "HEAD") && pathname === "/a2a/v1") {
+              const peerName = resolvePeerName(request, a2aConfig);
+              if (!peerName) {
+                writeJsonResponse(response, 401, { error: "Unauthorized" });
+                return true;
+              }
+              if (isRateLimited(peerName)) {
+                writeJsonResponse(response, 429, { error: "Peer is rate limited" });
+                return true;
+              }
+              const id = new URL(request.url ?? "/", "http://localhost").searchParams.get("file");
+              const file =
+                id && /^[a-f0-9-]{36}$/.test(id)
+                  ? await readA2aFile(fileStore, id, peerName)
+                  : undefined;
+              if (!file) {
+                writeJsonResponse(response, 404, { error: "File not found" });
+                return true;
+              }
+              for (const [name, value] of Object.entries(
+                buildHostedOutboundMediaResponseHeaders({
+                  ...file.metadata,
+                  byteLength: file.sizeBytes,
+                }),
+              )) {
+                response.setHeader(name, value);
+              }
+              response.statusCode = 200;
+              response.end(request.method === "HEAD" ? undefined : Buffer.from(file.bytes));
               return true;
             }
 
@@ -540,11 +845,16 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 return true;
               }
               const responses = (
-                await Promise.all(payload.map((entry) => processRpcRequest(entry, peerName)))
+                await Promise.all(
+                  payload.map((entry) => processRpcRequest(entry, peerName, request)),
+                )
               ).filter((entry): entry is A2aRpcResponse => entry !== undefined);
               result = responses.length > 0 ? responses : undefined;
             } else {
-              result = await processRpcRequest(payload, peerName);
+              result = await processRpcRequest(payload, peerName, request, response);
+              if (response.headersSent) {
+                return true;
+              }
             }
             if (result) {
               writeRpcResponse(response, result);
@@ -576,6 +886,8 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
           for (const unregister of unregisterRoutes.toReversed()) {
             unregister();
           }
+          releaseQuestionStore();
+          await push.stop();
           await store.stop();
           ctx.setStatus(channelStoppedPatch({ accountId: account.accountId }));
         }
@@ -588,6 +900,15 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
     attachedResults: {
       channel: A2A_CHANNEL_ID,
       sendText: sendA2aChannelText,
+      sendMedia: async (ctx) => {
+        if (!ctx.mediaUrl) {
+          throw new Error("A2A media send requires mediaUrl");
+        }
+        return (await import("./outbound-files.js")).sendA2aChannelFiles({
+          ...ctx,
+          mediaUrls: [ctx.mediaUrl],
+        });
+      },
     },
   },
 });

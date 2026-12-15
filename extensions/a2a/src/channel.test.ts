@@ -100,6 +100,23 @@ describe("A2A channel configuration", () => {
 });
 
 describe("A2A channel message adapter", () => {
+  it("delivers an ordinary text payload through the registered payload sender", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: { id: "text-task" } } }));
+    const send = a2aChannelPlugin.message?.send?.payload;
+    assert(send);
+    const handoff = vi.fn();
+    const result = await send({ ...sendParams(handoff), payload: { text: "hello" } });
+    expect(result.messageId).toBe("text-task");
+    expect(handoff).toHaveBeenCalledOnce();
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body))).toMatchObject({
+      method: "SendMessage",
+      params: { message: { parts: [{ text: "hello" }] } },
+    });
+  });
+
   it.each(["preferred", "legacy"] as const)(
     "checks authority after transport preparation through the %s registered send",
     async (surface) => {
@@ -145,8 +162,8 @@ describe("A2A channel message adapter", () => {
       );
 
     const adapter = a2aChannelPlugin.message;
-    expect(adapter?.durableFinal?.capabilities).toEqual({ text: true });
-    expect(adapter?.send?.media).toBeUndefined();
+    expect(adapter?.durableFinal?.capabilities).toEqual({ text: true, media: true });
+    expect(adapter?.send?.media).toBeTypeOf("function");
     const assertDirectAdapterHandoff = vi.fn();
 
     const result = await sender("preferred")(sendParams(assertDirectAdapterHandoff, "a2a:hermes"));
@@ -187,5 +204,200 @@ describe("A2A channel message adapter", () => {
     ).resolves.toMatchObject({ channel: "a2a", messageId: "task-42" });
     expect(fetchSpy).toHaveBeenCalledOnce();
     expect(assertLegacyHandoff).toHaveBeenCalledOnce();
+  });
+});
+
+describe("A2A message tool task results", () => {
+  const task = (state: string) => ({
+    id: "remote-task",
+    contextId: "remote-context",
+    status: { state },
+    artifacts:
+      state === "TASK_STATE_COMPLETED"
+        ? [{ artifactId: "answer", parts: [{ text: "remote answer" }] }]
+        : [],
+  });
+  const invoke = async (action: "send" | "read", params: Record<string, unknown> = {}) => {
+    const handler = a2aChannelPlugin.actions?.handleAction;
+    assert(handler, "A2A must expose remote task results through the shared message tool");
+    return handler({
+      action,
+      channel: "a2a",
+      cfg: createA2aSendConfig(),
+      params: { to: "hermes", message: "hello", messageId: "remote-task", ...params },
+    });
+  };
+
+  it("sends a file-only message through the message tool using the admitted media reader", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_COMPLETED") } }));
+    const readFile = vi.fn(async () => Buffer.from("file bytes"));
+    const handler = a2aChannelPlugin.actions!.handleAction!;
+    await handler({
+      action: "send",
+      channel: "a2a",
+      cfg: createA2aSendConfig(),
+      params: { to: "hermes", media: "/workspace/result.txt" },
+      mediaAccess: { localRoots: ["/workspace"], readFile },
+    });
+    expect(readFile).toHaveBeenCalledExactlyOnceWith("/workspace/result.txt");
+    const request = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body));
+    expect(request.params.message.parts).toEqual([
+      {
+        raw: Buffer.from("file bytes").toString("base64"),
+        filename: "result.txt",
+        mediaType: "text/plain",
+      },
+    ]);
+    expect(fetchSpy).toHaveBeenCalledOnce();
+  });
+
+  it("returns an actionable question and sends its answer on the same remote task", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_INPUT_REQUIRED") } }))
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_COMPLETED") } }));
+    expect((await invoke("send")).details).toMatchObject({
+      a2a: {
+        outcome: "input_required",
+        nextAction: { action: "send", channel: "a2a", to: "hermes", replyTo: "remote-task" },
+      },
+    });
+    expect((await invoke("send", { replyTo: "remote-task", message: "EU" })).details).toMatchObject(
+      {
+        a2a: { outcome: "completed", task: { id: "remote-task" } },
+      },
+    );
+    const request = JSON.parse(String(fetchSpy.mock.calls[1]?.[1]?.body));
+    expect(request.params.message).toMatchObject({
+      taskId: "remote-task",
+      parts: [{ text: "EU" }],
+    });
+    expect(request.params.message.contextId).toBeUndefined();
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("refuses a continuation response for a different task", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({
+        result: { task: { ...task("TASK_STATE_COMPLETED"), id: "different-task" } },
+      }),
+    );
+    await expect(invoke("send", { replyTo: "remote-task" })).rejects.toThrow("mismatched A2A task");
+  });
+
+  it("returns the remote answer after following an accepted task", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_WORKING") } }))
+      .mockResolvedValueOnce(Response.json({ result: task("TASK_STATE_COMPLETED") }));
+
+    const result = await invoke("send");
+    expect(result.details).toMatchObject({
+      ok: true,
+      messageId: "remote-task",
+      a2a: { outcome: "completed", task: { artifacts: [{ parts: [{ text: "remote answer" }] }] } },
+    });
+    expect(
+      fetchSpy.mock.calls.map(([, request]) => JSON.parse(String(request?.body)).method),
+    ).toEqual(["SendMessage", "GetTask"]);
+  });
+
+  it("distinguishes a failed remote task from a failed delivery", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_WORKING") } }))
+      .mockResolvedValueOnce(
+        Response.json({
+          result: {
+            ...task("TASK_STATE_FAILED"),
+            status: {
+              state: "TASK_STATE_FAILED",
+              message: { parts: [{ text: "remote inference failed" }] },
+            },
+          },
+        }),
+      );
+
+    expect((await invoke("send")).details).toMatchObject({
+      ok: true,
+      messageId: "remote-task",
+      a2a: {
+        outcome: "failed",
+        task: { status: { message: { parts: [{ text: "remote inference failed" }] } } },
+      },
+    });
+  });
+
+  it("retains the accepted task when result tracking fails without resending", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_WORKING") } }))
+      .mockRejectedValueOnce(new Error("network unavailable"));
+
+    expect((await invoke("send")).details).toMatchObject({
+      ok: true,
+      messageId: "remote-task",
+      a2a: { outcome: "pending", tracking: "interrupted", task: { id: "remote-task" } },
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads a known remote task without starting new work", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: task("TASK_STATE_COMPLETED") }));
+
+    expect((await invoke("read")).details).toMatchObject({
+      a2a: { outcome: "completed", task: { id: "remote-task" } },
+    });
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body))).toMatchObject({
+      method: "GetTask",
+      params: { id: "remote-task" },
+    });
+  });
+
+  it.each([
+    ["TASK_STATE_INPUT_REQUIRED", "input_required"],
+    ["TASK_STATE_AUTH_REQUIRED", "auth_required"],
+    ["TASK_STATE_REJECTED", "rejected"],
+    ["TASK_STATE_CANCELED", "canceled"],
+  ])("returns %s without polling for an impossible completion", async (state, outcome) => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task(state) } }));
+    expect((await invoke("send")).details).toMatchObject({ ok: true, a2a: { outcome } });
+    expect(fetchSpy).toHaveBeenCalledOnce();
+  });
+
+  it("returns a direct message response without task polling", async () => {
+    const message = { messageId: "direct-answer", role: "ROLE_AGENT", parts: [{ text: "answer" }] };
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { message } }));
+    expect((await invoke("send")).details).toMatchObject({
+      ok: true,
+      messageId: "direct-answer",
+      a2a: { outcome: "completed", message },
+    });
+    expect(fetchSpy).toHaveBeenCalledOnce();
+  });
+
+  it("does not replace the accepted task with a mismatched polling result", async () => {
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_WORKING") } }))
+      .mockResolvedValueOnce(
+        Response.json({ result: { ...task("TASK_STATE_COMPLETED"), id: "wrong-task" } }),
+      );
+    expect((await invoke("send")).details).toMatchObject({
+      ok: true,
+      messageId: "remote-task",
+      a2a: {
+        tracking: "interrupted",
+        task: { id: "remote-task" },
+        nextAction: { action: "read", messageId: "remote-task" },
+      },
+    });
   });
 });

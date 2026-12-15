@@ -3,6 +3,7 @@ import { setImmediate } from "node:timers/promises";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MAX_SAFE_TIMEOUT_DELAY_MS } from "../../packages/gateway-client/src/timeouts.js";
 import { createDeferred } from "../../test/helpers/promise.js";
+import { onAgentEvent } from "../infra/agent-events.js";
 import { requiresExecApproval } from "../infra/exec-approvals-policy.js";
 import type { ExecAllowlistEntry } from "../infra/exec-approvals.types.js";
 import { executeNodeHostCommand } from "./bash-tools.exec-host-node.js";
@@ -633,6 +634,53 @@ describe("executeNodeHostCommand", () => {
       unhandledRejections.restore();
     }
   });
+
+  it.each(["allow-once", "deny"])(
+    "publishes the foreground node approval lifecycle for %s",
+    async (decision) => {
+      setHostPolicy("full", "always");
+      const pending = createDeferred<string | null>();
+      approvalDecisionMock.mockReturnValueOnce(pending.promise);
+      const phases: unknown[] = [];
+      const unsubscribe = onAgentEvent((event) => {
+        if (event.runId === "node-approval-run" && event.stream === "lifecycle") {
+          phases.push(event.data);
+        }
+      });
+      const running = runNode({
+        ask: "always",
+        runId: "node-approval-run",
+        toolCallId: "node-approval-tool",
+      });
+      const outcome = running.then(
+        () => "executed",
+        () => "denied",
+      );
+      try {
+        await vi.waitFor(() => expect(approvalDecisionMock).toHaveBeenCalledOnce());
+        expect(phases).toEqual([
+          {
+            phase: "waiting-approval",
+            approvalId: "approval-1",
+            toolCallId: "node-approval-tool",
+            command: "bun ./script.ts",
+            host: "node",
+          },
+        ]);
+        pending.resolve(decision);
+        expect(await outcome).toBe(decision === "deny" ? "denied" : "executed");
+        expect(phases.at(-1)).toEqual({
+          phase: "approval-resolved",
+          approvalId: "approval-1",
+          toolCallId: "node-approval-tool",
+        });
+      } finally {
+        pending.resolve("deny");
+        await outcome;
+        unsubscribe();
+      }
+    },
+  );
 
   it.each(["decision", "policy", "dispatch"] as const)(
     "drops detached node work cancelled during %s",

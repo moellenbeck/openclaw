@@ -1,4 +1,8 @@
-export type { ResolveQuestionOverGatewayParamsV2 } from "../infra/question-gateway-resolver.js";
+export type {
+  ResolveQuestionOverGatewayParamsV2,
+  ResolveQuestionTextOverGatewayParamsV2,
+  ResolveQuestionTextOverGatewayResult,
+} from "../infra/question-gateway-resolver.js";
 export {
   createQuestionReactionTargetStore,
   questionGatewayRuntime,

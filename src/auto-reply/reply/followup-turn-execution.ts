@@ -231,6 +231,10 @@ export async function executeFollowupTurn(params: {
         quietUntilText && !defaults.typing.isActive() ? undefined : signalExecutionActivity(),
       ),
   };
+  const queuedReplyDelivery =
+    turn.queued.queuedFollowupReplyDisposition?.kind === "deliver"
+      ? turn.queued.queuedFollowupReplyDisposition.deliver
+      : undefined;
   const progressOpts: InternalGetReplyOptions = {
     ...sourceOpts,
     cronCreatorAuthorityCapability: undefined,
@@ -257,7 +261,16 @@ export async function executeFollowupTurn(params: {
     runId: turn.runId,
     onBlockReply: undefined,
     onPreparedBlockReply: undefined,
-    onPartialReply: undefined,
+    onPartialReply: queuedReplyDelivery?.ownsCompletion?.(turn.queued.originatingChannel)
+      ? wrap(
+          queuedReplyDelivery.onPartialReply,
+          () =>
+            !turn.operation.abortSignal.aborted &&
+            progressAllowed() &&
+            turn.queued.queuedFollowupReplyDisposition?.kind === "deliver" &&
+            turn.queued.queuedFollowupReplyDisposition.deliver === queuedReplyDelivery,
+        )
+      : undefined,
     onAssistantMessageStart: undefined,
     onToolStart: wrapVisibility(sourceOpts?.onToolStart, shouldEmitToolLifecycle),
     onCommandOutput: wrapVisibility(sourceOpts?.onCommandOutput, shouldEmitStructuredProgress),

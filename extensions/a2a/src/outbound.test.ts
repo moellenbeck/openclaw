@@ -122,14 +122,10 @@ describe("A2A outbound channel delivery", () => {
     expect(fetchMock).toHaveBeenCalledTimes(attempts);
   });
 
-  it("returns its generated message ID when the peer omits a task ID", async () => {
+  it("rejects an empty result instead of inventing a delivery receipt", async () => {
     fetchMock.mockResolvedValue(Response.json({ jsonrpc: "2.0", result: {} }));
 
-    const result = await send();
-    const request = parseA2aRequestBody(fetchMock.mock.calls[0]?.[1]?.body) as {
-      params: { message: { messageId: string } };
-    };
-    expect(result.messageId).toBe(request.params.message.messageId);
+    await expect(send()).rejects.toThrow("without a valid task or message");
   });
 
   it("rejects missing outbound peer URLs as a permanent pre-dispatch rejection", async () => {

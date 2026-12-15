@@ -964,6 +964,53 @@ describe("processGatewayAllowlist", () => {
     },
   );
 
+  it.each(["allow-once", "deny"])(
+    "publishes the foreground gateway approval lifecycle for %s",
+    async (decision) => {
+      const command = "echo ok";
+      await configurePlanBackedCommand({ command });
+      const pending = createDeferredCore<string | null>();
+      approvalDecisionMock.mockReturnValueOnce(pending.promise);
+      const phases: unknown[] = [];
+      const unsubscribe = onAgentEvent((event) => {
+        if (event.runId === "gateway-approval-run" && event.stream === "lifecycle") {
+          phases.push(event.data);
+        }
+      });
+      const running = runGatewayAllowlist({
+        command,
+        ask: "always",
+        runId: "gateway-approval-run",
+        toolCallId: "gateway-approval-tool",
+        turnSourceChannel: "webchat",
+      });
+      try {
+        await vi.waitFor(() => expect(approvalDecisionMock).toHaveBeenCalledOnce());
+        expect(phases).toEqual([
+          {
+            phase: "waiting-approval",
+            approvalId: approvalRouteFixture.id,
+            toolCallId: "gateway-approval-tool",
+            command,
+            host: "gateway",
+          },
+        ]);
+        pending.resolve(decision);
+        const result = await running;
+        expect(!!result.deniedResult).toBe(decision === "deny");
+        expect(phases.at(-1)).toEqual({
+          phase: "approval-resolved",
+          approvalId: approvalRouteFixture.id,
+          toolCallId: "gateway-approval-tool",
+        });
+      } finally {
+        pending.resolve("deny");
+        await running;
+        unsubscribe();
+      }
+    },
+  );
+
   it("does not use fallback-full when auto-review asks for human approval", async () => {
     const command = "echo ok";
     await configurePlanBackedCommand({ command });

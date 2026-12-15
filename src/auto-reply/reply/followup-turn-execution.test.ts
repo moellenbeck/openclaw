@@ -246,6 +246,33 @@ describe("executeFollowupTurn", () => {
     expect(state.execute).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ["allow", true, true],
+    ["deny", true, false],
+    ["allow", false, false],
+  ] as const)(
+    "routes partial replies only to the admitted queued completion owner (%s, %s)",
+    async (sendPolicy, ownsCompletion, expected) => {
+      const turn = createTurn({ sendPolicy });
+      const preview = vi.fn();
+      const expiredDirectPreview = vi.fn();
+      turn.queued.queuedFollowupReplyDisposition = {
+        kind: "deliver",
+        deliver: Object.assign(async () => {}, {
+          ownsCompletion: () => ownsCompletion,
+          onPartialReply: preview,
+        }),
+      };
+      mockExecution(async (params) => {
+        await params.opts?.onPartialReply?.({ text: "owned queued preview" });
+      });
+      await executeTestTurn({ turn, opts: { onPartialReply: expiredDirectPreview } });
+      expect(expiredDirectPreview).not.toHaveBeenCalled();
+      expect(preview).toHaveBeenCalledTimes(expected ? 1 : 0);
+      if (expected) expect(preview).toHaveBeenCalledWith({ text: "owned queued preview" });
+    },
+  );
+
   it("gives queued media to its completion owner", async () => {
     const turn = createTurn();
     turn.queued.queuedFollowupReplyDisposition = {

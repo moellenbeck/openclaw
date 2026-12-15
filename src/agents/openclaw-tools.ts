@@ -647,6 +647,7 @@ function* createOpenClawToolsSteps(
           createChannelQuestionPromptDelivery({
             cfg: resolvedConfig ?? getRuntimeConfig(),
             ...deliveryContext,
+            replyToId: options?.currentMessageId?.toString(),
           }),
         agentId: sessionAgentId,
         sessionKey,

@@ -13,8 +13,20 @@ and outbound token when OpenClaw should initiate messages to it.
 Agent Card discovery is public. Limit `channels.a2a.exposeAgents` if only selected
 agents should be advertised.
 
-Peers can submit text tasks, not operator slash commands. Streaming, file
-transfer, and task cancellation are not supported.
+Peers can submit text tasks, not operator slash commands. Streaming and
+resubscription to active tasks are supported. Task cancellation waits for the
+native run or queued input to stop. Tasks without an independent stop handle
+return `TaskNotCancelableError`. File parts use native media intake and authenticated, persistent reply downloads.
+The message tool also sends files; larger sends require a reachable advertised URL.
+Peers can register authenticated push callbacks with durable configuration and
+bounded retries, or include one when submitting a task. `ListTasks` provides
+peer-isolated filtering and pagination over active and retained tasks.
+
+Native questions interrupt their source task. Send an answer with the same task
+ID and a stable new message ID to resume it. Credential requests require a trusted
+OpenClaw dialog. Native foreground command approvals also use AUTH_REQUIRED and
+resume only after the trusted operator resolves them. Outbound message actions expose remote questions and accept
+`replyTo` with the remote task ID for continuation.
 
 See the [A2A guide](https://docs.openclaw.ai/channels/a2a) for configuration,
 authentication, and task polling.

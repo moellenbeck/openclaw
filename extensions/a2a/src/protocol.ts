@@ -5,9 +5,15 @@ const A2A_CONTEXT_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 const A2A_MESSAGE_MAX_BYTES = 64 * 1024;
 const A2A_TRUNCATION_MARKER = `\n[message truncated at ${A2A_MESSAGE_MAX_BYTES} bytes]`;
 
-type A2aPartMetadata = { metadata?: Record<string, unknown> };
+type A2aPartMetadata = {
+  metadata?: Record<string, unknown>;
+  filename?: string;
+  mediaType?: string;
+};
 
-type A2aMessagePart = A2aPartMetadata &
+export type A2aFilePart = A2aPartMetadata & ({ url: string } | { raw: string });
+
+export type A2aMessagePart = A2aPartMetadata &
   ({ text: string } | { data: unknown } | { url: string } | { raw: string });
 
 export type A2aMessageRecord = {
@@ -29,7 +35,9 @@ export type A2aTaskRecord = {
           | "TASK_STATE_COMPLETED"
           | "TASK_STATE_FAILED"
           | "TASK_STATE_CANCELED"
-          | "TASK_STATE_REJECTED";
+          | "TASK_STATE_REJECTED"
+          | "TASK_STATE_INPUT_REQUIRED"
+          | "TASK_STATE_AUTH_REQUIRED";
         timestamp: string;
         message?: A2aMessageRecord;
       };
@@ -49,9 +57,91 @@ export const A2aRpcRequestSchema = z.object({
 });
 
 const A2aMetadataSchema = z.record(z.string(), z.unknown());
-const A2aInboundPartSchema = z.object({
-  text: z.string().optional(),
-  data: z.unknown().optional(),
+const A2aInboundPartSchema = z
+  .object({
+    text: z.string().optional(),
+    data: z.unknown().optional(),
+    raw: z
+      .string()
+      .regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/)
+      .optional(),
+    url: z
+      .url()
+      .refine((value) => {
+        const url = new URL(value);
+        return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password;
+      })
+      .optional(),
+    filename: z.string().max(255).optional(),
+    mediaType: z.string().max(255).optional(),
+    metadata: A2aMetadataSchema.optional(),
+  })
+  .refine(
+    (part) =>
+      [part.text, part.data, part.raw, part.url].filter((value) => value !== undefined).length ===
+      1,
+  );
+
+export function extractA2aMessageFiles(parts: unknown[]): A2aFilePart[] {
+  const files: A2aFilePart[] = [];
+  for (const candidate of parts) {
+    const parsed = A2aInboundPartSchema.safeParse(candidate);
+    if (!parsed.success) {
+      continue;
+    }
+    const { raw, url, filename, mediaType, metadata } = parsed.data;
+    const common = {
+      ...(filename !== undefined ? { filename } : {}),
+      ...(mediaType !== undefined ? { mediaType } : {}),
+      ...(metadata !== undefined ? { metadata } : {}),
+    };
+    if (raw !== undefined) {
+      files.push({ raw, ...common });
+    } else if (url !== undefined) {
+      files.push({ url, ...common });
+    }
+  }
+  if (files.length > 8) {
+    throw new A2aProtocolError(-32602, "A message can contain at most eight files");
+  }
+  return files;
+}
+
+const A2aHeaderValueSchema = z
+  .string()
+  .max(4096)
+  .regex(/^[\x20-\x7e]*$/);
+
+export const A2aPushConfigSchema = z.object({
+  id: z.string().min(1).max(128).optional(),
+  taskId: z.string().min(1).optional(),
+  url: z
+    .url()
+    .max(4096)
+    .refine((value) => {
+      const url = new URL(value);
+      return (
+        ["http:", "https:"].includes(url.protocol) && !url.username && !url.password && !url.hash
+      );
+    }),
+  token: A2aHeaderValueSchema.optional(),
+  authentication: z
+    .object({
+      scheme: z.enum(["Bearer", "Basic"]),
+      credentials: A2aHeaderValueSchema.min(1),
+    })
+    .optional(),
+  tenant: z.string().optional(),
+});
+
+export type A2aPushConfig = z.infer<typeof A2aPushConfigSchema> & { id: string; taskId: string };
+
+export const A2aPushRequestSchema = z.object({
+  taskId: z.string().min(1),
+  id: z.string().min(1).optional(),
+  pageSize: z.number().int().min(1).max(100).default(50),
+  pageToken: z.string().max(2048).optional(),
+  tenant: z.string().optional(),
 });
 
 export const A2aSendMessageParamsSchema = z.object({
@@ -60,7 +150,7 @@ export const A2aSendMessageParamsSchema = z.object({
     contextId: z.string().regex(A2A_CONTEXT_PATTERN).optional(),
     taskId: z.string().min(1).optional(),
     role: z.enum(["ROLE_USER", "ROLE_AGENT", "user", "agent"]),
-    parts: z.array(z.unknown()),
+    parts: z.array(A2aInboundPartSchema).min(1),
     metadata: A2aMetadataSchema.optional(),
   }),
   configuration: z
@@ -68,6 +158,7 @@ export const A2aSendMessageParamsSchema = z.object({
       acceptedOutputModes: z.array(z.string()).optional(),
       historyLength: z.number().int().nonnegative().optional(),
       returnImmediately: z.boolean().optional(),
+      taskPushNotificationConfig: A2aPushConfigSchema.optional(),
     })
     .optional(),
   tenant: z.string().optional(),
@@ -80,41 +171,66 @@ export const A2aTaskRequestParamsSchema = z.object({
   tenant: z.string().optional(),
 });
 
-type A2aCanonicalMethod = "SendMessage" | "GetTask";
+export const A2aListTasksParamsSchema = z.object({
+  contextId: z.string().max(128).optional(),
+  status: z
+    .enum([
+      "TASK_STATE_UNSPECIFIED",
+      "TASK_STATE_SUBMITTED",
+      "TASK_STATE_WORKING",
+      "TASK_STATE_COMPLETED",
+      "TASK_STATE_FAILED",
+      "TASK_STATE_CANCELED",
+      "TASK_STATE_REJECTED",
+      "TASK_STATE_INPUT_REQUIRED",
+      "TASK_STATE_AUTH_REQUIRED",
+    ])
+    .optional(),
+  pageSize: z.number().int().min(1).max(100).default(50),
+  pageToken: z.string().max(2048).optional(),
+  historyLength: z.number().int().nonnegative().optional(),
+  statusTimestampAfter: z.iso.datetime({ offset: true }).optional(),
+  includeArtifacts: z.boolean().default(false),
+  tenant: z.string().optional(),
+});
+
+export type A2aListTasksParams = z.infer<typeof A2aListTasksParamsSchema>;
+
+type A2aCanonicalMethod =
+  | "SendMessage"
+  | "GetTask"
+  | "ListTasks"
+  | "SendStreamingMessage"
+  | "SubscribeToTask"
+  | "CreateTaskPushNotificationConfig"
+  | "GetTaskPushNotificationConfig"
+  | "ListTaskPushNotificationConfigs"
+  | "DeleteTaskPushNotificationConfig"
+  | "CancelTask";
 
 const A2A_METHOD_ALIASES: Readonly<Record<string, A2aCanonicalMethod>> = {
   SendMessage: "SendMessage",
+  SendStreamingMessage: "SendStreamingMessage",
+  SubscribeToTask: "SubscribeToTask",
   GetTask: "GetTask",
+  ListTasks: "ListTasks",
+  CancelTask: "CancelTask",
+  CreateTaskPushNotificationConfig: "CreateTaskPushNotificationConfig",
+  GetTaskPushNotificationConfig: "GetTaskPushNotificationConfig",
+  ListTaskPushNotificationConfigs: "ListTaskPushNotificationConfigs",
+  DeleteTaskPushNotificationConfig: "DeleteTaskPushNotificationConfig",
+  "tasks/cancel": "CancelTask",
   "message/send": "SendMessage",
   "tasks/get": "GetTask",
 };
 
-const A2A_UNSUPPORTED_METHODS = new Set([
-  "CancelTask",
-  "tasks/cancel",
-  "ListTasks",
-  "SendStreamingMessage",
-  "SubscribeToTask",
-  "GetExtendedAgentCard",
-]);
-
-const A2A_UNSUPPORTED_PUSH_METHODS = new Set([
-  "CreateTaskPushNotificationConfig",
-  "SetTaskPushNotificationConfig",
-  "GetTaskPushNotificationConfig",
-  "ListTaskPushNotificationConfig",
-  "ListTaskPushNotificationConfigs",
-  "DeleteTaskPushNotificationConfig",
-]);
+const A2A_UNSUPPORTED_METHODS = new Set(["GetExtendedAgentCard"]);
 
 export function resolveA2aRpcMethod(
   method: string,
 ): A2aCanonicalMethod | "unsupported" | undefined {
   if (Object.hasOwn(A2A_METHOD_ALIASES, method)) {
     return A2A_METHOD_ALIASES[method];
-  }
-  if (A2A_UNSUPPORTED_PUSH_METHODS.has(method)) {
-    throw new A2aProtocolError(-32003, "Push notifications are not supported");
   }
   return A2A_UNSUPPORTED_METHODS.has(method) ? "unsupported" : undefined;
 }

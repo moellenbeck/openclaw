@@ -396,13 +396,17 @@ export async function executeNodeHostCommand(
         inlineApprovalDecision = null;
         inlineApprovalId = approvalId;
       } else if (unavailableReason === null && params.approvalFollowupMode === undefined) {
-        const outcome = await execHostShared.resolveExecApprovalWaitOutcome({
-          approvalId,
-          expiresAtMs,
-          preResolvedDecision,
-          signal: params.signal,
-          ...approvalDecisionPolicy,
-        });
+        const outcome = await execHostShared.withExecApprovalLifecycle(
+          { ...params, approvalId, host: "node" },
+          () =>
+            execHostShared.resolveExecApprovalWaitOutcome({
+              approvalId,
+              expiresAtMs,
+              preResolvedDecision,
+              signal: params.signal,
+              ...approvalDecisionPolicy,
+            }),
+        );
         params.signal?.throwIfAborted();
         if (outcome.kind !== "resolved") {
           throw new Error(

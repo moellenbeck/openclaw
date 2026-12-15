@@ -4,6 +4,7 @@ import { renderMessagePresentationFallbackText } from "../interactive/payload.js
 import { registerQuestionChannelDelivery } from "./question-channel-runtime.js";
 import {
   resolveQuestionOverGateway,
+  resolveQuestionTextOverGateway,
   type ResolveQuestionOverGatewayParams,
   type ResolveQuestionOverGatewayResult,
 } from "./question-gateway-resolver.js";
@@ -243,6 +244,7 @@ export function createQuestionReactionTargetStore<TIdentity, TMetadata = undefin
 
 export const questionGatewayRuntime = {
   resolveOption: resolveQuestionOverGateway,
+  resolveText: resolveQuestionTextOverGateway,
   reactionEmojis: QUESTION_REACTION_EMOJIS,
   prepareReactionPayloadForDelivery: prepareQuestionReactionPayloadForDelivery,
   readAskUserQuestionId,

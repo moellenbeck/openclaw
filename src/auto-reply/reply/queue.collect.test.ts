@@ -83,11 +83,13 @@ describe("followup queue collect routing", () => {
     const first = vi.fn();
     const last = vi.fn();
     const recovery = vi.fn();
+    const firstPreview = vi.fn();
+    const lastPreview = vi.fn();
     const firstRetry = vi.fn(() => vi.fn());
     const lastRetry = vi.fn(() => recovery);
-    for (const [prompt, deliver, createSourceRetry] of [
-      ["first", first, firstRetry],
-      ["last", last, lastRetry],
+    for (const [prompt, deliver, createSourceRetry, onPartialReply] of [
+      ["first", first, firstRetry, firstPreview],
+      ["last", last, lastRetry, lastPreview],
     ] as const) {
       q.add({
         ...createRun({ prompt, originatingChannel: "webchat" }),
@@ -96,6 +98,7 @@ describe("followup queue collect routing", () => {
           deliver: Object.assign(deliver, {
             ownsCompletion: (channel: string | undefined) => channel === "webchat",
             createSourceRetry,
+            onPartialReply,
           }),
         },
       });
@@ -110,6 +113,9 @@ describe("followup queue collect routing", () => {
     expect(last).not.toHaveBeenCalled();
     expect(owner.deliver.ownsCompletion?.("webchat")).toBe(true);
     expect(owner.deliver.ownsCompletion?.("discord")).toBe(false);
+    await owner.deliver.onPartialReply?.({ text: "primary preview" });
+    expect(firstPreview).not.toHaveBeenCalled();
+    expect(lastPreview).toHaveBeenCalledWith({ text: "primary preview" });
     const progress: QueuedFollowupReplyBatch = {
       kind: "queued-followup",
       runId: "batch-execution",

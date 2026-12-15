@@ -28,6 +28,8 @@ export const databaseWorkerExtensionTestFiles = [
   "extensions/slack/src/conversation-bindings.test.ts",
   "extensions/slack/src/fork.test.ts",
   "extensions/a2a/src/inbound.test.ts",
+  "extensions/a2a/src/file-store.test.ts",
+  "extensions/a2a/src/push.persistence.test.ts",
   "extensions/a2a/src/task-store.persistence.test.ts",
   "extensions/buzz/src/inbound.test.ts",
   "extensions/clickclack/src/inbound.mention-gating.test.ts",
