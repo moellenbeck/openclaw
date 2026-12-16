@@ -142,11 +142,12 @@ export function admitA2aTask(params: A2aPeerRequest, taskId: string) {
   const pending = params.directOperator ? undefined : watchTaskReplacement(scope, taskId);
   return {
     contextId: params.directOperator ? undefined : receipt?.contextId,
-    assertCurrent() {
+    assertCurrent: () => {
       params.abortSignal?.throwIfAborted();
       params.assertDirectAdapterHandoff?.();
-      if (a2aRequestScope(params) !== scope)
+      if (a2aRequestScope(params) !== scope) {
         throw new Error("A2A peer configuration changed during task access");
+      }
       pending?.assertCurrent();
     },
     release() {
@@ -211,7 +212,9 @@ export async function callA2aPeer(
       });
       const parsed = A2aOutboundResponseSchema.safeParse(raw);
       const revokeReported = () => {
-        if (method !== "SendMessage") return;
+        if (method !== "SendMessage") {
+          return;
+        }
         const envelope = z.object({ result: z.unknown().optional() }).safeParse(raw);
         const result = envelope.success ? envelope.data.result : undefined;
         const reference = z
@@ -224,7 +227,7 @@ export async function callA2aPeer(
               .transform((value) => value.task?.id),
           ])
           .safeParse(result);
-        if (reference.success)
+        if (reference.success) {
           recordAcceptedSend({
             peerScope: scope,
             taskId: reference.data,
@@ -232,6 +235,7 @@ export async function callA2aPeer(
             contextId: undefined,
             generation,
           });
+        }
       };
       if (!parsed.success || (parsed.data.error && Object.hasOwn(parsed.data, "result"))) {
         revokeReported();
@@ -273,7 +277,9 @@ export async function callA2aPeer(
                 role: "user",
                 parts: message.parts.map((part) => {
                   const text = z.object({ text: z.string() }).safeParse(part);
-                  if (text.success) return { kind: "text", text: text.data.text };
+                  if (text.success) {
+                    return { kind: "text", text: text.data.text };
+                  }
                   const file = z
                     .object({
                       raw: z.string().optional(),

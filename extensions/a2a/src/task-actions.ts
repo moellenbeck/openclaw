@@ -5,7 +5,9 @@ import { followA2aTask } from "./outbound-follow.js";
 import { getA2aRemoteTask, admitA2aTask } from "./outbound.js";
 
 export async function handleA2aTaskAction(ctx: ChannelMessageActionContext) {
-  if (ctx.action !== "read") throw new Error(`Action ${ctx.action} not supported for A2A`);
+  if (ctx.action !== "read") {
+    throw new Error(`Action ${ctx.action} not supported for A2A`);
+  }
   const to = readStringParam(ctx.params, "to", { required: true });
   const taskId = readStringParam(ctx.params, "messageId", { required: true, trim: false });
   const authority = captureChannelReadAuthority();
