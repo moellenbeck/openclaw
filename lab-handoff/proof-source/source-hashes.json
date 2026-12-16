@@ -1,0 +1,9 @@
+{
+  "scripts/prove-source-receipts.mjs": "e94e4e29721dc73359d6e3f9ca3d497deb96a6e63e782930a7b198ec002c77f0",
+  "scripts/source-model-case.mjs": "c3e00287d0cf104940e0ec4668d955f22fec48b2c4c81f6602eb57cd38eda518",
+  "scripts/prove-raw-files.mjs": "d5564c5f8ea50b391c300e397bf7eccc3bd395f644d57c4787dffb7d8d2a6850",
+  "scripts/prove-sdk-raw-files.mjs": "52c2a6611dc90baf13e6b492ecfb0951bc54344b2b6a34b499dee2035cbe4be4",
+  "scripts/raw-model-case.mjs": "75a84729eb32d1ed574ef3315e214ed62dd7b8dda26d4332ff1729b2a30b7731",
+  "scripts/prepare-raw-retention.mjs": "593bcd98e640820ed4e5f6d879ddca1cdec9221443b62d2d28d868f64a6bc44f",
+  "scripts/verify-raw-retention.mjs": "a3d9c6f63fb2818a05f5d370b77d8895d88b6efd3885c147287fb58b60e5f861"
+}

@@ -1,0 +1,178 @@
+{
+  "observedAt": "2026-12-16T14:28:44.781Z",
+  "listingCI": {
+    "html_url": "https://github.com/openclaw/openclaw/actions/runs/49751896619",
+    "updated_at": "2026-12-16T08:18:17Z",
+    "status": "completed",
+    "conclusion": "action_required"
+  },
+  "listingJobs": {
+    "total_count": 0
+  },
+  "source": {
+    "html_url": "https://github.com/openclaw/openclaw/pull/178824",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "maintainer_can_modify": true,
+    "updated_at": "2026-12-15T23:07:41Z",
+    "head": "c2813985e451aab827e988ce32d96e82cff51098"
+  },
+  "files": {
+    "html_url": "https://github.com/openclaw/openclaw/issues/218614",
+    "state": "open",
+    "updated_at": "2026-12-15T23:07:42Z",
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    }
+  },
+  "fileComments": [
+    {
+      "url": "https://github.com/openclaw/openclaw/issues/218614#issuecomment-7635370076",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-11T21:28:12Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/issues/218614#issuecomment-7752865735",
+      "author": "moellenbeck",
+      "updatedAt": "2026-12-15T23:07:42Z"
+    }
+  ],
+  "listing": {
+    "html_url": "https://github.com/openclaw/openclaw/pull/223764",
+    "state": "open",
+    "draft": false,
+    "merged": false,
+    "mergeable": null,
+    "mergeable_state": "unknown",
+    "maintainer_can_modify": false,
+    "updated_at": "2026-12-16T08:18:58Z",
+    "head": "7aef3d796e4ea72e0c3fb65ccc1bae4c496ef6f7"
+  },
+  "sourceComments": [
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-6303142303",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-10-20T22:41:29Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-6303145356",
+      "author": "chatgpt-codex-connector[bot]",
+      "updatedAt": "2026-10-21T05:15:23Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-6303417079",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-13T05:49:35Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7435655002",
+      "author": "howlback-daemon",
+      "updatedAt": "2026-12-05T09:27:01Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7589161714",
+      "author": "obnoxious2011-cmd",
+      "updatedAt": "2026-12-10T14:25:15Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7590007951",
+      "author": "obnoxious2011-cmd",
+      "updatedAt": "2026-12-10T14:51:58Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7590574413",
+      "author": "obnoxious2011-cmd",
+      "updatedAt": "2026-12-10T15:11:03Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7659734835",
+      "author": "dankarization",
+      "updatedAt": "2026-12-12T20:58:47Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7659736332",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-12T21:14:34Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7660747624",
+      "author": "dankarization",
+      "updatedAt": "2026-12-12T22:01:10Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7660749397",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-12T22:11:39Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7661456630",
+      "author": "dankarization",
+      "updatedAt": "2026-12-12T22:50:32Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7661457895",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-12T22:58:13Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7663879512",
+      "author": "dankarization",
+      "updatedAt": "2026-12-13T01:47:05Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7663880950",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-13T01:54:57Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7665894567",
+      "author": "dankarization",
+      "updatedAt": "2026-12-13T04:26:50Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7665895941",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-13T04:42:26Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7666149686",
+      "author": "dankarization",
+      "updatedAt": "2026-12-13T04:45:53Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7666151192",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-13T04:54:17Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7666553465",
+      "author": "dankarization",
+      "updatedAt": "2026-12-13T05:14:29Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7666554614",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-13T05:23:41Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7666757022",
+      "author": "dankarization",
+      "updatedAt": "2026-12-13T05:31:08Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7666758713",
+      "author": "clawsweeper[bot]",
+      "updatedAt": "2026-12-13T05:50:29Z"
+    },
+    {
+      "url": "https://github.com/openclaw/openclaw/pull/178824#issuecomment-7752865323",
+      "author": "moellenbeck",
+      "updatedAt": "2026-12-15T23:07:41Z"
+    }
+  ]
+}

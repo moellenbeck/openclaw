@@ -1,0 +1,170 @@
+{
+  "raw/tests-final.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  4 passed (4)",
+      "      Tests  40 passed (40)",
+      " Test Files  12 passed (12)",
+      "      Tests  211 passed (211)",
+      "[test] passed 2 Vitest shards in 93.41s"
+    ]
+  },
+  "raw/config-tests.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  2 passed (2)",
+      "      Tests  6 passed (6)",
+      "[test] passed 1 Vitest shard in 72.55s"
+    ]
+  },
+  "raw/http-final.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  1 passed (1)",
+      "      Tests  67 passed (67)",
+      "[test] passed 1 Vitest shard in 77.83s"
+    ]
+  },
+  "raw/test-fixtures-final.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  2 passed (2)",
+      "      Tests  33 passed (33)",
+      "[test] passed 1 Vitest shard in 29.92s"
+    ]
+  },
+  "raw/types-final.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": []
+  },
+  "raw/test-types-final.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": []
+  },
+  "raw/config-types.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": []
+  },
+  "raw/lint-format.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      "Found 0 warnings and 0 errors.",
+      "All matched files use the correct format."
+    ]
+  },
+  "raw/config-lint.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      "Found 0 warnings and 0 errors."
+    ]
+  },
+  "raw/config-format.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      "All matched files use the correct format."
+    ]
+  },
+  "raw/config-check.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": []
+  },
+  "raw/mdx.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": []
+  },
+  "raw/build.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      "#9 535.1 verified 567 finalized Control UI sidecars",
+      "#9 535.1 [build-all] ui:build done in 6.65s",
+      "#9 535.1 [build-all] write-build-info",
+      "#9 535.3 [build-all] write-build-info done in 165ms",
+      "#9 535.3 [build-all] write-cli-startup-metadata (cache restored)",
+      "#9 541.2 [build-all] write-cli-startup-metadata done in 5.88s",
+      "#9 541.2 [build-all] phase timings: total 8m 55.7s; slowest tsdown 4m 28.9s; write-unified-entry-dts 3m 8.7s; check-cli-bootstrap-imports 16.1s; runtime:scripts:check 10.8s; runtime-postbuild 9.31s; plugins:assets:build 8.34s; external-plugins:local-dist 7.81s; ui:build 6.65s; tsdown-packages (reused) 6.06s; write-cli-startup-metadata (reused) 5.88s; tsdown-ai (reused) 4.63s; plugins:assets:copy 1.92s; native-protocol 306ms; write-build-info 165ms; protocol-validators 141ms; build-stamp 10ms; runtime-postbuild-stamp 6ms",
+      "#9 DONE 542.8s",
+      "",
+      "#10 exporting to image",
+      "#10 exporting layers",
+      "#10 exporting layers 20.6s done",
+      "#10 exporting manifest sha256:71f7713838b968d94e11a9573b27789296f659db1bc1f0d63583f3ebd104484f done",
+      "#10 exporting config sha256:865e632f3735471b9b45874b0fc4edbd4057c370a5dfb174579bb1ec814bce3f done",
+      "#10 exporting attestation manifest sha256:c7d060c73d90c8083b84d22120e56f3f827caebdff5366c8ba933a0602c77cd3 0.0s done",
+      "#10 exporting manifest list sha256:127bf782398e1880d2d7c6093d8f2fc71606d75e5edbea09d408608f96bbe96d done",
+      "#10 naming to docker.io/library/openclaw-a2a-lab:raw-files done",
+      "#10 unpacking to docker.io/library/openclaw-a2a-lab:raw-files",
+      "#10 unpacking to docker.io/library/openclaw-a2a-lab:raw-files 6.6s done",
+      "#10 DONE 27.3s",
+      ""
+    ]
+  },
+  "outbound/tests-lifecycle.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  2 passed (2)",
+      "      Tests  88 passed (88)",
+      " Test Files  1 passed (1)",
+      "      Tests  13 passed (13)",
+      " Test Files  1 passed (1)",
+      "      Tests  5 passed (5)",
+      " Test Files  2 passed (2)",
+      "      Tests  63 passed (63)",
+      "[test] passed 4 Vitest shards in 260.17s"
+    ]
+  },
+  "outbound/tests-final-targeted.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  1 passed (1)",
+      "      Tests  82 passed (82)",
+      " Test Files  2 passed (2)",
+      "      Tests  97 passed (97)",
+      "[test] passed 2 Vitest shards in 328.85s"
+    ]
+  },
+  "outbound/tests-clean.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      " Test Files  3 passed (3)",
+      "      Tests  73 passed (73)",
+      "[test] passed 1 Vitest shard in 106.47s"
+    ]
+  },
+  "outbound/types-clean.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": []
+  },
+  "outbound/lint-format-docs-clean.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      "Found 0 warnings and 0 errors.",
+      "All matched files use the correct format."
+    ]
+  },
+  "outbound/build-clean.log": {
+    "kind": "selected output; an empty excerpt is not an independent exit-status proof",
+    "lines": [
+      "#29 730.6 [build-all] ui:build done in 17.7s",
+      "#29 730.6 [build-all] write-build-info",
+      "#29 730.8 [build-all] write-build-info done in 285ms",
+      "#29 730.9 [build-all] write-cli-startup-metadata (cache restored)",
+      "#29 742.3 [build-all] write-cli-startup-metadata done in 11.3s",
+      "#29 742.3 [build-all] phase timings: total 12m 20.2s; slowest write-unified-entry-dts 7m 28.6s; tsdown 2m 58s; check-cli-bootstrap-imports 40.6s; ui:build 17.7s; runtime-postbuild 15s; write-cli-startup-metadata (reused) 11.3s; external-plugins:local-dist 7.85s; tsdown-ai (reused) 5.07s; tsdown-packages (reused) 4.82s; plugins:assets:build 4.55s; plugins:assets:copy 3.21s; runtime:scripts:check 2.74s; write-build-info 285ms; native-protocol 97ms; protocol-validators 76ms; build-stamp 50ms; runtime-postbuild-stamp 15ms",
+      "#29 DONE 744.8s",
+      "",
+      "#30 exporting to image",
+      "#30 exporting layers",
+      "#30 exporting layers 38.1s done",
+      "#30 exporting manifest sha256:9e1635b34ce72ab41db070e66c2636a2b05fb85d08b4511f18c99841ecd7671c 0.0s done",
+      "#30 exporting config sha256:0122654562fcf625748d3b4a8e112c88fcc49a8c3b6e12071c1e42b9d7dc9ed8 0.0s done",
+      "#30 exporting attestation manifest sha256:a5c7ef9471a8345c4a337ed8fdc76fb9cc4941ee44ae47b1a8b840bf775c09f0",
+      "#30 exporting attestation manifest sha256:a5c7ef9471a8345c4a337ed8fdc76fb9cc4941ee44ae47b1a8b840bf775c09f0 0.1s done",
+      "#30 exporting manifest list sha256:f2291a2408807f81729d1be003468fab16368ac82a77c69e1a1eef998cd73d9f 0.0s done",
+      "#30 naming to docker.io/library/openclaw-a2a-lab:outbound-source done",
+      "#30 unpacking to docker.io/library/openclaw-a2a-lab:outbound-source",
+      "#30 unpacking to docker.io/library/openclaw-a2a-lab:outbound-source 8.8s done",
+      "#30 DONE 47.2s",
+      ""
+    ]
+  }
+}

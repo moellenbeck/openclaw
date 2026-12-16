@@ -1,0 +1,101 @@
+{
+  "raw-default-off": {
+    "defaultOff": true,
+    "cardTextOnly": true,
+    "noInboundModelOrPeerIO": true,
+    "replyOmissionVisible": true
+  },
+  "raw-transfer": {
+    "rawFileOnlyNativeImage": true,
+    "bytes": 131072,
+    "sha256": "feb1e4409d009e0ec502eaabe321f86b5197a881e9b765252ec8a75d6957596d",
+    "mixedOrder": true,
+    "rejectBeforeModelOrFetch": true,
+    "replyOmissionVisible": true,
+    "nativeToolRawSend": true
+  },
+  "raw-restart": {
+    "restartRetainsRaw": true,
+    "replayDoesNotInfer": true,
+    "peerIsolation": true
+  },
+  "raw-sdk": {
+    "client": "@a2a-js/sdk@1.3.0",
+    "filePartRoundTrip": true,
+    "filename": "a2a-output.bin",
+    "bytes": 131072
+  },
+  "native-retention": {
+    "nativeGatewayMaintenanceRemovedExpiredInput": true,
+    "freshInputRetained": true,
+    "nativeTtlHours": 24
+  },
+  "source-lifecycle-on-raw-runtime": {
+    "realMessageTool": true,
+    "ownSession": true,
+    "foreignSessionDenied": true,
+    "peerDenied": true,
+    "forgedIdentityDenied": true,
+    "continuationDenied": true,
+    "sessionResetDenied": true,
+    "restartDenied": true,
+    "operatorReconciliation": true,
+    "unauthorizedProviderIO": 0,
+    "sends": 2
+  },
+  "cross-client": {
+    "crossLanguageInteroperability": true,
+    "restart": true,
+    "newModelCalls": 2
+  },
+  "recovery": {
+    "hardCrashAfterToolEffect": true,
+    "taskIdentityRetained": true,
+    "outcomeReportedUnknown": true,
+    "peerIsolation": true,
+    "persistedAcrossSecondRestart": true,
+    "priorTerminalRetained": true,
+    "replayWithoutExecution": true,
+    "remoteEffects": 1,
+    "modelCalls": 2
+  },
+  "updated-lab-raw": {
+    "rawFileOnlyNativeImage": true,
+    "bytes": 131072,
+    "sha256": "feb1e4409d009e0ec502eaabe321f86b5197a881e9b765252ec8a75d6957596d",
+    "mixedOrder": true,
+    "rejectBeforeModelOrFetch": true,
+    "replyOmissionVisible": true,
+    "nativeToolRawSend": true
+  },
+  "historical-lab-download": {
+    "upgradeRetainsLegacyTaskAndBytes": true
+  },
+  "source-lifecycle": {
+    "realMessageTool": true,
+    "ownSession": true,
+    "foreignSessionDenied": true,
+    "peerDenied": true,
+    "forgedIdentityDenied": true,
+    "continuationDenied": true,
+    "sessionResetDenied": true,
+    "restartDenied": true,
+    "operatorReconciliation": true,
+    "unauthorizedProviderIO": 0,
+    "sends": 2
+  },
+  "source-negative-control": {
+    "baseline": "33e04857aa718c609800336191106f18a3144f55",
+    "case": "model-supplied identity",
+    "expectedFailure": "read disclosed private answer without source receipt",
+    "observed": true
+  },
+  "reset-negative-control": {
+    "entrypoint": "real Gateway, A2A ingress, native message tool",
+    "baseline": "first source-receipt image without lifecycle revision binding",
+    "sessionIdPreserved": true,
+    "revisionChanged": true,
+    "oldTaskDisclosedAfterReset": true,
+    "expectedRegressionFailure": true
+  }
+}

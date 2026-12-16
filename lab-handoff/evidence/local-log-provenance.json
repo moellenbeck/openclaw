@@ -1,0 +1,154 @@
+{
+  "evidence/raw-files-2026-12-16/acceptance.json": {
+    "sha256": "85d40f23de0d53ae199576ae547d663dbc4fa94e541056289f21404ebb627df8",
+    "bytes": 1535
+  },
+  "evidence/raw-files-2026-12-16/image-source-manifest.json": {
+    "sha256": "02eba077e6186d3eb2022059af7ad12db79c2b3b9d7c40fdeef566d432b7d361",
+    "bytes": 15310
+  },
+  "evidence/outbound-source-2026-12-16/image-source-manifest.json": {
+    "sha256": "57eb68d1da3a230a152a203b7b566804c9e60073af3d5ae218d9a345df676f02",
+    "bytes": 5178
+  },
+  "evidence/raw-files-2026-12-16/gateway-disabled.log": {
+    "sha256": "3d42f5e8512f8caa23c859d1e6c2ebd1485c09638853d57129df9e469f373010",
+    "bytes": 98
+  },
+  "evidence/raw-files-2026-12-16/gateway-raw.log": {
+    "sha256": "9d73b6bc463021083963b98c35b51092a4aca4f1fdc83c4cf0713a818b720042",
+    "bytes": 397
+  },
+  "evidence/raw-files-2026-12-16/sdk-raw.log": {
+    "sha256": "33d3a2f051014c33b07dbbda75ca8b58cdabd31d14eecb22514bf864d4fc95eb",
+    "bytes": 230
+  },
+  "evidence/raw-files-2026-12-16/retention-check.log": {
+    "sha256": "6a511c590ad30908f665eafc6372871f2f6c01a76a3259e2c74be46da66a1910",
+    "bytes": 99
+  },
+  "evidence/raw-files-2026-12-16/source-receipts.log": {
+    "sha256": "e41dff895a9168af5621b10d005d1dc92c1dd3afb0b11db20e95089f86938fdb",
+    "bytes": 3007
+  },
+  "evidence/raw-files-2026-12-16/cross-client.log": {
+    "sha256": "2378f28dcd4008694a0abb13fc9b552083deaa58f1faf624fca9944d2f5176f4",
+    "bytes": 2196
+  },
+  "evidence/raw-files-2026-12-16/recovery.log": {
+    "sha256": "7191d54e12166de20413597578dd5b3fd50e9d19a2ff6e37a9c27dbeebc570da",
+    "bytes": 526
+  },
+  "evidence/raw-files-2026-12-16/main-raw.log": {
+    "sha256": "bf3542e33a41c610a5bf7b7558ae789c08bb0260a34e2c989f6050ed46af92ba",
+    "bytes": 226
+  },
+  "evidence/raw-files-2026-12-16/legacy-after.log": {
+    "sha256": "20ad5b078251ee85d0e4438827d11af10da4e4602a57bd85b6aff95df5d772f5",
+    "bytes": 42
+  },
+  "evidence/outbound-source-2026-12-16/gateway-source-lifecycle.log": {
+    "sha256": "64bffdf1e5054cc47be14f25479d033f3aeb7daeb258de9e21312272b858f500",
+    "bytes": 3013
+  },
+  "evidence/outbound-source-2026-12-16/negative-control.json": {
+    "sha256": "9ea276a45bc77e31973e224b65127a06febc0c37e6fc0321d2347806ef59180e",
+    "bytes": 195
+  },
+  "evidence/outbound-source-2026-12-16/reset-negative-control.json": {
+    "sha256": "3bcdf0d33aa5030cb29f94f7594780b26326e28db9c0b7ebe054ce0b91bc4bc5",
+    "bytes": 280
+  },
+  "evidence/raw-files-2026-12-16/tests-final.log": {
+    "sha256": "d7a010a0edecd9b0991e97d0d5d489f6335cfecd3f2e420fd8983c03f4d6a8c5",
+    "bytes": 75242
+  },
+  "evidence/raw-files-2026-12-16/config-tests.log": {
+    "sha256": "dcffb553d8bc8e8fb133e9a4d4f388cd976abe4326e167c1755fbef146b92b01",
+    "bytes": 8473
+  },
+  "evidence/raw-files-2026-12-16/http-final.log": {
+    "sha256": "7824556b8637f84940f24c7a1f1fcf45e68002a432db8b37666c5015167328f1",
+    "bytes": 18006
+  },
+  "evidence/raw-files-2026-12-16/test-fixtures-final.log": {
+    "sha256": "a7c59afa5d8f7fe9fba22fb78828ed6642c7615c1b19fc2886554f35c0ad510d",
+    "bytes": 11225
+  },
+  "evidence/raw-files-2026-12-16/types-final.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "evidence/raw-files-2026-12-16/test-types-final.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "evidence/raw-files-2026-12-16/config-types.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "evidence/raw-files-2026-12-16/lint-format.log": {
+    "sha256": "df94b067e70f6645a24743cc9e6a68f5e799a76a56c2e101fe482add7e8b1c28",
+    "bytes": 247
+  },
+  "evidence/raw-files-2026-12-16/config-lint.log": {
+    "sha256": "fc1efca7b9c2540d7cb16d110579c37a44ff0dab562ec5c7fb568f7b8cd64999",
+    "bytes": 138
+  },
+  "evidence/raw-files-2026-12-16/config-format.log": {
+    "sha256": "00494f1ab506091187a2c9a14b81f1572ac04d0ee15e6e22e8c421ffb9075dbc",
+    "bytes": 111
+  },
+  "evidence/raw-files-2026-12-16/config-check.log": {
+    "sha256": "195ac108f282973fd5b8c0a3c29c0b3072fb7071edf0b7840b2a0038c5f7fa3c",
+    "bytes": 94
+  },
+  "evidence/raw-files-2026-12-16/mdx.log": {
+    "sha256": "ed9078ec8615514d40616ccdd343d5750511e4793db81d706a6918165d851c92",
+    "bytes": 39
+  },
+  "evidence/raw-files-2026-12-16/build.log": {
+    "sha256": "bc0f1a3bb3a7908a53e02079004af5bf9057fd220cdaf5396ec0a5420558360b",
+    "bytes": 24428
+  },
+  "evidence/outbound-source-2026-12-16/tests-lifecycle.log": {
+    "sha256": "63c129beb58a09649fdbc62cbb50835fea997d8fcefe83148482eb167116f71a",
+    "bytes": 58923
+  },
+  "evidence/outbound-source-2026-12-16/tests-final-targeted.log": {
+    "sha256": "d181bbdbb7ff04e625d198c02708b0df1b823c35d04b234a9af5fce9a48aa1ad",
+    "bytes": 55470
+  },
+  "evidence/outbound-source-2026-12-16/tests-clean.log": {
+    "sha256": "b9e4d6f1fed46b5be1f01d3a9c7f878bc61c46cc09087371a72021074918b667",
+    "bytes": 27867
+  },
+  "evidence/outbound-source-2026-12-16/types-clean.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "evidence/outbound-source-2026-12-16/lint-format-docs-clean.log": {
+    "sha256": "88283d4a3630e067a2c2c2853177e6ba483f52fe8af2d83b4aa9b381b7163f94",
+    "bytes": 309
+  },
+  "evidence/outbound-source-2026-12-16/build-clean.log": {
+    "sha256": "890d41f3b918c8748f22e63b354bd3cece33d710eeb777cfb5435bfa20607d3d",
+    "bytes": 27138
+  },
+  "evidence/raw-files-2026-12-16/gateway-suite.log": {
+    "sha256": "120a41ea91f485086983bd23356f0c6feca8572ca579ccf2019287d8bc730939",
+    "bytes": 404
+  },
+  "evidence/raw-files-2026-12-16/memory-final.json": {
+    "sha256": "5a5b7ec84a73137855fcb9fec9a43d55806fa794ba2db29a8b4a36036cc774ee",
+    "bytes": 5400
+  },
+  "evidence/outbound-source-2026-12-16/gateway-suite.log": {
+    "sha256": "5014b2f25902a78d9ee50695cdf00a547a3de141a13daaf52d0a4b51977e505c",
+    "bytes": 287
+  },
+  "evidence/outbound-source-2026-12-16/memory-final.json": {
+    "sha256": "f9812862728ee30c4be809d44bfba7c62c902eaf16cb5d46d74433d5e10ef3b2",
+    "bytes": 5408
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "scope": "cold-import",
+  "qualification": {
+    "qualified": true,
+    "gaps": [],
+    "scope": "cold-import-snapshot",
+    "temporaryHomeRemoved": true
+  },
+  "provenance": {
+    "before": {
+      "source": {
+        "commit": "e1c55f597e900c002f12e2c4f9b14b439fde9061",
+        "tree": "4441d08deb6a5cb58ffece01ad7b3a5ebd8c6e17",
+        "trackedClean": true
+      },
+      "build": {
+        "path": "dist/build-info.json",
+        "sha256": "3081f3d9e7eab29862e72bb9d0fe21f9c8fdf1b47e787268ae1b66592defc768",
+        "bytes": 247,
+        "declaredCommit": "e1c55f597e900c002f12e2c4f9b14b439fde9061"
+      },
+      "entries": [
+        {
+          "path": "dist/extensions/a2a/index.js",
+          "sha256": "7bfec7ce5d8c7637e30a4e82e2777df5b656089351a225f887b6be81a1751562",
+          "bytes": 442
+        }
+      ]
+    },
+    "after": {
+      "source": {
+        "commit": "e1c55f597e900c002f12e2c4f9b14b439fde9061",
+        "tree": "4441d08deb6a5cb58ffece01ad7b3a5ebd8c6e17",
+        "trackedClean": true
+      },
+      "build": {
+        "path": "dist/build-info.json",
+        "sha256": "3081f3d9e7eab29862e72bb9d0fe21f9c8fdf1b47e787268ae1b66592defc768",
+        "bytes": 247,
+        "declaredCommit": "e1c55f597e900c002f12e2c4f9b14b439fde9061"
+      },
+      "entries": [
+        {
+          "path": "dist/extensions/a2a/index.js",
+          "sha256": "7bfec7ce5d8c7637e30a4e82e2777df5b656089351a225f887b6be81a1751562",
+          "bytes": 442
+        }
+      ]
+    },
+    "dependencyClosure": "not-attested"
+  }
+}

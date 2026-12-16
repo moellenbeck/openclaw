@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const root = '/lab/state/media/inbound';
+const names = (await fs.readdir(root)).filter(name => name.endsWith('.png'));
+if (names.length < 2) throw new Error('Expected at least two native-staged synthetic images');
+const expired = path.join(root, names[0]);
+const fresh = path.join(root, names[1]);
+const past = new Date(Date.now() - 25 * 60 * 60 * 1000);
+await fs.utimes(expired, past, past);
+await fs.utimes(fresh, new Date(), new Date());
+await fs.writeFile('/lab/raw-retention-proof.json', JSON.stringify({ expired, fresh }));
+console.log(JSON.stringify({ stagedSyntheticImageAgedHours: 25, freshControl: true }));
