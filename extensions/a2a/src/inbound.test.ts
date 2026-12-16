@@ -53,11 +53,11 @@ async function createA2aInboundFixture(peerName = "hermes") {
   const task = await store.create("ctx-inbound", peerName, "incoming-message");
   store.start(task.id);
   const account = resolveA2aChannelAccount({
-    cfg: { channels: { a2a: { peers: { hermes: { token: "test-token" } } } } },
+    cfg: { channels: { a2a: { allowRawFiles: true, peers: { hermes: { token: "test-token" } } } } },
   });
   const params = {
     account,
-    config: {},
+    config: { attachments: { ttlHours: 24 } },
     channelRuntime: runtime.channel,
     events: runtime.events,
     publishReplyMedia: vi.fn(async () => [] as import("./protocol.js").A2aFilePart[]),
@@ -86,9 +86,9 @@ beforeEach(async () => {
 });
 
 describe("A2A channel inbound dispatch", () => {
-  it("includes hosted file parts in the completed task alongside reply text", async () => {
+  it("includes raw file parts in the completed task alongside reply text", async () => {
     const part = {
-      url: "https://gateway.example/a2a/v1?file=reply",
+      raw: "ZmlsZQ==",
       filename: "result.txt",
       mediaType: "text/plain",
     };
@@ -123,7 +123,7 @@ describe("A2A channel inbound dispatch", () => {
 
   it("retains terminal media delivered through the native block dispatcher", async () => {
     registerChannel();
-    const part = { url: "https://gateway.example/a2a/v1?file=media", filename: "result.txt" };
+    const part = { raw: "ZmlsZQ==", filename: "result.txt" };
     fixture.params.publishReplyMedia.mockResolvedValue([part]);
     fixture.reply.mockImplementation(async (turn) => {
       const dispatcher = createReplyDispatcher(turn.dispatcherOptions);

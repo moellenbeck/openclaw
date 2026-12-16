@@ -1,68 +1,55 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
 import {
-  fetchWithSsrFGuard,
-  ssrfPolicyFromHttpBaseUrlAllowedOrigin,
-} from "openclaw/plugin-sdk/ssrf-runtime";
-import type { A2aFilePart } from "./protocol.js";
+  A2A_FILE_MAX_BYTES,
+  assertA2aFileRetention,
+  extractA2aMessageFiles,
+  type A2aFilePart,
+} from "./protocol.js";
 import type { ResolvedA2aChannelAccount } from "./types.js";
 
-export const A2A_FILE_MAX_BYTES = 10 * 1024 * 1024;
+export function resolveA2aLocalMediaSource(source: string): string {
+  const local = /^file:/i.test(source.trim()) ? fileURLToPath(source.trim()) : source.trim();
+  if (!path.isAbsolute(local) || local.startsWith("//") || local.startsWith("\\\\")) {
+    throw new Error(
+      "A2A raw files require an absolute local path or local file URL; remote URLs are not supported",
+    );
+  }
+  return local;
+}
 
 export async function receiveA2aFiles(params: {
   files: readonly A2aFilePart[];
   account: ResolvedA2aChannelAccount;
   peerName: string;
+  retentionHours?: number;
   media: PluginRuntime["channel"]["media"];
   signal?: AbortSignal;
 }) {
+  params.signal?.throwIfAborted();
+  const files = extractA2aMessageFiles(
+    [...params.files],
+    params.account.config.allowRawFiles === true,
+  );
+  if (files.length) {
+    assertA2aFileRetention(params.retentionHours);
+  }
   const media = [];
-  const peer = params.account.config.peers?.[params.peerName];
-  for (const file of params.files) {
+  for (const file of files) {
     params.signal?.throwIfAborted();
-    let saved;
-    if ("raw" in file) {
-      saved = await params.media.saveMediaBuffer(
-        Buffer.from(file.raw, "base64"),
-        file.mediaType,
-        "inbound",
-        A2A_FILE_MAX_BYTES,
-        file.filename,
-        undefined,
-        { assertCommitAllowed: () => params.signal?.throwIfAborted() },
-      );
-    } else {
-      const peerOrigin = peer?.url ? new URL(peer.url).origin : undefined;
-      const samePeerOrigin = new URL(file.url).origin === peerOrigin;
-      if (samePeerOrigin && params.account.unresolvedOutboundPeers.includes(params.peerName)) {
-        throw new Error("A2A peer file credentials did not resolve");
-      }
-      const { response, release } = await fetchWithSsrFGuard({
-        url: file.url,
-        policy: peer?.url ? ssrfPolicyFromHttpBaseUrlAllowedOrigin(peer.url) : undefined,
-        signal: params.signal,
-        timeoutMs: 30_000,
-        maxRedirects: 0,
-        auditContext: "a2a.inbound_file",
-        init: {
-          headers:
-            samePeerOrigin && peer?.outboundToken
-              ? { authorization: `Bearer ${peer.outboundToken}` }
-              : undefined,
-        },
-      });
-      try {
-        saved = await params.media.saveResponseMedia(response, {
-          sourceUrl: file.url,
-          maxBytes: A2A_FILE_MAX_BYTES,
-          readIdleTimeoutMs: 15_000,
-          fallbackContentType: file.mediaType,
-          subdir: "inbound",
-          originalFilename: file.filename,
-        });
-      } finally {
-        await release();
-      }
+    if (!("raw" in file)) {
+      throw new Error("Only raw A2A files may be staged");
     }
+    const saved = await params.media.saveMediaBuffer(
+      Buffer.from(file.raw, "base64"),
+      file.mediaType,
+      "inbound",
+      A2A_FILE_MAX_BYTES,
+      file.filename,
+      undefined,
+      { assertCommitAllowed: () => params.signal?.throwIfAborted() },
+    );
     params.signal?.throwIfAborted();
     media.push({
       path: saved.path,

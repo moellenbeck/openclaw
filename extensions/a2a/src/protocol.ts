@@ -3,6 +3,9 @@ import { z } from "zod";
 
 const A2A_CONTEXT_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
 const A2A_MESSAGE_MAX_BYTES = 64 * 1024;
+export const A2A_FILE_MAX_BYTES = 128 * 1024;
+export const A2A_FILES_MAX_BYTES = 256 * 1024;
+export const A2A_FILES_MAX_COUNT = 8;
 const A2A_TRUNCATION_MARKER = `\n[message truncated at ${A2A_MESSAGE_MAX_BYTES} bytes]`;
 
 type A2aPartMetadata = {
@@ -63,7 +66,7 @@ const A2aInboundPartSchema = z
     data: z.unknown().optional(),
     raw: z
       .string()
-      .regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/)
+      .regex(/^[A-Za-z0-9+/]*={0,2}$/)
       .optional(),
     url: z
       .url()
@@ -82,27 +85,54 @@ const A2aInboundPartSchema = z
       1,
   );
 
-export function extractA2aMessageFiles(parts: unknown[]): A2aFilePart[] {
+export function assertA2aFileRetention(ttlHours: number | undefined): void {
+  if (ttlHours === undefined || !Number.isInteger(ttlHours) || ttlHours < 1 || ttlHours > 24) {
+    throw new A2aProtocolError(
+      -32602,
+      "Incoming raw files require attachments.ttlHours an integer from 1 to 24",
+    );
+  }
+}
+
+export function extractA2aMessageFiles(parts: unknown[], allowRawFiles = false): A2aFilePart[] {
   const files: A2aFilePart[] = [];
+  let total = 0;
   for (const candidate of parts) {
     const parsed = A2aInboundPartSchema.safeParse(candidate);
     if (!parsed.success) {
-      continue;
+      throw new A2aProtocolError(-32602, "Invalid A2A message part");
     }
     const { raw, url, filename, mediaType, metadata } = parsed.data;
-    const common = {
+    if (raw === undefined && url === undefined) {
+      continue;
+    }
+    if (!allowRawFiles) {
+      throw new A2aProtocolError(-32602, "File parts require channels.a2a.allowRawFiles: true");
+    }
+    if (url !== undefined || raw === undefined) {
+      throw new A2aProtocolError(-32602, "URL file parts are not supported; use bounded raw files");
+    }
+    const padding = raw.endsWith("==") ? 2 : raw.endsWith("=") ? 1 : 0;
+    const bytes = (raw.length / 4) * 3 - padding;
+    if (raw.length % 4 !== 0 || bytes < 0 || bytes > A2A_FILE_MAX_BYTES) {
+      throw new A2aProtocolError(-32602, "A raw file must be valid base64 and at most 128 KiB");
+    }
+    if (Buffer.from(raw, "base64").toString("base64") !== raw) {
+      throw new A2aProtocolError(-32602, "A raw file must use canonical base64");
+    }
+    total += bytes;
+    if (total > A2A_FILES_MAX_BYTES || files.length >= A2A_FILES_MAX_COUNT) {
+      throw new A2aProtocolError(
+        -32602,
+        "A message can contain at most eight files and 256 KiB of decoded file bytes",
+      );
+    }
+    files.push({
+      raw,
       ...(filename !== undefined ? { filename } : {}),
       ...(mediaType !== undefined ? { mediaType } : {}),
       ...(metadata !== undefined ? { metadata } : {}),
-    };
-    if (raw !== undefined) {
-      files.push({ raw, ...common });
-    } else if (url !== undefined) {
-      files.push({ url, ...common });
-    }
-  }
-  if (files.length > 8) {
-    throw new A2aProtocolError(-32602, "A message can contain at most eight files");
+    });
   }
   return files;
 }
@@ -235,8 +265,12 @@ export function resolveA2aRpcMethod(
   return A2A_UNSUPPORTED_METHODS.has(method) ? "unsupported" : undefined;
 }
 
-export function extractA2aMessageText(parts: unknown[]): string | undefined {
+export function extractA2aMessageText(
+  parts: unknown[],
+  includeFileMarkers = false,
+): string | undefined {
   const textParts: string[] = [];
+  let fileIndex = 0;
   for (const candidate of parts) {
     const parsed = A2aInboundPartSchema.safeParse(candidate);
     if (!parsed.success) {
@@ -246,6 +280,11 @@ export function extractA2aMessageText(parts: unknown[]): string | undefined {
       textParts.push(parsed.data.text);
     } else if (Object.hasOwn(parsed.data, "data") && parsed.data.data !== undefined) {
       textParts.push(JSON.stringify(parsed.data.data));
+    } else if (includeFileMarkers && parsed.data.raw !== undefined) {
+      fileIndex += 1;
+      textParts.push(
+        `[A2A attachment ${fileIndex}: ${JSON.stringify(parsed.data.filename ?? "attachment")}]`,
+      );
     }
   }
 

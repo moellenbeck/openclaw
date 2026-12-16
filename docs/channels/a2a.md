@@ -309,44 +309,66 @@ agent work. These are bounded retries, not a permanent event archive.
 
 ## Files
 
-A message part can contain `raw` (base64 bytes) or `url` (HTTP/HTTPS), with optional
-`filename` and `mediaType`. Each part must contain exactly one of `text`, `data`,
-`raw`, or `url`. File-only messages are accepted. Send files in a new task; answers
-to native questions currently require text.
+File transfer is disabled by default. This Lab contract requires
+`channels.a2a.allowRawFiles: true`. The Agent Card advertises file modes only when
+that setting is enabled. Incoming files also require the native
+`attachments.ttlHours` setting, an integer from 1 to 24 hours.
 
-Incoming files pass through the native media store before agent dispatch. A message
-can carry up to eight files, each limited to 10 MiB. The JSON-RPC request still has
-a 1 MiB body limit, including base64 overhead; use URLs for larger inputs. Remote
-URLs use the normal SSRF guard, without redirects. A configured peer origin is
-explicitly allowed, and only that origin receives the peer's `outboundToken`.
+A file part contains canonical base64 in `raw`, with optional `filename` and
+`mediaType`. Each part contains exactly one of `text`, `data`, `raw`, or `url`,
+but new URL file parts are rejected even when raw files are enabled. There is no
+URL download or hosted URL fallback. Empty files are allowed. File-only messages
+are accepted; markers preserve attachment positions among text and data in the
+native agent envelope. Question answers currently require text; send files in a
+new task.
 
-Final reply files become artifact URL parts. Download them with the same bearer
-token that submitted the task. Other peers receive 404. Downloads support GET and
-HEAD, use attachment headers, and disable caching. Files use the existing native
-blob store, survive Gateway restarts, and expire after 24 hours. Per account,
-capacity is 500 files or 100 MiB; new files are rejected when capacity is full.
-Only files readable within the routed agent's media roots can be published.
+Limits are eight files, 128 KiB per decoded file, and 256 KiB combined per
+message or reply. All incoming parts are validated before staging or callback
+validation. Invalid files return JSON-RPC `-32602` before task creation or agent
+work. The 1 MiB JSON request/response limit still includes base64 and metadata.
 
-The `message` tool accepts `media` or `mediaUrls`, including file-only sends. It
-uses the media access granted by the tool runtime. Up to 512 KiB of combined file
-bytes are sent inline; larger files use authenticated hosted URLs and require
-`channels.a2a.advertisedUrl` to be reachable by the receiving peer. The receiving
-peer uses its configured inbound token to download those files. Native media
-channel deliveries use the same path.
+Incoming bytes use the native media store and channel-media envelope. Native
+Gateway maintenance applies `attachments.ttlHours` to staged media; deletion is
+periodic, not immediate at the expiration instant. This setting also affects
+other staged attachments. It does not erase session transcripts or original
+workspace files. Raw reply artifacts use existing peer-owned task storage:
+24-hour retention, at most 500 retained tasks, and native storage quotas (1 MiB
+per value and 8 MiB per namespace). They survive restart while retained. Storage
+quota failures remain visible failures with retained recovery identity.
+
+Reply files use the routed agent's native media roots. Outbound `message` media
+uses the access granted by the tool runtime. Sources must be absolute local paths
+or local `file:` URLs; remote URLs, network paths, and media directive aliases are
+rejected before calling the media loader. Native access checks still apply.
+
+Final and queued reply attachments become raw artifact parts with filename and
+media type. If disabled, unavailable, disallowed, or over the count/byte limits,
+the entire attachment group is omitted and an explicit text notice is appended;
+reply text is preserved. Raw artifacts are also omitted if the serialized task
+would exceed a conservative 768 KiB budget before the persistence/RPC wrappers.
+Oversized text itself remains subject to existing task and response limits.
+Outbound tool sends fail explicitly without sending a partial file group.
+
+Existing historical hosted downloads retain their peer authentication, GET/HEAD,
+no-cache headers, and old blob-store limits (24 hours, 500 files, 100 MiB). No new
+blobs are published. Retention does not revoke bytes a peer already received.
+These opt-in, size, and omission rules are provisional Lab decisions; upstream
+maintainers have not accepted them as a public contract (issue #218614).
 
 ## Configuration reference
 
-| Key                          | Type     | Default  | Description                                                                    |
-| ---------------------------- | -------- | -------- | ------------------------------------------------------------------------------ |
-| `enabled`                    | boolean  | -        | Enables or disables the A2A channel.                                           |
-| `advertisedUrl`              | string   | request  | Public gateway origin used in the Agent Card.                                  |
-| `replyTimeoutMs`             | number   | `120000` | Maximum blocking reply wait; allowed range is `5000` to `600000` milliseconds. |
-| `rateLimitPerMinute`         | number   | `30`     | Sliding-window request limit per peer; `0` disables the limit.                 |
-| `exposeAgents`               | string[] | all      | Agent IDs advertised as Agent Card skills.                                     |
-| `peers`                      | object   | `{}`     | Trusted peers keyed by lowercase names up to 64 characters.                    |
-| `peers.<name>.token`         | string   | required | Bearer token required when this peer sends requests to OpenClaw.               |
-| `peers.<name>.url`           | string   | -        | Peer JSON-RPC endpoint for outbound messages.                                  |
-| `peers.<name>.outboundToken` | string   | -        | Bearer token OpenClaw sends to the configured peer URL.                        |
+| Key                          | Type     | Default  | Description                                                                                      |
+| ---------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `enabled`                    | boolean  | -        | Enables or disables the A2A channel.                                                             |
+| `allowRawFiles`              | boolean  | `false`  | Enables bounded raw file parts; incoming files also require `attachments.ttlHours` from 1 to 24. |
+| `advertisedUrl`              | string   | request  | Public gateway origin used in the Agent Card.                                                    |
+| `replyTimeoutMs`             | number   | `120000` | Maximum blocking reply wait; allowed range is `5000` to `600000` milliseconds.                   |
+| `rateLimitPerMinute`         | number   | `30`     | Sliding-window request limit per peer; `0` disables the limit.                                   |
+| `exposeAgents`               | string[] | all      | Agent IDs advertised as Agent Card skills.                                                       |
+| `peers`                      | object   | `{}`     | Trusted peers keyed by lowercase names up to 64 characters.                                      |
+| `peers.<name>.token`         | string   | required | Bearer token required when this peer sends requests to OpenClaw.                                 |
+| `peers.<name>.url`           | string   | -        | Peer JSON-RPC endpoint for outbound messages.                                                    |
+| `peers.<name>.outboundToken` | string   | -        | Bearer token OpenClaw sends to the configured peer URL.                                          |
 
 Peer names must begin with a lowercase letter or number and can also contain periods, underscores, and hyphens.
 

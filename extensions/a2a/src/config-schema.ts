@@ -19,6 +19,7 @@ const a2aChannelConfigSchema = z
   .object({
     enabled: z.boolean().optional(),
     configWrites: z.boolean().optional(),
+    allowRawFiles: z.boolean().optional(),
     advertisedUrl: a2aHttpUrlSchema.optional(),
     replyTimeoutMs: z.number().int().min(5_000).max(600_000).optional(),
     rateLimitPerMinute: z.number().int().min(0).optional(),
@@ -35,6 +36,10 @@ export const a2aPluginConfigSchema = buildChannelConfigSchema(a2aChannelConfigSc
     advertisedUrl: {
       label: "Advertised Gateway URL",
       help: "Public Gateway origin included in the A2A agent card.",
+    },
+    allowRawFiles: {
+      label: "Allow bounded inline files",
+      help: "Enable raw file input and output. URL file parts remain unsupported.",
     },
     replyTimeoutMs: { label: "Blocking Reply Timeout (ms)", advanced: true },
     rateLimitPerMinute: { label: "Requests Per Peer Per Minute", advanced: true },

@@ -180,7 +180,7 @@ async function startHttpHarness(options?: {
     return {
       status: response.statusCode,
       json: async (): Promise<unknown> => JSON.parse(response.body ?? ""),
-      text: async () => String(response.body ?? ""),
+      text: async () => response.body ?? "",
     };
   };
 
@@ -388,7 +388,7 @@ describe("A2A message replay", () => {
   it("joins concurrent admission and starts no agent work before the durable write", async () => {
     const terminalStore = createTerminalStoreFixture();
     const gate = createDeferred<void>();
-    const register = terminalStore.active.register;
+    const register = terminalStore.active.register.bind(terminalStore.active);
     const persisted = vi
       .spyOn(terminalStore.active, "register")
       .mockImplementation(async (...args) => {
@@ -449,6 +449,7 @@ describe("A2A HTTP agent discovery", () => {
         },
       },
       a2aConfig: {
+        allowRawFiles: true,
         advertisedUrl: "https://agents.example.test/",
         exposeAgents: ["writer", "reviewer"],
       },
@@ -910,6 +911,53 @@ describe("A2A JSON-RPC protocol boundary", () => {
 });
 
 describe("A2A SendMessage task references", () => {
+  it("keeps file transfer disabled and unadvertised without an explicit opt-in", async () => {
+    const harness = await startHttpHarness();
+    await expectReply(harness.get("/.well-known/agent-card.json"), {
+      defaultInputModes: ["text/plain"],
+      defaultOutputModes: ["text/plain"],
+    });
+    await expectReply(
+      harness.post(
+        rpc("SendMessage", {
+          message: { role: "ROLE_USER", parts: [{ text: "caption" }, { raw: "ZmlsZQ==" }] },
+        }),
+      ),
+      rpcError(-32602, expect.stringContaining("allowRawFiles")),
+    );
+    expect(harness.onDispatch).not.toHaveBeenCalled();
+  });
+
+  it("rejects URL and oversized raw parts before dispatch when raw files are enabled", async () => {
+    const harness = await startHttpHarness({
+      a2aConfig: { allowRawFiles: true },
+      config: { attachments: { ttlHours: 24 } },
+    });
+    for (const parts of [
+      [{ url: "https://peer.example/private" }],
+      [{ raw: Buffer.alloc(128 * 1024 + 1).toString("base64") }],
+      [{ raw: "Zh==" }],
+      Array.from({ length: 3 }, () => ({ raw: Buffer.alloc(100 * 1024).toString("base64") })),
+    ]) {
+      await expectReply(
+        harness.post(rpc("SendMessage", { message: { role: "ROLE_USER", parts } })),
+        rpcError(-32602),
+      );
+    }
+    expect(harness.onDispatch).not.toHaveBeenCalled();
+  });
+
+  it("rejects incoming files without bounded native retention before dispatch", async () => {
+    const harness = await startHttpHarness({ a2aConfig: { allowRawFiles: true } });
+    const response = await harness.post(
+      rpc("SendMessage", { message: { role: "ROLE_USER", parts: [{ raw: "ZmlsZQ==" }] } }),
+    );
+    expect(await response.json()).toMatchObject({
+      error: { code: -32602, message: expect.stringContaining("ttlHours") },
+    });
+    expect(harness.onDispatch).not.toHaveBeenCalled();
+  });
+
   it("serves hosted file bytes only to their owning peer", async () => {
     const harness = await startHttpHarness();
     const id = "00000000-0000-4000-8000-000000000001";
@@ -931,7 +979,10 @@ describe("A2A SendMessage task references", () => {
   });
 
   it("admits file-only messages once and passes their ordered parts to native inbound dispatch", async () => {
-    const harness = await startHttpHarness();
+    const harness = await startHttpHarness({
+      a2aConfig: { allowRawFiles: true },
+      config: { attachments: { ttlHours: 24 } },
+    });
     const files = [{ raw: "ZmlsZQ==", filename: "report.txt", mediaType: "text/plain" }];
     const request = rpc("SendMessage", {
       message: { messageId: "file-message", role: "ROLE_USER", parts: files },
@@ -1123,7 +1174,9 @@ it("stores peer-owned push configuration and delivers authenticated task snapsho
     (req, res) => {
       void (async () => {
         let body = "";
-        for await (const chunk of req) body += chunk;
+        for await (const chunk of req) {
+          body += chunk;
+        }
         received.push({
           authorization: req.headers.authorization,
           token: String(req.headers["x-a2a-notification-token"] ?? ""),
@@ -1197,7 +1250,9 @@ it("bounds push retries for changed snapshots and ignores transient previews", a
     (req, res) => {
       void (async () => {
         let body = "";
-        for await (const chunk of req) body += chunk;
+        for await (const chunk of req) {
+          body += chunk;
+        }
         states.push(JSON.parse(body).task.status.state);
         if (states.length === 1) {
           firstResponse = () => res.writeHead(503).end();
@@ -1217,15 +1272,18 @@ it("bounds push retries for changed snapshots and ignores transient previews", a
         { result: { id: "bounded" } },
       );
       await vi.waitFor(() => expect(firstResponse).toBeDefined());
-      for (let index = 0; index < 10; index++)
+      for (let index = 0; index < 10; index++) {
         harness.taskStore.preview(taskId, `preview ${index}`);
+      }
       await harness.taskStore.complete(taskId, "done");
       firstResponse!();
       await vi.waitFor(
         () => expect(states.filter((state) => state === "TASK_STATE_COMPLETED")).toHaveLength(5),
         { timeout: 22_000 },
       );
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1500);
+      });
       expect(states).toEqual([
         "TASK_STATE_WORKING",
         ...Array.from({ length: 5 }, () => "TASK_STATE_COMPLETED"),

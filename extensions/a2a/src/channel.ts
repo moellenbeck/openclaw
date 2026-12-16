@@ -55,6 +55,7 @@ import {
   A2aTaskRequestParamsSchema,
   extractA2aMessageText,
   extractA2aMessageFiles,
+  assertA2aFileRetention,
   resolveA2aRpcMethod,
 } from "./protocol.js";
 import { A2aPushNotifications, openA2aPushStore } from "./push.js";
@@ -424,20 +425,14 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
               streaming: true,
               pushNotifications: true,
             },
-            defaultInputModes: [
-              "text/plain",
-              "application/octet-stream",
-              "image/*",
-              "audio/*",
-              "video/*",
-            ],
-            defaultOutputModes: [
-              "text/plain",
-              "application/octet-stream",
-              "image/*",
-              "audio/*",
-              "video/*",
-            ],
+            defaultInputModes:
+              a2aConfig.allowRawFiles === true
+                ? ["text/plain", "application/octet-stream", "image/*", "audio/*", "video/*"]
+                : ["text/plain"],
+            defaultOutputModes:
+              a2aConfig.allowRawFiles === true
+                ? ["text/plain", "application/octet-stream", "image/*", "audio/*", "video/*"]
+                : ["text/plain"],
             skills: agentIds.map((agentId) => ({
               id: agentId,
               name: agentId,
@@ -471,7 +466,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
           async function processRpcRequest(
             input: unknown,
             peerName: string,
-            httpRequest: IncomingMessage,
             streamResponse?: ServerResponse,
           ): Promise<A2aRpcResponse | undefined> {
             const parsed = A2aRpcRequestSchema.safeParse(input);
@@ -583,6 +577,14 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                     "Invalid SendMessage params: message and parts required",
                   );
                 }
+                const message = send.data.message;
+                const files = extractA2aMessageFiles(
+                  message.parts,
+                  a2aConfig.allowRawFiles === true,
+                );
+                if (files.length) {
+                  assertA2aFileRetention(config.attachments?.ttlHours);
+                }
                 const notificationConfig = send.data.configuration?.taskPushNotificationConfig;
                 if (notificationConfig) {
                   await push.validate(notificationConfig, peerName);
@@ -593,11 +595,8 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                     throw new A2aProtocolError(-32602, "Push taskId must match the message taskId");
                   }
                 }
-                const fileEndpoint = resolveA2aEndpoint(httpRequest);
-                const message = send.data.message;
-                const files = extractA2aMessageFiles(message.parts);
                 const text =
-                  extractA2aMessageText(message.parts) ??
+                  extractA2aMessageText(message.parts, true) ??
                   (files.length ? "<media:attachment>" : undefined);
                 if (!text) {
                   throw new A2aProtocolError(
@@ -690,12 +689,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                       events: runtime.events,
                       publishReplyMedia: (payloads, agentId, signal) =>
                         publishA2aReplyFiles({
-                          store: fileStore,
                           payloads,
                           cfg: config,
                           agentId,
-                          ownerPeer: peerName,
-                          endpoint: fileEndpoint,
+                          allowRawFiles: a2aConfig.allowRawFiles === true,
                           signal,
                         }),
                       store,
@@ -880,13 +877,11 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 return true;
               }
               const responses = (
-                await Promise.all(
-                  payload.map((entry) => processRpcRequest(entry, peerName, request)),
-                )
+                await Promise.all(payload.map((entry) => processRpcRequest(entry, peerName)))
               ).filter((entry): entry is A2aRpcResponse => entry !== undefined);
               result = responses.length > 0 ? responses : undefined;
             } else {
-              result = await processRpcRequest(payload, peerName, request, response);
+              result = await processRpcRequest(payload, peerName, response);
               if (response.headersSent) {
                 return true;
               }

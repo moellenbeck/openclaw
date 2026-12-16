@@ -7,7 +7,7 @@ import type { GetReplyOptions } from "openclaw/plugin-sdk/reply-runtime";
 import { resolveAgentRoute } from "openclaw/plugin-sdk/routing";
 import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
 import { receiveA2aFiles } from "./media.js";
-import { A2aProtocolError, type A2aFilePart } from "./protocol.js";
+import { A2aProtocolError, type A2aFilePart, type A2aMessagePart } from "./protocol.js";
 import { deliverA2aQuestion, readA2aQuestionPrompt } from "./question-delivery.js";
 import { filterA2aReplyPayload } from "./reply-payload.js";
 import type { A2aTaskStore } from "./task-store.js";
@@ -35,7 +35,7 @@ type A2aInboundParams = {
     payloads: readonly ReplyPayload[],
     agentId: string,
     signal?: AbortSignal,
-  ) => Promise<A2aFilePart[]>;
+  ) => Promise<A2aMessagePart[]>;
   store: A2aTaskStore;
   taskId: string;
   contextId: string;
@@ -138,6 +138,7 @@ async function dispatchA2aInboundRun(
 
   const media = await receiveA2aFiles({
     files: params.files ?? [],
+    retentionHours: params.config.attachments?.ttlHours,
     account: params.account,
     peerName: params.peerName,
     media: params.channelRuntime.media,

@@ -8,7 +8,7 @@ import {
 } from "openclaw/plugin-sdk/ssrf-runtime";
 import { z } from "zod";
 import { resolveA2aChannelAccount } from "./accounts.js";
-import type { A2aFilePart } from "./protocol.js";
+import { extractA2aMessageFiles, type A2aFilePart } from "./protocol.js";
 import {
   a2aPeerScope,
   currentReceiptGeneration,
@@ -185,6 +185,10 @@ export async function callA2aPeer(
 
   for (let attempt = 0; attempt < 2; attempt += 1) {
     signal.throwIfAborted();
+    const body = JSON.stringify(request);
+    if (Buffer.byteLength(body) > 1024 * 1024) {
+      throw new Error("A2A request exceeds the 1 MiB JSON limit");
+    }
     const { response, release } = await fetchWithSsrFGuard({
       url: peer.url,
       timeoutMs: A2A_OUTBOUND_TIMEOUT_MS,
@@ -196,7 +200,7 @@ export async function callA2aPeer(
       init: {
         method: "POST",
         headers: { ...headers },
-        body: JSON.stringify(request),
+        body,
       },
     });
     try {
@@ -335,6 +339,11 @@ const A2aSendResultSchema = z
 export async function sendA2aChannelText(
   params: A2aPeerRequest & { text: string; taskId?: string; files?: A2aFilePart[] },
 ) {
+  const files = extractA2aMessageFiles(
+    params.files ?? [],
+    resolveA2aChannelAccount({ cfg: params.cfg, accountId: params.accountId }).config
+      .allowRawFiles === true,
+  );
   const messageId = randomUUID();
   const { peerName } = resolveA2aOutboundPeer(params);
   const scope = a2aRequestScope(params);
@@ -353,7 +362,7 @@ export async function sendA2aChannelText(
           messageId,
           role: "ROLE_USER",
           ...(params.taskId ? { taskId: params.taskId } : { contextId: `ctx-oc-${peerName}` }),
-          parts: [...(params.text ? [{ text: params.text }] : []), ...(params.files ?? [])],
+          parts: [...(params.text ? [{ text: params.text }] : []), ...files],
         },
         configuration: { returnImmediately: true },
       },

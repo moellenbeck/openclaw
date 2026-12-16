@@ -104,3 +104,45 @@ it("settles a definite production storage-limit rejection without retaining a fa
     await state.cleanup();
   }
 });
+
+it("retains bounded raw results in native storage across reopen and omits attachments over the JSON budget", async () => {
+  const state = await createOpenClawTestState({ label: "a2a-raw-retention" });
+  try {
+    type Terminal = Parameters<ConstructorParameters<typeof A2aTaskStore>[0]["register"]>[1];
+    const durable = createPluginStateKeyedStoreV2ForTests<Terminal>(
+      "a2a",
+      { namespace: "a2a-raw-retention", maxEntries: 500, defaultTtlMs: 86400000, env: state.env },
+      { assertCurrent() {} },
+    );
+    const active = createTerminalStoreFixture().active;
+    const store = new A2aTaskStore(durable, active);
+    const files = Array.from({ length: 2 }, () => ({
+      raw: Buffer.alloc(128 * 1024, 17).toString("base64"),
+      filename: "bounded.bin",
+    }));
+    const task = await store.create("ctx", "alice", "raw");
+    await store.complete(task.id, "kept text", files);
+    const reopened = new A2aTaskStore(durable, active);
+    await reopened.restore();
+    expect(reopened.get(task.id, "alice")?.artifacts[0]?.parts).toEqual([
+      { text: "kept text" },
+      ...files,
+    ]);
+    expect(reopened.get(task.id, "bob")).toBeUndefined();
+    const large = await store.create("ctx", "alice", "large");
+    await store.complete(large.id, "x".repeat(500 * 1024), files);
+    expect(large.status.state).toBe("TASK_STATE_COMPLETED");
+    expect(large.artifacts[0]?.parts).toEqual([
+      { text: "x".repeat(500 * 1024) },
+      { text: expect.stringContaining("attachments omitted") },
+    ]);
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 86400001);
+    expect(await durable.entries()).toEqual([]);
+    const expired = new A2aTaskStore(durable, active);
+    await expired.restore();
+    expect(expired.get(task.id, "alice")).toBeUndefined();
+  } finally {
+    vi.restoreAllMocks();
+    await state.cleanup();
+  }
+});

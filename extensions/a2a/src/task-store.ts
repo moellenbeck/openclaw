@@ -10,7 +10,7 @@ import {
   type A2aListTasksParams,
   type A2aMessageRecord,
   type A2aTaskRecord,
-  type A2aFilePart,
+  type A2aMessagePart,
 } from "./protocol.js";
 
 const A2A_TERMINAL_MAX_TASKS = 500;
@@ -579,7 +579,7 @@ export class A2aTaskStore {
   async complete(
     taskId: string,
     text: string | undefined,
-    files: readonly A2aFilePart[] = [],
+    files: readonly A2aMessagePart[] = [],
   ): Promise<A2aTaskRecord | undefined> {
     const task = this.#tasks.get(taskId);
     if (!task || isTerminalTask(task)) {
@@ -589,6 +589,21 @@ export class A2aTaskStore {
     if (text?.trim() || files.length) {
       terminal.artifacts = [
         { artifactId: `${task.id}:reply`, parts: [...(text?.trim() ? [{ text }] : []), ...files] },
+      ];
+    }
+    // Reserve room for the durable wrapper and JSON-RPC envelope, including base64 expansion.
+    if (
+      files.some((part) => "raw" in part) &&
+      Buffer.byteLength(JSON.stringify(terminal)) > 768 * 1024
+    ) {
+      terminal.artifacts = [
+        {
+          artifactId: `${task.id}:reply`,
+          parts: [
+            ...(text?.trim() ? [{ text }] : []),
+            { text: "[A2A attachments omitted: the task exceeds the inline result budget.]" },
+          ],
+        },
       ];
     }
     terminal.status = {

@@ -16,8 +16,12 @@ agents should be advertised.
 Peers can submit text tasks, not operator slash commands. Streaming and
 resubscription to active tasks are supported. Task cancellation waits for the
 native run or queued input to stop. Tasks without an independent stop handle
-return `TaskNotCancelableError`. File parts use native media intake and authenticated, persistent reply downloads.
-The message tool also sends files; larger sends require a reachable advertised URL.
+return `TaskNotCancelableError`. Files are disabled by default. Set
+`channels.a2a.allowRawFiles: true` for bounded raw parts: eight files, 128 KiB each,
+256 KiB combined. Incoming files require native `attachments.ttlHours` from 1 to 24.
+Replies and message-tool sends use permitted local files; new URL parts and URL
+fallbacks are rejected. Unavailable reply attachments produce a visible omission
+notice while preserving text. Raw artifacts inherit peer-owned task retention.
 Peers can register authenticated push callbacks with durable configuration and
 bounded retries, or include one when submitting a task. `ListTasks` provides
 peer-isolated filtering and pagination over active and retained tasks.

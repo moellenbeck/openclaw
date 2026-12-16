@@ -8,6 +8,13 @@ import { a2aPluginConfigSchema } from "./config-schema.js";
 import { clearA2aTaskReadReceipts } from "./task-receipts.js";
 import type { A2aCoreConfig, A2aPeerConfig } from "./types.js";
 
+function requestBody(value: unknown): string {
+  if (typeof value !== "string") {
+    throw new Error("Expected a JSON request string");
+  }
+  return value;
+}
+
 afterEach(() => vi.restoreAllMocks());
 
 function createA2aSendConfig(
@@ -52,6 +59,7 @@ describe("A2A channel configuration", () => {
     assertConfigAcceptance(
       {
         enabled: true,
+        allowRawFiles: true,
         advertisedUrl: "https://gateway.example.test",
         replyTimeoutMs: 120_000,
         rateLimitPerMinute: 30,
@@ -66,6 +74,7 @@ describe("A2A channel configuration", () => {
   });
 
   it.each([
+    ["nonboolean raw files", { allowRawFiles: "true" }],
     ["uppercase peer name", { peers: { Hermes: { token: "test-token" } } }],
     ["invalid peer punctuation", { peers: { "bad/peer": { token: "test-token" } } }],
     ["empty peer token", { peers: { hermes: { token: "" } } }],
@@ -112,7 +121,7 @@ describe("A2A channel message adapter", () => {
     expect(result.messageId).toBe("text-task");
     expect(handoff).toHaveBeenCalledOnce();
     expect(fetchSpy).toHaveBeenCalledOnce();
-    expect(JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body))).toMatchObject({
+    expect(JSON.parse(requestBody(fetchSpy.mock.calls[0]?.[1]?.body))).toMatchObject({
       method: "SendMessage",
       params: { message: { parts: [{ text: "hello" }] } },
     });
@@ -159,7 +168,7 @@ describe("A2A channel message adapter", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) =>
       Response.json({
         jsonrpc: "2.0",
-        id: JSON.parse(String(init?.body)).id,
+        id: JSON.parse(requestBody(init?.body)).id,
         result: { task: { id: "task-42" } },
       }),
     );
@@ -223,7 +232,7 @@ describe("A2A message tool task results", () => {
         response: Response.json({
           ...body,
           jsonrpc: "2.0",
-          id: JSON.parse(String(params.init?.body)).id,
+          id: JSON.parse(requestBody(params.init?.body)).id,
         }),
       };
     });
@@ -242,7 +251,7 @@ describe("A2A message tool task results", () => {
       const result = await a2aChannelPlugin.message!.send!.text!({
         cfg: createA2aSendConfig(),
         to: "hermes",
-        text: String(params.message ?? "hello"),
+        text: typeof params.message === "string" ? params.message : "hello",
         replyToId: typeof params.replyTo === "string" ? params.replyTo : undefined,
         messageActionSource: source,
       });
@@ -263,7 +272,7 @@ describe("A2A message tool task results", () => {
       .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_COMPLETED") } }));
     const readFile = vi.fn(async () => Buffer.from("file bytes"));
     await a2aChannelPlugin.message!.send!.media!({
-      cfg: createA2aSendConfig(),
+      cfg: { channels: { a2a: { peers: { hermes: peer }, allowRawFiles: true } } },
       to: "hermes",
       text: "",
       mediaUrl: "/workspace/result.txt",
@@ -271,7 +280,7 @@ describe("A2A message tool task results", () => {
       mediaAccess: { localRoots: ["/workspace"], readFile },
     });
     expect(readFile).toHaveBeenCalledExactlyOnceWith("/workspace/result.txt");
-    const request = JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body));
+    const request = JSON.parse(requestBody(fetchSpy.mock.calls[0]?.[1]?.body));
     expect(request.params.message.parts).toEqual([
       {
         raw: Buffer.from("file bytes").toString("base64"),
@@ -298,7 +307,7 @@ describe("A2A message tool task results", () => {
         a2a: { outcome: "completed", task: { id: "remote-task" } },
       },
     );
-    const request = JSON.parse(String(fetchSpy.mock.calls[1]?.[1]?.body));
+    const request = JSON.parse(requestBody(fetchSpy.mock.calls[1]?.[1]?.body));
     expect(request.params.message).toMatchObject({
       taskId: "remote-task",
       parts: [{ text: "EU" }],
@@ -332,7 +341,7 @@ describe("A2A message tool task results", () => {
       a2a: { outcome: "completed", task: { artifacts: [{ parts: [{ text: "remote answer" }] }] } },
     });
     expect(
-      fetchSpy.mock.calls.map(([, request]) => JSON.parse(String(request?.body)).method),
+      fetchSpy.mock.calls.map(([, request]) => JSON.parse(requestBody(request?.body)).method),
     ).toEqual(["SendMessage", "GetTask"]);
   });
 
@@ -384,7 +393,7 @@ describe("A2A message tool task results", () => {
       a2a: { outcome: "completed", task: { id: "remote-task" } },
     });
     expect(fetchSpy).toHaveBeenCalledOnce();
-    expect(JSON.parse(String(fetchSpy.mock.calls[0]?.[1]?.body))).toMatchObject({
+    expect(JSON.parse(requestBody(fetchSpy.mock.calls[0]?.[1]?.body))).toMatchObject({
       method: "GetTask",
       params: { id: "remote-task" },
     });

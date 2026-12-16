@@ -3,32 +3,46 @@ import {
   type OutboundMediaLoadOptions,
 } from "openclaw/plugin-sdk/outbound-media";
 import { resolveA2aChannelAccount } from "./accounts.js";
-import { openA2aFileStore, publishA2aFile } from "./file-store.js";
-import { A2A_FILE_MAX_BYTES } from "./media.js";
-import { admitA2aTask, sendA2aChannelText, type A2aPeerRequest } from "./outbound.js";
-import type { A2aFilePart } from "./protocol.js";
-import { getA2aChannelRuntime } from "./runtime.js";
+import { resolveA2aLocalMediaSource } from "./media.js";
+import {
+  admitA2aTask,
+  a2aRequestScope,
+  sendA2aChannelText,
+  type A2aPeerRequest,
+} from "./outbound.js";
+import {
+  A2A_FILE_MAX_BYTES,
+  A2A_FILES_MAX_BYTES,
+  A2A_FILES_MAX_COUNT,
+  type A2aFilePart,
+} from "./protocol.js";
 
 export async function sendA2aChannelFiles(
-  params: A2aPeerRequest & {
-    text: string;
-    taskId?: string;
-    mediaUrls: readonly string[];
-  } & Pick<OutboundMediaLoadOptions, "mediaAccess" | "mediaLocalRoots" | "mediaReadFile">,
+  params: A2aPeerRequest & { text: string; taskId?: string; mediaUrls: readonly string[] } & Pick<
+      OutboundMediaLoadOptions,
+      "mediaAccess" | "mediaLocalRoots" | "mediaReadFile"
+    >,
 ) {
+  params.abortSignal?.throwIfAborted();
+  params.assertDirectAdapterHandoff?.();
   if (params.taskId) {
     const admission = admitA2aTask(params, params.taskId);
     admission.release();
   }
-  if (!params.mediaUrls.length || params.mediaUrls.length > 8) {
+  a2aRequestScope(params);
+  const account = resolveA2aChannelAccount({ cfg: params.cfg, accountId: params.accountId });
+  if (account.config.allowRawFiles !== true) {
+    throw new Error("File sends require channels.a2a.allowRawFiles: true");
+  }
+  if (!params.mediaUrls.length || params.mediaUrls.length > A2A_FILES_MAX_COUNT) {
     throw new Error("An A2A message must contain between one and eight files");
   }
-  const account = resolveA2aChannelAccount({ cfg: params.cfg, accountId: params.accountId });
-  const ownerPeer = params.to.replace(/^a2a:/i, "").trim();
+  const sources = params.mediaUrls.map(resolveA2aLocalMediaSource);
   const files: A2aFilePart[] = [];
-  let inlineBytes = 0;
-  for (const source of params.mediaUrls) {
+  let total = 0;
+  for (const source of sources) {
     params.abortSignal?.throwIfAborted();
+    params.assertDirectAdapterHandoff?.();
     const media = await loadOutboundMediaFromUrl(source, {
       mediaAccess: params.mediaAccess,
       mediaLocalRoots: params.mediaLocalRoots,
@@ -38,28 +52,15 @@ export async function sendA2aChannelFiles(
       requestInit: { signal: params.abortSignal },
     });
     params.abortSignal?.throwIfAborted();
-    if (inlineBytes + media.buffer.length <= 512 * 1024) {
-      inlineBytes += media.buffer.length;
-      files.push({
-        raw: media.buffer.toString("base64"),
-        filename: media.fileName ?? "attachment.bin",
-        mediaType: media.contentType ?? "application/octet-stream",
-      });
-    } else {
-      if (!account.config.advertisedUrl) {
-        throw new Error(
-          "Large A2A files require channels.a2a.advertisedUrl for authenticated peer downloads",
-        );
-      }
-      params.assertDirectAdapterHandoff?.();
-      const { part } = await publishA2aFile({
-        store: openA2aFileStore(getA2aChannelRuntime(), account.accountId),
-        ownerPeer,
-        endpoint: new URL("/a2a/v1", account.config.advertisedUrl).toString(),
-        ...media,
-      });
-      files.push(part);
+    total += media.buffer.length;
+    if (total > A2A_FILES_MAX_BYTES) {
+      throw new Error("A2A file bytes exceed the 256 KiB message limit");
     }
+    files.push({
+      raw: media.buffer.toString("base64"),
+      filename: media.fileName ?? "attachment.bin",
+      mediaType: media.contentType ?? "application/octet-stream",
+    });
   }
   return sendA2aChannelText({ ...params, files });
 }
