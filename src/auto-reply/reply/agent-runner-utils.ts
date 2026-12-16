@@ -335,7 +335,8 @@ export function buildModelResolveContext(
 }
 
 export function mintReplyMessageActionTurnCapability(
-  turn: Pick<AgentTurnParams, "followupRun" | "sessionCtx" | "opts" | "runtimePolicySessionKey">,
+  turn: Pick<AgentTurnParams, "followupRun" | "sessionCtx" | "opts" | "runtimePolicySessionKey"> &
+    Partial<Pick<AgentTurnParams, "getActiveSessionEntry">>,
   runId: string,
 ): string | undefined {
   if (turn.followupRun.run.internalEventExecution || turn.followupRun.run.sessionEventOrigin) {
@@ -356,6 +357,9 @@ export function mintReplyMessageActionTurnCapability(
   if (!context.agentId || !sessionKey) {
     return undefined;
   }
+  const entry = turn.getActiveSessionEntry?.();
+  const sessionLifecycleRevision =
+    entry && entry.sessionId === context.sessionId ? (entry.lifecycleRevision ?? null) : undefined;
   if (!channelIngress) {
     const dashboard =
       dashboardAdmission?.runId === runId &&
@@ -380,6 +384,7 @@ export function mintReplyMessageActionTurnCapability(
       runId,
       sessionKey,
       sessionId: context.sessionId,
+      sessionLifecycleRevision,
       assertDashboardReadCurrent: dashboard?.assertCurrent,
       promptReactionSource:
         promptSource && recorder ? { source: promptSource, recorder } : undefined,
@@ -395,6 +400,7 @@ export function mintReplyMessageActionTurnCapability(
     sessionKey,
     sourceReplySessionKey: context.sessionKey,
     sessionId: context.sessionId,
+    sessionLifecycleRevision,
     requesterAccountId: context.agentAccountId,
     requesterSenderId: sender.senderId,
     requesterSenderName: sender.senderName,

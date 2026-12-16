@@ -43,6 +43,7 @@ import { A2A_CHANNEL_ID, a2aChannelSetupPlugin } from "./channel-base.js";
 import { openA2aFileStore, publishA2aReplyFiles, readA2aFile } from "./file-store.js";
 import { dispatchA2aInbound } from "./inbound.js";
 import { a2aMessageActions } from "./message-actions.js";
+import { followA2aTask } from "./outbound-follow.js";
 import { sendA2aChannelText } from "./outbound.js";
 import {
   A2aProtocolError,
@@ -64,6 +65,7 @@ import {
 } from "./question-delivery.js";
 import { filterA2aReplyPayload } from "./reply-payload.js";
 import { getA2aChannelRuntime } from "./runtime.js";
+import { clearA2aTaskReadReceipts } from "./task-receipts.js";
 import { A2aTaskStore, isTerminalTask, openTerminalStore, openActiveStore } from "./task-store.js";
 import { streamA2aTask } from "./task-stream.js";
 import type { A2aChannelConfig, ResolvedA2aChannelAccount } from "./types.js";
@@ -150,25 +152,60 @@ function normalizeA2aChannelTarget(raw: string): string | undefined {
   return /^[a-z0-9][a-z0-9._-]{0,63}$/.test(target) ? target : undefined;
 }
 
+function a2aReceiptSource(ctx: ChannelMessageSendTextContext) {
+  const source = ctx.messageActionSource;
+  return source
+    ? JSON.stringify([
+        source.agentId,
+        source.sessionKey,
+        source.sessionId,
+        source.sessionLifecycleRevision ?? null,
+      ])
+    : undefined;
+}
+
+async function finishA2aSend(
+  ctx: ChannelMessageSendTextContext,
+  result: Awaited<ReturnType<typeof sendA2aChannelText>>,
+  kind: "text" | "media",
+) {
+  const a2a =
+    result.readAvailable && result.a2a.task
+      ? await followA2aTask(
+          {
+            cfg: ctx.cfg,
+            accountId: ctx.accountId,
+            to: ctx.to,
+            abortSignal: ctx.signal,
+            assertDirectAdapterHandoff: ctx.assertDirectAdapterHandoff,
+            receiptSource: a2aReceiptSource(ctx),
+          },
+          result.a2a.task,
+        )
+      : result.a2a;
+  const meta = { a2a, readAvailable: result.readAvailable };
+  return {
+    messageId: result.messageId,
+    meta,
+    receipt: createMessageReceiptFromOutboundResults({
+      results: [{ channel: A2A_CHANNEL_ID, messageId: result.messageId, meta }],
+      kind,
+    }),
+  };
+}
+
 async function sendA2aMessageText(ctx: ChannelMessageSendTextContext) {
   const result = await sendA2aChannelText({
     cfg: ctx.cfg,
     accountId: ctx.accountId,
     to: ctx.to,
     text: ctx.text,
+    receiptSource: a2aReceiptSource(ctx),
     taskId: ctx.replyToIdSource === "implicit" ? undefined : (ctx.replyToId ?? undefined),
     abortSignal: ctx.signal,
     assertDirectAdapterHandoff: ctx.assertDirectAdapterHandoff,
   });
-  return {
-    messageId: result.messageId,
-    receipt: createMessageReceiptFromOutboundResults({
-      results: [
-        { channel: A2A_CHANNEL_ID, messageId: result.messageId, meta: { a2a: result.a2a } },
-      ],
-      kind: "text",
-    }),
-  };
+  return finishA2aSend(ctx, result, "text");
 }
 
 async function sendA2aMessageFiles(
@@ -177,20 +214,13 @@ async function sendA2aMessageFiles(
   const { sendA2aChannelFiles } = await import("./outbound-files.js");
   const result = await sendA2aChannelFiles({
     ...ctx,
+    receiptSource: a2aReceiptSource(ctx),
     text: "payload" in ctx ? (ctx.payload.text ?? ctx.text) : ctx.text,
     mediaUrls: "payload" in ctx ? resolveOutboundMediaUrls(ctx.payload) : [ctx.mediaUrl],
     taskId: ctx.replyToIdSource === "implicit" ? undefined : (ctx.replyToId ?? undefined),
     abortSignal: ctx.signal,
   });
-  return {
-    messageId: result.messageId,
-    receipt: createMessageReceiptFromOutboundResults({
-      results: [
-        { channel: A2A_CHANNEL_ID, messageId: result.messageId, meta: { a2a: result.a2a } },
-      ],
-      kind: "media",
-    }),
-  };
+  return finishA2aSend(ctx, result, "media");
 }
 
 const a2aChannelMessageAdapter = defineChannelMessageAdapter({
@@ -888,6 +918,7 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
           ctx.setStatus(channelReadyPatch({ accountId: account.accountId }));
           await waitUntilAbort(ctx.abortSignal);
         } finally {
+          clearA2aTaskReadReceipts();
           for (const unregister of unregisterRoutes.toReversed()) {
             unregister();
           }

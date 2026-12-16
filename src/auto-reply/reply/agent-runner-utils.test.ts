@@ -157,6 +157,26 @@ describe("agent-runner-utils", () => {
       }
     });
 
+    it.each([null, "reset-revision"])("captures the admitted session lifecycle %s", (revision) => {
+      const turn = makeTurn();
+      turn.getActiveSessionEntry = () => ({
+        sessionId: source.sessionId!,
+        updatedAt: 1,
+        ...(revision ? { lifecycleRevision: revision } : {}),
+      });
+      const token = mintReplyMessageActionTurnCapability(turn, source.runId);
+      try {
+        expect(
+          resolveMessageActionTurnAuthorization({ ...source, token })?.sessionLifecycleRevision,
+        ).toBe(revision);
+        expect(resolveMessageActionTurnCapability({ ...source, token })).not.toHaveProperty(
+          "sessionLifecycleRevision",
+        );
+      } finally {
+        revokeMessageActionTurnCapability(token);
+      }
+    });
+
     it("rejects inherited dashboard options outside their admitted source", () => {
       const turn = makeTurn();
       const queued = { ...turn, opts: { ...turn.opts, runId: "followup-run" } };

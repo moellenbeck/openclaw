@@ -205,8 +205,40 @@ remote agent's trusted surface, then use the returned `read` action.
 
 Use `message` with `action: "read"`, `channel: "a2a"`, `target: "hermes"`, and
 `messageId: "<remote-task-id>"` to resume checking a task under the shared message
-read permissions. Ordinary channel deliveries retain acceptance metadata in the
-receipt and do not wait for the remote agent's inference.
+read permissions and a prior accepted send from the exact originating agent,
+session key, and session incarnation. The Gateway supplies that identity; model
+parameters and a task ID alone cannot grant access. Receipts also bind the account,
+peer name, configured endpoint, and outbound credential. Changing any of these
+requires a new authorized send, not reuse of an old task ID.
+
+Receipts are process-local, expire after 24 hours, retain at most 500 tasks, and
+are cleared when the A2A account stops. Reads and `replyTo` continuations require
+a receipt before peer I/O. Reads verify both the returned task ID and context ID,
+request no history, and limit JSON responses to 1 MiB. Task-ID reassignment to a
+different source revokes the old receipt and withholds the task contents from the new source.
+
+Admission happens once per read. Expiry during an admitted request does not discard
+its response or replace its transport error; the next read must be admitted again.
+Channel shutdown or task replacement still cancels pending reads, including those
+whose receipts have already expired. Session reset starts a new incarnation and
+cannot reuse old receipts.
+
+An explicit operator `openclaw message read` can reconcile a configured peer's task
+without a session receipt. This is a separate operator authority path; delegated
+model calls cannot select it. Operator/CLI sends and ordinary channel deliveries
+retain acceptance metadata and do not automatically poll or grant model receipts.
+Receiptless continuations are refused. Queue recovery does not restore a live source
+identity. After restart or lost receipts, ask an operator to reconcile; do not resend
+accepted work merely to recover its output.
+
+Repeated send responses are scoped to the attested source incarnation; the same
+idempotency key cannot replay another session's result. An identical send retry in
+the same source can replay its confirmed response without another provider request.
+
+Model sends use Core delivery, including `message_sending` policy, and project the
+A2A result only after confirmed delivery. A send accepted by the peer but lacking a
+safe receipt retains its confirmed delivery and task ID, but returns
+`tracking: "unavailable"` without task contents. It must not be retried automatically.
 
 Agent replies, including queued followups, deliver only terminal reply content to A2A peers.
 Host status notices, including metadata-only diagnostics, and run-failure messages are not
@@ -431,3 +463,10 @@ owner after the queued run starts. A task waiting behind another run has no
 preview from that earlier run. A message steered into an active run receives
 subsequent previews from the shared run; earlier previews are not copied onto the
 new task. Preview text stays transient until the native result completes.
+
+The source receipt also binds the host-attested session lifecycle revision (including
+`null` before the first reset). OpenClaw can preserve `sessionId` during reset; the
+revision prevents old receipts and cached send results from crossing that boundary.
+Only turns whose session owner supplied this revision receive a source receipt.
+Direct or recovered execution paths without this attestation remain receiptless and
+require explicit operator reconciliation. Model parameters cannot supply it.

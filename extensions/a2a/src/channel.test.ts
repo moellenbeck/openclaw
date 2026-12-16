@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { createDeferred } from "openclaw/plugin-sdk/extension-shared";
 import { validateJsonSchemaValue } from "openclaw/plugin-sdk/json-schema-runtime";
 import * as ssrfRuntime from "openclaw/plugin-sdk/ssrf-runtime";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { a2aChannelPlugin } from "./channel.js";
 import { a2aPluginConfigSchema } from "./config-schema.js";
+import { clearA2aTaskReadReceipts } from "./task-receipts.js";
 import type { A2aCoreConfig, A2aPeerConfig } from "./types.js";
 
 afterEach(() => vi.restoreAllMocks());
@@ -155,11 +156,13 @@ describe("A2A channel message adapter", () => {
   );
 
   it("keeps authority current through preferred and legacy registered sends", async () => {
-    const fetchSpy = vi
-      .spyOn(globalThis, "fetch")
-      .mockImplementation(async () =>
-        Response.json({ jsonrpc: "2.0", id: "response-id", result: { task: { id: "task-42" } } }),
-      );
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) =>
+      Response.json({
+        jsonrpc: "2.0",
+        id: JSON.parse(String(init?.body)).id,
+        result: { task: { id: "task-42" } },
+      }),
+    );
 
     const adapter = a2aChannelPlugin.message;
     expect(adapter?.durableFinal?.capabilities).toEqual({ text: true, media: true });
@@ -208,6 +211,23 @@ describe("A2A channel message adapter", () => {
 });
 
 describe("A2A message tool task results", () => {
+  const source = { agentId: "main", sessionKey: "agent:main:fixture", sessionId: "incarnation" };
+  const realGuard = ssrfRuntime.fetchWithSsrFGuard;
+  beforeEach(() => {
+    clearA2aTaskReadReceipts();
+    vi.spyOn(ssrfRuntime, "fetchWithSsrFGuard").mockImplementation(async (params) => {
+      const guarded = await realGuard(params);
+      const body = await guarded.response.json();
+      return {
+        ...guarded,
+        response: Response.json({
+          ...body,
+          jsonrpc: "2.0",
+          id: JSON.parse(String(params.init?.body)).id,
+        }),
+      };
+    });
+  });
   const task = (state: string) => ({
     id: "remote-task",
     contextId: "remote-context",
@@ -218,13 +238,22 @@ describe("A2A message tool task results", () => {
         : [],
   });
   const invoke = async (action: "send" | "read", params: Record<string, unknown> = {}) => {
-    const handler = a2aChannelPlugin.actions?.handleAction;
-    assert(handler, "A2A must expose remote task results through the shared message tool");
-    return handler({
+    if (action === "send") {
+      const result = await a2aChannelPlugin.message!.send!.text!({
+        cfg: createA2aSendConfig(),
+        to: "hermes",
+        text: String(params.message ?? "hello"),
+        replyToId: typeof params.replyTo === "string" ? params.replyTo : undefined,
+        messageActionSource: source,
+      });
+      return { details: { ok: true, messageId: result.messageId, ...result.meta } };
+    }
+    return a2aChannelPlugin.actions!.handleAction!({
       action,
       channel: "a2a",
       cfg: createA2aSendConfig(),
-      params: { to: "hermes", message: "hello", messageId: "remote-task", ...params },
+      conversationReadOrigin: "direct-operator",
+      params: { to: "hermes", messageId: "remote-task", ...params },
     });
   };
 
@@ -233,12 +262,12 @@ describe("A2A message tool task results", () => {
       .spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_COMPLETED") } }));
     const readFile = vi.fn(async () => Buffer.from("file bytes"));
-    const handler = a2aChannelPlugin.actions!.handleAction!;
-    await handler({
-      action: "send",
-      channel: "a2a",
+    await a2aChannelPlugin.message!.send!.media!({
       cfg: createA2aSendConfig(),
-      params: { to: "hermes", media: "/workspace/result.txt" },
+      to: "hermes",
+      text: "",
+      mediaUrl: "/workspace/result.txt",
+      messageActionSource: source,
       mediaAccess: { localRoots: ["/workspace"], readFile },
     });
     expect(readFile).toHaveBeenCalledExactlyOnceWith("/workspace/result.txt");
@@ -279,11 +308,14 @@ describe("A2A message tool task results", () => {
   });
 
   it("refuses a continuation response for a different task", async () => {
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      Response.json({
-        result: { task: { ...task("TASK_STATE_COMPLETED"), id: "different-task" } },
-      }),
-    );
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ result: { task: task("TASK_STATE_INPUT_REQUIRED") } }))
+      .mockResolvedValueOnce(
+        Response.json({
+          result: { task: { ...task("TASK_STATE_COMPLETED"), id: "different-task" } },
+        }),
+      );
+    await invoke("send");
     await expect(invoke("send", { replyTo: "remote-task" })).rejects.toThrow("mismatched A2A task");
   });
 

@@ -1,6 +1,10 @@
 import type { ExecutionIdentityAdmissionToken } from "../../audit/execution-identity-admission.js";
 import type { ReplyPayload } from "../../auto-reply/types.js";
-import type { OutboundReplyFacts, RenderedMessageBatchPlan } from "../../channels/message/types.js";
+import type {
+  ChannelMessageSendTextContext,
+  OutboundReplyFacts,
+  RenderedMessageBatchPlan,
+} from "../../channels/message/types.js";
 import type {
   ChannelDeliveryCapabilities,
   ChannelOutboundAdapter,
@@ -184,6 +188,7 @@ type OutboundChannelContext = {
 export type ChannelHandlerParams = OutboundChannelContext & {
   agentId?: string;
   sessionKey?: string;
+  messageActionSource?: ChannelMessageSendTextContext["messageActionSource"];
   replyToId?: string | null;
   replyToMode?: ReplyToMode;
   onPlatformSendStart?: (route: PlatformSendRoute) => Promise<void>;
@@ -228,6 +233,8 @@ export type DeliverOutboundPayloadsCoreParams = OutboundChannelContext & {
   onDeliveryAttempt?: () => Promise<void>;
   /** @internal Caller preflight explicitly required provider unknown-send reconciliation. */
   requireUnknownSendReconciliation?: boolean;
+  /** @internal Live action only; excluded from queue state and recovery. */
+  messageActionSource?: ChannelMessageSendTextContext["messageActionSource"];
   session?: OutboundSessionContext;
   transcriptRoute?: OutboundSessionRoute | null;
   /** @internal Stable delivery identity, independent of provider reconciliation markers. */

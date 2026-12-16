@@ -576,6 +576,13 @@ export type ChannelMessageActionContext = {
   action: ChannelMessageActionName;
   cfg: OpenClawConfig;
   params: Record<string, unknown>;
+  /** @internal Attested by the Gateway; never read from model parameters. */
+  messageActionSource?: {
+    agentId: string;
+    sessionKey: string;
+    sessionId: string;
+    sessionLifecycleRevision?: string | null;
+  };
   progressSnapshot?: ChannelProgressDraftCompositorSnapshot;
   reply?: OutboundReplyFacts;
   mediaAccess?: OutboundMediaAccess;
@@ -674,6 +681,9 @@ export type ChannelMessageActionAdapter = {
     result: unknown;
     send: ChannelToolSend;
   }) => ChannelToolSend | null;
+  /** @internal Forward the host-resolved source to the send adapter. */
+  forwardMessageActionSource?: boolean;
+  projectSendResult?: (result: MessageReceiptSourceResult) => Record<string, unknown>;
   prepareSendPayload?: (params: {
     ctx: ChannelMessageActionContext;
     to: string;

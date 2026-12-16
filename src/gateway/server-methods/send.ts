@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import {
   normalizeOptionalLowercaseString,
   normalizeOptionalString,
@@ -49,6 +50,7 @@ import {
   parseThreadSessionSuffix,
 } from "../../sessions/session-key-utils.js";
 import { withChannelReadAuthority } from "../../shared/channel-read-authority.js";
+import { normalizeMessageChannel } from "../../utils/message-channel.js";
 import { resolveGatewayConversationReadOrigin } from "../conversation-read-origin.js";
 import { readInProcessSessionDeliveryGeneration } from "../in-process-session-delivery.js";
 import { selectMessageActionRequesterIdentity } from "../message-action-turn-capability.js";
@@ -137,14 +139,35 @@ export const sendHandlers: GatewayRequestHandlers = {
     const downstreamMessageActionAuthorization = trustedContext.messageActionAuthorization
       ? { ...trustedContext.messageActionAuthorization, toolContext: downstreamToolContext }
       : undefined;
+    const requestChannel = request.channel ?? scopedRead?.toolContext.currentChannelProvider;
+    // Gateway message.action requires a channel. A2A task receipts and source
+    // incarnations must be checked on every read, including retries with the same key.
+    const receiptSource = trustedContext.messageActionSource;
+    const a2aSendScope =
+      request.action === "send" &&
+      normalizeMessageChannel(requestChannel) === "a2a" &&
+      receiptSource
+        ? createHash("sha256")
+            .update(
+              JSON.stringify([
+                receiptSource.agentId,
+                receiptSource.sessionKey,
+                receiptSource.sessionId,
+                receiptSource.sessionLifecycleRevision ?? null,
+              ]),
+            )
+            .digest("hex")
+        : undefined;
+    const mayReadA2a =
+      request.action === "read" && normalizeMessageChannel(requestChannel) === "a2a";
     await withMessageOperationRoute({
       context,
       prefix: "message.action",
-      operation: request.action,
+      operation: a2aSendScope ? `send:${a2aSendScope}` : request.action,
       idempotencyKey: request.idempotencyKey,
       respond,
       conversationReadOrigin,
-      requestChannel: request.channel ?? scopedRead?.toolContext.currentChannelProvider,
+      requestChannel,
       bindingAccountIds: [messageAuthority.routeAccountId, request.params.accountId],
       routeAccountIds: (binding) => [
         messageAuthority.routeAccountId ?? scopedRead?.requesterAccountId,
@@ -154,10 +177,10 @@ export const sendHandlers: GatewayRequestHandlers = {
       conflictMessage: "message.action accountId does not match params.accountId",
       authority: messageAuthority,
       assertNewInputAllowed: assertClientUploadAllowed,
-      replayResults: !scopedRead && messageAuthority.assertReadCurrent === undefined,
-      resolveChannel: async (requestChannel) => {
+      replayResults: !mayReadA2a && !scopedRead && messageAuthority.assertReadCurrent === undefined,
+      resolveChannel: async (requestedChannel) => {
         const resolved = await resolveRequestedChannel({
-          requestChannel,
+          requestChannel: requestedChannel,
           unsupportedMessage: (input) => `unsupported channel: ${input}`,
           context,
           config: trustedContext.messageActionConfig,
@@ -317,6 +340,7 @@ export const sendHandlers: GatewayRequestHandlers = {
                 conversationReadOrigin,
                 sessionKey,
                 sessionId: normalizeOptionalString(request.sessionId),
+                messageActionSource: trustedContext.messageActionSource,
                 inboundEventKind,
                 agentId,
                 mediaAccess,

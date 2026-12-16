@@ -495,6 +495,138 @@ describe("gateway send conversation ownership", () => {
     expect(mocks.appendAssistantMessageToSessionTranscript).not.toHaveBeenCalled();
   });
 
+  it("scopes cached A2A send results to the attested source incarnation", async () => {
+    const context = makeContext();
+    mocks.dispatchChannelMessageAction.mockImplementation(
+      async (ctx: { messageActionSource?: { sessionKey: string; sessionId: string } }) =>
+        jsonResult({ source: ctx.messageActionSource }),
+    );
+    const request = {
+      channel: "a2a",
+      action: "send",
+      params: { target: "alpha", message: "hello" },
+      idempotencyKey: "same-a2a-send-key",
+      agentId: "main",
+      sessionKey: "agent:main:telegram:group:first",
+      sessionId: "first-incarnation",
+    };
+    const first = await runMessageActionRequest(request, undefined, context);
+    expectSuccess(first.respond, {
+      source: {
+        agentId: "main",
+        sessionKey: request.sessionKey,
+        sessionId: request.sessionId,
+        sessionLifecycleRevision: null,
+      },
+    });
+    const retry = await runMessageActionRequest(request, undefined, context);
+    expect(firstRespondCall(retry.respond)?.[3]?.cached).toBe(true);
+    for (const change of [
+      { sessionKey: "agent:main:telegram:group:second" },
+      { sessionId: "replacement-incarnation" },
+    ]) {
+      const next = await runMessageActionRequest({ ...request, ...change }, undefined, context);
+      expectSuccess(next.respond, {
+        source: {
+          agentId: "main",
+          sessionKey: change.sessionKey ?? request.sessionKey,
+          sessionId: change.sessionId ?? request.sessionId,
+          sessionLifecycleRevision: null,
+        },
+      });
+      expect(firstRespondCall(next.respond)?.[3]?.cached).not.toBe(true);
+    }
+    const resetClient = messageActionClientForTests(
+      request.sessionKey,
+      {
+        messageActionContext: { expiresAtMs: Date.now() + 60_000, sessionId: request.sessionId },
+      },
+      "reset-revision",
+    );
+    const afterReset = await runMessageActionRequest(request, resetClient, context);
+    expect(firstRespondCall(afterReset.respond)?.[3]?.cached).not.toBe(true);
+    expect(mocks.dispatchChannelMessageAction).toHaveBeenCalledTimes(4);
+  });
+
+  it.each(["a2a", "A2A"] as const)(
+    "reauthorizes cross-channel A2A reads on repeated keys (%s channel)",
+    async (channel) => {
+      const context = makeContext();
+      const sessionKey = "agent:main:telegram:group:fixture";
+      let receiptSession: string | undefined = "incarnation-1";
+      mocks.dispatchChannelMessageAction.mockImplementation(
+        async (action: { sessionId?: string }) => {
+          if (action.sessionId !== receiptSession || !receiptSession) {
+            throw new Error("SendMessage receipt revoked or from another incarnation");
+          }
+          return jsonResult({ text: "private task result" });
+        },
+      );
+      const request = {
+        channel,
+        action: "read",
+        params: { to: "alpha", messageId: "task-1" },
+        sessionKey,
+        agentId: "main",
+        idempotencyKey: "a2a-read-reused-key",
+      };
+      const first = await runMessageActionRequest(
+        { ...request, sessionId: "incarnation-1" },
+        undefined,
+        context,
+      );
+      expectSuccess(first.respond, { text: "private task result" });
+      const otherIncarnation = await runMessageActionRequest(
+        { ...request, sessionId: "incarnation-2" },
+        undefined,
+        context,
+      );
+      expectFailure(otherIncarnation.respond, { message: expect.stringContaining("receipt") });
+      receiptSession = undefined;
+      const revoked = await runMessageActionRequest(
+        { ...request, sessionId: "incarnation-1" },
+        undefined,
+        context,
+      );
+      expectFailure(revoked.respond, { message: expect.stringContaining("receipt") });
+      expect(mocks.dispatchChannelMessageAction).toHaveBeenCalledTimes(3);
+    },
+  );
+
+  it.each([undefined, ""])(
+    "rejects message.action reads with a missing or empty channel (%s)",
+    async (channel) => {
+      const { respond } = await actionWithClient({
+        ...(channel === undefined ? {} : { channel }),
+        action: "read",
+        params: { to: "alpha", messageId: "task-1" },
+        idempotencyKey: "missing-read-channel",
+      });
+      expectFailure(respond, { message: expect.stringContaining("invalid message.action params") });
+      expect(mocks.resolveMessageChannelSelection).not.toHaveBeenCalled();
+      expect(mocks.dispatchChannelMessageAction).not.toHaveBeenCalled();
+    },
+  );
+
+  it("continues to replay other cross-channel reads", async () => {
+    const context = makeContext();
+    const request = {
+      channel: "slack",
+      action: "read",
+      params: { channelId: "C1", limit: 1 },
+      sessionKey: "agent:main:telegram:group:fixture",
+      sessionId: "incarnation-1",
+      agentId: "main",
+      idempotencyKey: "other-channel-read-reused-key",
+    };
+    const first = await runMessageActionRequest(request, undefined, context);
+    const replay = await runMessageActionRequest(request, undefined, context);
+    expectSuccess(first.respond, { action: "handled" });
+    const response = expectSuccess(replay.respond, { action: "handled" });
+    expect(response[3]?.cached).toBe(true);
+    expect(mocks.dispatchChannelMessageAction).toHaveBeenCalledOnce();
+  });
+
   it("dedupes omitted and explicit default message.action accounts", async () => {
     const context = makeContext();
     const actionDeferred = createDeferred<{ details: { action: string } }>();

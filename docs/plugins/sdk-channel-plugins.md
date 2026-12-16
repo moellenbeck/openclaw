@@ -1265,3 +1265,32 @@ resolve here.
 - [Plugin SDK setup](/plugins/sdk-setup)
 - [Building plugins](/plugins/building-plugins)
 - [Agent harness plugins](/plugins/sdk-agent-harness)
+
+## Experimental A2A source receipt contract in this lab
+
+The local A2A integration follows the proposal in OpenClaw PR #178824. The optional
+`ChannelMessageActionContext.messageActionSource` and
+`ChannelMessageSendTextContext.messageActionSource` carry a Gateway-attested
+`{ agentId, sessionKey, sessionId }` tuple. They are never populated from action
+parameters, persisted into delivery queue entries, or restored from queue custody.
+Their presence identifies a live originating message action; it does not replace
+host handoff/read authority checks.
+
+An adapter opts into Core send forwarding with `forwardMessageActionSource` and
+may project confirmed provider metadata through `projectSendResult`. Core delivery
+status and routing fields override the projection. Existing adapters retain their
+previous behavior when these optional hooks are absent. A2A uses Gateway execution
+so sends and reads share one process-local receipt owner.
+
+These additions are local experimental contracts, pending SDK/security maintainer
+review. Open decisions include the final hook names/version, receipt lifetime and
+operator reconciliation policy, durable recovery semantics, and whether source
+identity should be represented by a future versioned capability. This lab does not
+establish upstream approval or a third-party compatibility guarantee.
+
+The source receipt also binds the host-attested session lifecycle revision (including
+`null` before the first reset). OpenClaw can preserve `sessionId` during reset; the
+revision prevents old receipts and cached send results from crossing that boundary.
+Only turns whose session owner supplied this revision receive a source receipt.
+Direct or recovered execution paths without this attestation remain receiptless and
+require explicit operator reconciliation. Model parameters cannot supply it.

@@ -30,11 +30,17 @@ const send = (
   assertDirectAdapterHandoff?: () => void,
 ) => sendA2aChannelText({ cfg, to: "hermes", text: "hello", assertDirectAdapterHandoff });
 const rpcError = (code = -32601, message = "Method not found") =>
-  Response.json({ jsonrpc: "2.0", error: { code, message } });
+  Response.json({
+    jsonrpc: "2.0",
+    id: fetchMock.mock.lastCall
+      ? parseA2aRequestBody(fetchMock.mock.lastCall[1]?.body).id
+      : undefined,
+    error: { code, message },
+  });
 const rpcTask = (id: string) => Response.json({ jsonrpc: "2.0", result: { task: { id } } });
 let fetchMock: Mock<typeof fetch>;
 
-function revokeDuringFetch(response: Response) {
+function revokeDuringFetch(response: Response | (() => Response)) {
   let current = true;
   const handoff = vi.fn(() => {
     if (!current) {
@@ -43,7 +49,7 @@ function revokeDuringFetch(response: Response) {
   });
   fetchMock.mockImplementationOnce(async () => {
     current = false;
-    return response;
+    return typeof response === "function" ? response() : response;
   });
   return handoff;
 }
@@ -82,7 +88,7 @@ afterEach(async () => {
 
 describe("A2A outbound channel delivery", () => {
   it("rechecks handoff authority before the compatibility retry", async () => {
-    const handoff = revokeDuringFetch(rpcError());
+    const handoff = revokeDuringFetch(() => rpcError());
 
     await expect(send(undefined, handoff)).rejects.toThrow("source authority revoked");
     expect(fetchMock).toHaveBeenCalledOnce();
@@ -98,10 +104,12 @@ describe("A2A outbound channel delivery", () => {
   });
 
   it("retries the legacy dotted method exactly once when canonical dispatch is unavailable", async () => {
-    fetchMock.mockResolvedValueOnce(rpcError()).mockImplementationOnce(async () => {
-      expect(completedReleases).toBe(1);
-      return rpcTask("legacy-task-1");
-    });
+    fetchMock
+      .mockImplementationOnce(async () => rpcError())
+      .mockImplementationOnce(async () => {
+        expect(completedReleases).toBe(1);
+        return rpcTask("legacy-task-1");
+      });
     const handoff = vi.fn();
 
     await expect(send(undefined, handoff)).resolves.toMatchObject({ messageId: "legacy-task-1" });

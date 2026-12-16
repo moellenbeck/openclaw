@@ -5,7 +5,7 @@ import {
 import { resolveA2aChannelAccount } from "./accounts.js";
 import { openA2aFileStore, publishA2aFile } from "./file-store.js";
 import { A2A_FILE_MAX_BYTES } from "./media.js";
-import { sendA2aChannelText, type A2aPeerRequest } from "./outbound.js";
+import { admitA2aTask, sendA2aChannelText, type A2aPeerRequest } from "./outbound.js";
 import type { A2aFilePart } from "./protocol.js";
 import { getA2aChannelRuntime } from "./runtime.js";
 
@@ -16,6 +16,10 @@ export async function sendA2aChannelFiles(
     mediaUrls: readonly string[];
   } & Pick<OutboundMediaLoadOptions, "mediaAccess" | "mediaLocalRoots" | "mediaReadFile">,
 ) {
+  if (params.taskId) {
+    const admission = admitA2aTask(params, params.taskId);
+    admission.release();
+  }
   if (!params.mediaUrls.length || params.mediaUrls.length > 8) {
     throw new Error("An A2A message must contain between one and eight files");
   }

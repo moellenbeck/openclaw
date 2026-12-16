@@ -55,6 +55,8 @@ export type DashboardMessageReadAdmission = Readonly<{
 }>;
 
 export type MessageActionAuthorization = {
+  /** @internal Captured from the admitted session owner; null is the initial lifecycle. */
+  sessionLifecycleRevision?: string | null;
   channelReadSource?: Required<
     Pick<
       AgentRuntimeMessageActionContextBase,
@@ -191,6 +193,7 @@ export function mintMessageActionTurnCapability(params: MessageActionTurnInput):
   const token = randomBytes(32).toString("base64url");
   const capability: MessageActionTurnCapability = {
     channelReadSource: params.channelReadSource,
+    sessionLifecycleRevision: params.sessionLifecycleRevision,
     agentId,
     runId,
     sessionKey,
@@ -373,6 +376,7 @@ export function resolveMessageActionTurnAuthorization(
     ? {
         ...copyMessageActionTurnContext(capability),
         channelReadSource: capability.channelReadSource,
+        sessionLifecycleRevision: capability.sessionLifecycleRevision,
         scheduled: capability.scheduled,
         deliveryAttempt: capability.deliveryAttempt,
         assertDashboardReadCurrent: capability.assertDashboardReadCurrent,
