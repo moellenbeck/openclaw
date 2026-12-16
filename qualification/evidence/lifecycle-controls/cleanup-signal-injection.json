@@ -1,0 +1,15 @@
+{
+  "mode": "signal",
+  "project": "a2a-portable-dae35f6dcee5",
+  "stage": "ready-disabled",
+  "containerIds": [
+    "e26626644012",
+    "fe4a79e8316d",
+    "19ce86e5920d",
+    "4bd007f38aec"
+  ],
+  "volumes": [
+    "a2a-portable-dae35f6dcee5_state"
+  ],
+  "injectedAt": "2026-12-16T18:40:47.910Z"
+}

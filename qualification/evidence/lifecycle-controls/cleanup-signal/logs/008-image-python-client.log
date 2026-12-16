@@ -1,0 +1,66 @@
+[
+    {
+        "Id": "sha256:185ca94eb85b2781d51e644a5edb1fbed225a04b62b0ac094af8b6f43512e9a1",
+        "RepoTags": [
+            "a2a-portable-python-client:2584d0d05e74198d06d9"
+        ],
+        "RepoDigests": [
+            "a2a-portable-python-client@sha256:185ca94eb85b2781d51e644a5edb1fbed225a04b62b0ac094af8b6f43512e9a1"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-16T18:35:32.311815013Z",
+        "Config": {
+            "User": "1000:1000",
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.18",
+                "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+                "PYTHONDONTWRITEBYTECODE=1"
+            ],
+            "Cmd": [
+                "python",
+                "/client/scripts/prove-python-interop.py"
+            ],
+            "WorkingDir": "/client",
+            "Labels": {
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 285518485,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+                "sha256:ee98f4d7c29aafc4a80a4ca29e8800bb9517eeb21bdaa8a93f9a44e4895d2370",
+                "sha256:ff3d18a26357778ed706547d715faf2dc4b07d2d284b7104ad3a3dbbdb4cb676",
+                "sha256:1136876e0d74d754bc41c63a7d5363af98feb35be1090be1a94e15365cd2c3e4",
+                "sha256:2e78dfd84cba093d190c0b99a08708bc72ae25d76042507e9f04fc2a648ea89d",
+                "sha256:1682dafb17741f93c9c62fc5d5d9cf3cad3bf2fb1a8b975f05343e20f1dfef8b",
+                "sha256:4fdec218d52d084f0c8e91e525bdaff28c26c3c722733301bb6f56b0915f9aa1",
+                "sha256:333d075cf608c25199a82f5f75be4536d571fcef9b57cac3e41a2860e1ec5252"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-16T18:35:33.920401875Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:185ca94eb85b2781d51e644a5edb1fbed225a04b62b0ac094af8b6f43512e9a1",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "y045fblmmnw2lh54d5aabh0mi",
+                    "CreatedAt": "2026-12-16T18:35:34.505889917Z"
+                }
+            ]
+        }
+    }
+]

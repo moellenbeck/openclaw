@@ -1,0 +1,135 @@
+[
+    {
+        "Name": "a2a-portable-dae35f6dcee5_frontend",
+        "Id": "3286dc6471f00577659e5a0e8d9f2790549513db94cda8dc043442ae621f55f2",
+        "Created": "2026-12-16T18:40:34.995193Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.26.0.0/16",
+                    "Gateway": "172.26.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "ae6c853b7c78e85d788bd26c0f3518a3e7411e78623a4a6c41f55c968d333db4",
+            "com.docker.compose.network": "frontend",
+            "com.docker.compose.project": "a2a-portable-dae35f6dcee5",
+            "com.docker.compose.version": "5.8.1",
+            "io.openclaw.a2a.portable.run": "a2a-portable-dae35f6dcee5"
+        },
+        "Containers": {
+            "4bd007f38aec9672abb65d21ce1ed5baa7760ec42c4efd96f194760ead4bda95": {
+                "Name": "a2a-portable-dae35f6dcee5-ingress-1",
+                "EndpointID": "8f5bd96d399b47f1e7add7056543a94a83e147039de45209c1b95bf874931824",
+                "MacAddress": "16:16:a9:a7:a3:aa",
+                "IPv4Address": "172.26.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.26.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "a2a-portable-dae35f6dcee5_lab",
+        "Id": "9b2e72952c499aa67217b0d527237098219436e68da0be3043fe1f129b1e4080",
+        "Created": "2026-12-16T18:40:34.995030417Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.25.0.0/16",
+                    "Gateway": "172.25.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "342e936bc8fb3f9cbd87850c5fa6adf05c31c2a3f5242d31693ddbff13344c46",
+            "com.docker.compose.network": "lab",
+            "com.docker.compose.project": "a2a-portable-dae35f6dcee5",
+            "com.docker.compose.version": "5.8.1",
+            "io.openclaw.a2a.portable.run": "a2a-portable-dae35f6dcee5"
+        },
+        "Containers": {
+            "19ce86e5920d6b0205c2b72624efe22e94bc3ce07ef80e982f0426f1f0e2e6e9": {
+                "Name": "a2a-portable-dae35f6dcee5-remote-1",
+                "EndpointID": "3df5cfe991386443a82bdea0c84ddc1f43a1a6468f8670f955d3be1e20d404bb",
+                "MacAddress": "c2:10:76:9f:61:c2",
+                "IPv4Address": "172.25.0.2/16",
+                "IPv6Address": ""
+            },
+            "4bd007f38aec9672abb65d21ce1ed5baa7760ec42c4efd96f194760ead4bda95": {
+                "Name": "a2a-portable-dae35f6dcee5-ingress-1",
+                "EndpointID": "529c30ca5aabf2ba2ec46bb85aa25333e57b4d2444e472bd4901a5e728d82f4e",
+                "MacAddress": "4a:26:4f:6b:da:85",
+                "IPv4Address": "172.25.0.3/16",
+                "IPv6Address": ""
+            },
+            "e26626644012b9563b9e503df1c4556b0c095242dfae5a680ea6e1f83854ebf0": {
+                "Name": "a2a-portable-dae35f6dcee5-gateway-1",
+                "EndpointID": "4e2a6a24f508e53e1f48cb81cce551909c80c8fc6f4b5f16ffb0725139c4c409",
+                "MacAddress": "9e:fd:48:d1:d5:b6",
+                "IPv4Address": "172.25.0.5/16",
+                "IPv6Address": ""
+            },
+            "fe4a79e8316d538b9958e3e3b28ce6d5ce7d1f0b47110aa3746f399c1748d8f5": {
+                "Name": "a2a-portable-dae35f6dcee5-model-1",
+                "EndpointID": "283f110c2090f0885c4bc01c3adc077aa98f57b9df9a01f02bbfb8c7da08b605",
+                "MacAddress": "36:a4:64:6e:91:10",
+                "IPv4Address": "172.25.0.4/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.25.0.0/16": {
+                        "IPsInUse": 7,
+                        "DynamicIPsAvailable": 65529
+                    }
+                }
+            }
+        }
+    }
+]

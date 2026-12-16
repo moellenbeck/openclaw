@@ -1,0 +1,11 @@
+{
+  "project": "a2a-portable-e3c162936feb",
+  "imageId": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+  "imageInputFingerprint": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+  "missingLabEnvironmentRejected": true,
+  "network": "none",
+  "expectedExit": 1,
+  "observedExit": 1,
+  "cleanupVerified": true,
+  "passed": true
+}

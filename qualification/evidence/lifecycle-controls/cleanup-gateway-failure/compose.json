@@ -1,0 +1,186 @@
+{
+  "name": "a2a-portable-d85419312c50",
+  "services": {
+    "model": {
+      "user": "node",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "lab"
+      ],
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      },
+      "image": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+      "command": [
+        "node",
+        "/lab-scripts/model-fixture.mjs"
+      ],
+      "mem_limit": "256m",
+      "tmpfs": [
+        "/tmp"
+      ]
+    },
+    "remote": {
+      "user": "node",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "lab"
+      ],
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      },
+      "image": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+      "command": [
+        "node",
+        "/lab-scripts/remote-fixture.mjs"
+      ],
+      "mem_limit": "128m",
+      "environment": {
+        "A2A_RAW_FILES_LAB": "1"
+      }
+    },
+    "ingress": {
+      "user": "node",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "frontend",
+        "lab"
+      ],
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      },
+      "image": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+      "command": [
+        "node",
+        "/lab-scripts/ingress.mjs"
+      ],
+      "mem_limit": "128m",
+      "ports": [
+        {
+          "target": 8080,
+          "published": "0",
+          "host_ip": "127.0.0.1"
+        }
+      ]
+    },
+    "gateway": {
+      "user": "node",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "lab"
+      ],
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      },
+      "image": "a2a-portable-gateway:2584d0d05e74198d06d9",
+      "mem_limit": "4g",
+      "stop_grace_period": "30s",
+      "tmpfs": [
+        "/tmp",
+        "/home/node/.cache:uid=1000,gid=1000"
+      ],
+      "volumes": [
+        "state:/lab"
+      ],
+      "environment": {
+        "OPENCLAW_SKIP_CRON": "1",
+        "OPENCLAW_STATE_DIR": "/lab/state",
+        "OPENCLAW_CONFIG_PATH": "/lab/state/openclaw.json",
+        "OPENCLAW_GATEWAY_TOKEN": "a2a-lab-synthetic-gateway-token",
+        "NODE_OPTIONS": "--max-old-space-size=3072"
+      }
+    },
+    "sdk-client": {
+      "user": "node",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "lab"
+      ],
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      },
+      "image": "a2a-portable-sdk-client:2584d0d05e74198d06d9",
+      "profiles": [
+        "verify"
+      ],
+      "mem_limit": "512m"
+    },
+    "python-client": {
+      "user": "1000:1000",
+      "init": true,
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "networks": [
+        "lab"
+      ],
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      },
+      "image": "a2a-portable-python-client:2584d0d05e74198d06d9",
+      "profiles": [
+        "verify"
+      ],
+      "mem_limit": "256m"
+    }
+  },
+  "networks": {
+    "frontend": {
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      }
+    },
+    "lab": {
+      "internal": true,
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      }
+    }
+  },
+  "volumes": {
+    "state": {
+      "labels": {
+        "io.openclaw.a2a.portable.run": "a2a-portable-d85419312c50"
+      }
+    }
+  }
+}

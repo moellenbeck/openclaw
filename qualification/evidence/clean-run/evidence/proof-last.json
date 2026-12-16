@@ -1,0 +1,23 @@
+{
+  "task": {
+    "id": "222cdbfb-0cac-49e0-81dc-2ca717052a48",
+    "contextId": "ctx-b8d69686-1b00-49a8-82cc-9d17f678bc35",
+    "status": {
+      "state": "TASK_STATE_COMPLETED",
+      "timestamp": "2026-12-16T18:37:23.732Z"
+    },
+    "artifacts": [
+      {
+        "artifactId": "222cdbfb-0cac-49e0-81dc-2ca717052a48:reply",
+        "parts": [
+          {
+            "text": "Labor Fortschritt. Antwort bestätigt."
+          }
+        ]
+      }
+    ],
+    "history": []
+  },
+  "messageId": "lab-561d87f4-e8fd-45f7-b1a1-66e12e8a9cf7",
+  "calls": 39
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "mode": "signal",
+    "code": 130,
+    "signal": null,
+    "status": "interrupted",
+    "cleanupVerified": true,
+    "report": "cleanup-signal/report.json"
+  },
+  {
+    "mode": "gateway-failure",
+    "code": 1,
+    "signal": null,
+    "status": "failed",
+    "cleanupVerified": true,
+    "report": "cleanup-gateway-failure/report.json"
+  }
+]

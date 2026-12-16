@@ -1,0 +1,17 @@
+[
+    {
+        "CreatedAt": "2026-12-16T18:35:36Z",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "4a40022e2ee02eaf30a8cdb1e4dc625ba30a9aaf59e980c6aff7d9301248acf9",
+            "com.docker.compose.project": "a2a-portable-b79ab93db55e",
+            "com.docker.compose.version": "5.8.1",
+            "com.docker.compose.volume": "state",
+            "io.openclaw.a2a.portable.run": "a2a-portable-b79ab93db55e"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/a2a-portable-b79ab93db55e_state/_data",
+        "Name": "a2a-portable-b79ab93db55e_state",
+        "Options": null,
+        "Scope": "local"
+    }
+]

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { AgentCard, ListTasksRequest, ListTasksResponse } from '@a2a-js/sdk';
+import { ClientFactory } from '@a2a-js/sdk/client';
+const card = AgentCard.fromJSON(await (await fetch('http://gateway:18789/.well-known/agent-card.json')).json());
+const client = await new ClientFactory().createFromAgentCard(card);
+const options = { signal: AbortSignal.timeout(30_000), serviceParameters: { Authorization: 'Bearer a2a-lab-synthetic-alpha' } };
+const params = { pageSize: 1, status: 'TASK_STATE_COMPLETED', includeArtifacts: true, historyLength: 0 };
+const first = ListTasksResponse.toJSON(await client.listTasks(ListTasksRequest.fromJSON(params), options));
+assert.equal(first.tasks.length, 1);
+assert.equal(first.pageSize, 1);
+assert.ok(first.totalSize > 1);
+assert.ok(first.nextPageToken);
+assert.equal(first.tasks[0].status.state, 'TASK_STATE_COMPLETED');
+const second = ListTasksResponse.toJSON(await client.listTasks(ListTasksRequest.fromJSON({ ...params, pageToken: first.nextPageToken }), options));
+assert.equal(second.tasks.length, 1);
+assert.notEqual(first.tasks[0].id, second.tasks[0].id);
+console.log(JSON.stringify({ client: '@a2a-js/sdk@1.3.0', listTasks: true, filteredPagination: true }));

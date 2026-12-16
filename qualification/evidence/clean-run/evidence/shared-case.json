@@ -1,0 +1,12 @@
+{
+  "client": "@a2a-js/sdk@1.3.0",
+  "contextId": "interop-c6ce4e90-17b8-4b9e-9921-7f503b21ae34",
+  "jsTaskId": "b2897184-fb26-4751-88ba-8a2fe1a1e3c6",
+  "jsMessageId": "e6d47518-a216-4145-9679-b22e60526f58",
+  "baselineCalls": 47,
+  "pythonTaskId": "22e087ec-fed6-4a47-b37f-936f1b554af7",
+  "pythonMessageId": "73c008ed-e3b3-47f0-95c5-a6f9b568e843",
+  "pythonClient": "a2a-sdk==1.4.1",
+  "crossClientReplay": true,
+  "pythonReconnect": true
+}

@@ -1,0 +1,978 @@
+[
+    {
+        "Id": "5436bba0f0368c4bc185ecfeccd175b89e7cb3ba34881a422ce47049afed3a50",
+        "Created": "2026-12-16T18:35:51.033849466Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "openclaw.mjs",
+            "--profile",
+            "a2a-lab",
+            "gateway",
+            "run",
+            "--port",
+            "18789",
+            "--bind",
+            "lan"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 54126,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-16T18:38:51.946744592Z",
+            "FinishedAt": "2026-12-16T18:38:51.88156905Z"
+        },
+        "Image": "sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51",
+        "ResolvConfPath": "/var/lib/docker/containers/5436bba0f0368c4bc185ecfeccd175b89e7cb3ba34881a422ce47049afed3a50/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/5436bba0f0368c4bc185ecfeccd175b89e7cb3ba34881a422ce47049afed3a50/hostname",
+        "HostsPath": "/var/lib/docker/containers/5436bba0f0368c4bc185ecfeccd175b89e7cb3ba34881a422ce47049afed3a50/hosts",
+        "LogPath": "",
+        "Name": "/a2a-portable-b79ab93db55e-gateway-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "a2a-portable-b79ab93db55e_state:/lab:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "a2a-portable-b79ab93db55e_lab",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/home/node/.cache": "uid=1000,gid=1000",
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 4294967296,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 8589934592,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "a2a-portable-b79ab93db55e_state",
+                "Source": "/var/lib/docker/volumes/a2a-portable-b79ab93db55e_state/_data",
+                "Destination": "/lab",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "5436bba0f036",
+            "Domainname": "",
+            "User": "node",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "NODE_OPTIONS=--max-old-space-size=3072",
+                "OPENCLAW_CONFIG_PATH=/lab/state/openclaw.json",
+                "OPENCLAW_GATEWAY_TOKEN=a2a-lab-synthetic-gateway-token",
+                "OPENCLAW_SKIP_CRON=1",
+                "OPENCLAW_STATE_DIR=/lab/state",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.1",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Cmd": [
+                "node",
+                "openclaw.mjs",
+                "--profile",
+                "a2a-lab",
+                "gateway",
+                "run",
+                "--port",
+                "18789",
+                "--bind",
+                "lan"
+            ],
+            "Image": "a2a-portable-gateway:2584d0d05e74198d06d9",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "5a2dc611a8d2b517679e6c39af42b9912e2e837bfdd5055e2bc2433ba9f371c1",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:ed4bff0a95c4d277ce61a1a23a6eb8684af1ecaf24d4a05b4aae68bf06e95526",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "a2a-portable-b79ab93db55e",
+                "com.docker.compose.project.config_files": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/compose.json",
+                "com.docker.compose.project.environment_file": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/empty.env",
+                "com.docker.compose.project.working_dir": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run",
+                "com.docker.compose.service": "gateway",
+                "com.docker.compose.version": "5.8.1",
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "io.openclaw.a2a.portable.run": "a2a-portable-b79ab93db55e",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            },
+            "StopTimeout": 30
+        },
+        "NetworkSettings": {
+            "SandboxID": "554d785272358a73c82e60efbc2de3da64befc7eb63ae054202632591d05cea3",
+            "SandboxKey": "/var/run/docker/netns/554d78527235",
+            "Ports": {},
+            "Networks": {
+                "a2a-portable-b79ab93db55e_lab": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "a2a-portable-b79ab93db55e-gateway-1",
+                        "gateway"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a9ba81f0e11ad5411dfa721557cafbe1f04712639d7ff09b23afd17790d25544",
+                    "EndpointID": "e1c9c7e996a8be56f6a4e647742e5428dac0c9e748726b3b20b892418b556eb7",
+                    "Gateway": "",
+                    "IPAddress": "172.24.0.5",
+                    "MacAddress": "d6:2e:68:cd:ec:a4",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "a2a-portable-b79ab93db55e-gateway-1",
+                        "gateway",
+                        "5436bba0f036"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ed4bff0a95c4d277ce61a1a23a6eb8684af1ecaf24d4a05b4aae68bf06e95526",
+            "size": 3925,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "b19436c74007d2598ff52c3bce3927ce6a927e9a47f04ba0d9d8259ee9d8a761",
+        "Created": "2026-12-16T18:35:35.447213625Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "/lab-scripts/ingress.mjs"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 45585,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-16T18:35:35.65836975Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+        "ResolvConfPath": "/var/lib/docker/containers/b19436c74007d2598ff52c3bce3927ce6a927e9a47f04ba0d9d8259ee9d8a761/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/b19436c74007d2598ff52c3bce3927ce6a927e9a47f04ba0d9d8259ee9d8a761/hostname",
+        "HostsPath": "/var/lib/docker/containers/b19436c74007d2598ff52c3bce3927ce6a927e9a47f04ba0d9d8259ee9d8a761/hosts",
+        "LogPath": "",
+        "Name": "/a2a-portable-b79ab93db55e-ingress-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "a2a-portable-b79ab93db55e_frontend",
+            "PortBindings": {
+                "8080/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "0"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 134217728,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 268435456,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "b19436c74007",
+            "Domainname": "",
+            "User": "node",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8080/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.1",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Cmd": [
+                "node",
+                "/lab-scripts/ingress.mjs"
+            ],
+            "Image": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "a8cd65936d4eb902da7b58140c734acfd27d02ef292def8b6d36b1d76db78e07",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:ec69ce8e45f7e27ab870f403436b99da9b481933b8313ae2cdfabce160dffc66",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "a2a-portable-b79ab93db55e",
+                "com.docker.compose.project.config_files": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/compose.json",
+                "com.docker.compose.project.environment_file": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/empty.env",
+                "com.docker.compose.project.working_dir": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run",
+                "com.docker.compose.service": "ingress",
+                "com.docker.compose.version": "5.8.1",
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "io.openclaw.a2a.portable.run": "a2a-portable-b79ab93db55e",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "bd26974f60da781716d6411879d6075f0f73cfba0a6378ed31502a6ab796ccd9",
+            "SandboxKey": "/var/run/docker/netns/bd26974f60da",
+            "Ports": {
+                "8080/tcp": [
+                    {
+                        "HostIp": "127.0.0.1",
+                        "HostPort": "55005"
+                    }
+                ]
+            },
+            "Networks": {
+                "a2a-portable-b79ab93db55e_frontend": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "a2a-portable-b79ab93db55e-ingress-1",
+                        "ingress"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "dc83a9e56d442c2d4c8118ee0fd9b5a6973dc41c49b03c704f9c0e72dc199d4e",
+                    "EndpointID": "236a0910fd5ccb755515e5d29b5f5f41589331514ccb36e5996bbdf72f74fae3",
+                    "Gateway": "172.23.0.1",
+                    "IPAddress": "172.23.0.2",
+                    "MacAddress": "46:c9:35:0b:fe:07",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "a2a-portable-b79ab93db55e-ingress-1",
+                        "ingress",
+                        "b19436c74007"
+                    ]
+                },
+                "a2a-portable-b79ab93db55e_lab": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "a2a-portable-b79ab93db55e-ingress-1",
+                        "ingress"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a9ba81f0e11ad5411dfa721557cafbe1f04712639d7ff09b23afd17790d25544",
+                    "EndpointID": "26da4ab17ba63ad18fd76a7195ae1a7d0085d1ce82ef8bf792fbb5e67691e21e",
+                    "Gateway": "",
+                    "IPAddress": "172.24.0.3",
+                    "MacAddress": "fa:ec:45:3e:b0:5c",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "a2a-portable-b79ab93db55e-ingress-1",
+                        "ingress",
+                        "b19436c74007"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ec69ce8e45f7e27ab870f403436b99da9b481933b8313ae2cdfabce160dffc66",
+            "size": 2014,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "b2a54de7a770674421e7fdfa0443c50f0a4043f567f4212de64fe7290c41c46b",
+        "Created": "2026-12-16T18:35:35.446685959Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "/lab-scripts/model-fixture.mjs"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 45660,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-16T18:35:35.820950626Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+        "ResolvConfPath": "/var/lib/docker/containers/b2a54de7a770674421e7fdfa0443c50f0a4043f567f4212de64fe7290c41c46b/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/b2a54de7a770674421e7fdfa0443c50f0a4043f567f4212de64fe7290c41c46b/hostname",
+        "HostsPath": "/var/lib/docker/containers/b2a54de7a770674421e7fdfa0443c50f0a4043f567f4212de64fe7290c41c46b/hosts",
+        "LogPath": "",
+        "Name": "/a2a-portable-b79ab93db55e-model-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "a2a-portable-b79ab93db55e_lab",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 268435456,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 536870912,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "b2a54de7a770",
+            "Domainname": "",
+            "User": "node",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.1",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Cmd": [
+                "node",
+                "/lab-scripts/model-fixture.mjs"
+            ],
+            "Image": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "06b47f3eac9a523bcccd740eda1faf5226bf11196280339ee35c58be7e00d79e",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:ec69ce8e45f7e27ab870f403436b99da9b481933b8313ae2cdfabce160dffc66",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "a2a-portable-b79ab93db55e",
+                "com.docker.compose.project.config_files": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/compose.json",
+                "com.docker.compose.project.environment_file": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/empty.env",
+                "com.docker.compose.project.working_dir": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run",
+                "com.docker.compose.service": "model",
+                "com.docker.compose.version": "5.8.1",
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "io.openclaw.a2a.portable.run": "a2a-portable-b79ab93db55e",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "a7f1746023c183c4ccbcd2b60a982aac9c8b6bd8c13dbc9849d9093c36039858",
+            "SandboxKey": "/var/run/docker/netns/a7f1746023c1",
+            "Ports": {},
+            "Networks": {
+                "a2a-portable-b79ab93db55e_lab": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "a2a-portable-b79ab93db55e-model-1",
+                        "model"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a9ba81f0e11ad5411dfa721557cafbe1f04712639d7ff09b23afd17790d25544",
+                    "EndpointID": "9b4c7958d572e6804bc3347b5eb2bc8719e02861f22173a7c002e4778b4c1712",
+                    "Gateway": "",
+                    "IPAddress": "172.24.0.4",
+                    "MacAddress": "5e:0f:91:7b:74:a5",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "a2a-portable-b79ab93db55e-model-1",
+                        "model",
+                        "b2a54de7a770"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ec69ce8e45f7e27ab870f403436b99da9b481933b8313ae2cdfabce160dffc66",
+            "size": 2014,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "e4eed21e8f4adef7700890d6821417f12cd5b0e394d2b075de684cce8aeb59d5",
+        "Created": "2026-12-16T18:35:35.444860875Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "/lab-scripts/remote-fixture.mjs"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 45522,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-16T18:35:35.547252167Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+        "ResolvConfPath": "/var/lib/docker/containers/e4eed21e8f4adef7700890d6821417f12cd5b0e394d2b075de684cce8aeb59d5/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/e4eed21e8f4adef7700890d6821417f12cd5b0e394d2b075de684cce8aeb59d5/hostname",
+        "HostsPath": "/var/lib/docker/containers/e4eed21e8f4adef7700890d6821417f12cd5b0e394d2b075de684cce8aeb59d5/hosts",
+        "LogPath": "",
+        "Name": "/a2a-portable-b79ab93db55e-remote-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "a2a-portable-b79ab93db55e_lab",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 134217728,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 268435456,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ],
+            "Init": true
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "e4eed21e8f4a",
+            "Domainname": "",
+            "User": "node",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "A2A_RAW_FILES_LAB=1",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.1",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Cmd": [
+                "node",
+                "/lab-scripts/remote-fixture.mjs"
+            ],
+            "Image": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "6377aa2c0a774f94bf846c506718aad49ef92792850a1db940fcc3c08bc0794f",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:ec69ce8e45f7e27ab870f403436b99da9b481933b8313ae2cdfabce160dffc66",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "a2a-portable-b79ab93db55e",
+                "com.docker.compose.project.config_files": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/compose.json",
+                "com.docker.compose.project.environment_file": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run/empty.env",
+                "com.docker.compose.project.working_dir": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run",
+                "com.docker.compose.service": "remote",
+                "com.docker.compose.version": "5.8.1",
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "io.openclaw.a2a.portable.run": "a2a-portable-b79ab93db55e",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "49826876ea52ff08ab4200af1f54cb7c568c29b864877592a9b1adb7bd795318",
+            "SandboxKey": "/var/run/docker/netns/49826876ea52",
+            "Ports": {},
+            "Networks": {
+                "a2a-portable-b79ab93db55e_lab": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "a2a-portable-b79ab93db55e-remote-1",
+                        "remote"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "a9ba81f0e11ad5411dfa721557cafbe1f04712639d7ff09b23afd17790d25544",
+                    "EndpointID": "d9e63a631b36860cc15a5a0967f322416730a69c55f8e8d0688df2807a60a2ed",
+                    "Gateway": "",
+                    "IPAddress": "172.24.0.2",
+                    "MacAddress": "fe:c9:4d:46:5e:e6",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "a2a-portable-b79ab93db55e-remote-1",
+                        "remote",
+                        "e4eed21e8f4a"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:ec69ce8e45f7e27ab870f403436b99da9b481933b8313ae2cdfabce160dffc66",
+            "size": 2014,
+            "platform": {
+                "architecture": "arm64",
+                "os": "linux"
+            }
+        }
+    }
+]

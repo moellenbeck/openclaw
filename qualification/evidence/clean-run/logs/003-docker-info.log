@@ -1,0 +1,13 @@
+{
+  "OSType": "linux",
+  "Architecture": "aarch64",
+  "MemTotal": 16745758720,
+  "NCPU": 10,
+  "ServerVersion": "29.10.2",
+  "OperatingSystem": "Docker Desktop",
+  "OSVersion": "",
+  "KernelVersion": "7.0.14-linuxkit",
+  "Driver": "overlayfs",
+  "CgroupVersion": "2",
+  "SystemTime": "2026-12-16T18:25:44.681572713Z"
+}

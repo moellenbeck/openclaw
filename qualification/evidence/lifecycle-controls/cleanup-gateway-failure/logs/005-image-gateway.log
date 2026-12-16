@@ -1,0 +1,86 @@
+[
+    {
+        "Id": "sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51",
+        "RepoTags": [
+            "a2a-portable-gateway:2584d0d05e74198d06d9"
+        ],
+        "RepoDigests": [
+            "a2a-portable-gateway@sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-16T18:32:22.431165092Z",
+        "Config": {
+            "User": "node",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.1",
+                "YARN_VERSION=1.22.22",
+                "NODE_OPTIONS=--max-old-space-size=6144"
+            ],
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Cmd": [
+                "node",
+                "openclaw.mjs",
+                "--profile",
+                "a2a-lab",
+                "gateway",
+                "run",
+                "--port",
+                "18789",
+                "--bind",
+                "lan"
+            ],
+            "WorkingDir": "/app",
+            "Labels": {
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 9332602177,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:c70a535b93b34728442ddff3b1847c7232640c59412ecb84c3c8eedd2b7c4a7f",
+                "sha256:25a3b431bf8a69599d8ffa5076f3dd223fcd3f53af5670bc84becf6420cfc793",
+                "sha256:fc4e7eacd938dbbcb43fbac37a9dcb20426ccbdd6d70243403185b87e4775bdf",
+                "sha256:7a3d8f6c7fc996b32aeb6bc97412ea9e004d039273184763b6998f4e25ef54f3",
+                "sha256:cff261189f2f5854acd657024504dcaaf72155ed7299600354cb839eb19963be",
+                "sha256:420cae2d937048587f3e172f8d2ef3c2bbe2abd023278008e646fb710f7a072f",
+                "sha256:97724bf512bdfcdc18a8e531c904118a0d027577fc93ecb0b57f6fc68e1b0185",
+                "sha256:f95abd554e48ed982082c277ba372de40f080d4647c5bd13b60157655ee76d80",
+                "sha256:3d5f157ea99d4fe537022fc0b0e75a7d03775a417b22e4264121d1a495a9d82a",
+                "sha256:097af0691d1f3afe0de960e63047d364ad748a2f1a3492cc15995d41d206f5b0",
+                "sha256:3f0d070b68e59b9ab230b161e3aea8a2cdd92de13103aee6e62bf73263faae8d",
+                "sha256:d3e0ffbfe2184392593186a2953f9760b726e09396f331003026e347884e9296",
+                "sha256:7b00fc661356f5efb4de01fbbcd3a1db697385ae5c652b02d053a68d0b38a573",
+                "sha256:239e81ccbaa33913a24d462ec47498e7c3ae6c16e8641c58746620ff4fd1ba68",
+                "sha256:4406d38571e60e9e130b785b8f2ca6f5599d1edb8025468b66fe665cfbb4492a",
+                "sha256:2c12476d8d346e9311ce66341e2307cffc5f8a27694ad4a5947c30bb5bffa36d",
+                "sha256:859e89f31e8888021ce703545ab5f0735a7f923eb34a5ed08f9b9c8fd6e0d86a",
+                "sha256:1d295aa398b22281c8b377f9719b525c99fae390c472bd35429ca6a4c9bab186",
+                "sha256:234425ebe4d1756fd1ebb0ff08ce1b7f64d5331c0a9a6fd657aee5fe2a646bfa"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-16T18:34:24.710534885Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "x4df1wltektqahiduwotbqmyl",
+                    "CreatedAt": "2026-12-16T18:35:19.149657715Z"
+                }
+            ]
+        }
+    }
+]

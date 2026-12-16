@@ -1,0 +1,29 @@
+ Container a2a-portable-b79ab93db55e-gateway-1 Killing 
+ Container a2a-portable-b79ab93db55e-gateway-1 Killed 
+ Container a2a-portable-b79ab93db55e-gateway-1 Starting 
+ Container a2a-portable-b79ab93db55e-gateway-1 Started 
+Gateway call: channels.start
+{
+  "channel": "a2a",
+  "accountId": "default",
+  "started": true,
+  "outcome": {
+    "status": "handed-off"
+  }
+}
+Recovered A2A through the native operator channel-start action after intentional lab crashes
+{"a2aReady":true,"recoveredCrashLoop":true}
+ Container a2a-portable-b79ab93db55e-gateway-1 Restarting 
+ Container a2a-portable-b79ab93db55e-gateway-1 Started 
+Gateway call: channels.start
+{
+  "channel": "a2a",
+  "accountId": "default",
+  "started": true,
+  "outcome": {
+    "status": "handed-off"
+  }
+}
+Recovered A2A through the native operator channel-start action after intentional lab crashes
+{"a2aReady":true,"recoveredCrashLoop":true}
+{"hardCrashAfterToolEffect":true,"taskIdentityRetained":true,"outcomeReportedUnknown":true,"peerIsolation":true,"persistedAcrossSecondRestart":true,"priorTerminalRetained":true,"replayWithoutExecution":true,"remoteEffects":1,"modelCalls":2}

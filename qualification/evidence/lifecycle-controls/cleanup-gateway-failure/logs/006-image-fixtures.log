@@ -1,0 +1,66 @@
+[
+    {
+        "Id": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+        "RepoTags": [
+            "a2a-portable-fixtures:2584d0d05e74198d06d9"
+        ],
+        "RepoDigests": [
+            "a2a-portable-fixtures@sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-16T18:35:22.950447175Z",
+        "Config": {
+            "User": "node",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.1",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Cmd": [
+                "node",
+                "/lab-scripts/model-fixture.mjs"
+            ],
+            "Labels": {
+                "io.openclaw.a2a.inputs": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+                "org.opencontainers.image.revision": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "arm64",
+        "Os": "linux",
+        "Size": 1759615900,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:c70a535b93b34728442ddff3b1847c7232640c59412ecb84c3c8eedd2b7c4a7f",
+                "sha256:25a3b431bf8a69599d8ffa5076f3dd223fcd3f53af5670bc84becf6420cfc793",
+                "sha256:fc4e7eacd938dbbcb43fbac37a9dcb20426ccbdd6d70243403185b87e4775bdf",
+                "sha256:7a3d8f6c7fc996b32aeb6bc97412ea9e004d039273184763b6998f4e25ef54f3",
+                "sha256:cff261189f2f5854acd657024504dcaaf72155ed7299600354cb839eb19963be",
+                "sha256:420cae2d937048587f3e172f8d2ef3c2bbe2abd023278008e646fb710f7a072f",
+                "sha256:97724bf512bdfcdc18a8e531c904118a0d027577fc93ecb0b57f6fc68e1b0185",
+                "sha256:f95abd554e48ed982082c277ba372de40f080d4647c5bd13b60157655ee76d80",
+                "sha256:1d295aa398b22281c8b377f9719b525c99fae390c472bd35429ca6a4c9bab186"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-16T18:35:23.074110967Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "3nb232r0vi0e5gtkq4djxpp79",
+                    "CreatedAt": "2026-12-16T18:35:23.094738925Z"
+                }
+            ]
+        }
+    }
+]

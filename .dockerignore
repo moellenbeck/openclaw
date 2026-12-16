@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!inputs.json
+!scripts/
+!scripts/**
+!js-client/
+!js-client/package.json
+!js-client/package-lock.json
+!python-requirements.lock
+!expected-runtime-sources.json

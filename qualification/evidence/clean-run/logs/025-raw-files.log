@@ -1,0 +1,4 @@
+{"rawFileOnlyNativeImage":true,"bytes":131072,"sha256":"feb1e4409d009e0ec502eaabe321f86b5197a881e9b765252ec8a75d6957596d","mixedOrder":true,"rejectBeforeModelOrFetch":true,"replyOmissionVisible":true,"nativeToolRawSend":true}
+ Container a2a-portable-b79ab93db55e-gateway-1 Restarting 
+ Container a2a-portable-b79ab93db55e-gateway-1 Started 
+{"restartRetainsRaw":true,"replayDoesNotInfer":true,"peerIsolation":true}

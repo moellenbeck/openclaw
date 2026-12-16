@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "project": "a2a-portable-b79ab93db55e",
+  "startedAt": "2026-12-16T18:25:44.102Z",
+  "inputs": {
+    "source": {
+      "repository": "https://github.com/moellenbeck/openclaw",
+      "commit": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b",
+      "url": "https://codeload.github.com/moellenbeck/openclaw/tar.gz/a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b",
+      "sha256": "70e8058e0a9a006bf5068eadf7e68ec11449c710362e28274f77ba0d0f39ae8b"
+    },
+    "nodeImage": "docker.io/library/node:24.22.1-trixie@sha256:e8bc2eedd0e82fb45a4d9a68aff03d1fbe478fc5794a67d7dc06b72a2caaa2ec",
+    "pythonImage": "docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+    "platform": "linux/arm64",
+    "jsSdk": "1.3.0",
+    "pythonSdk": "1.4.1"
+  },
+  "harness": {
+    "fingerprint": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+    "hashes": {
+      ".dockerignore": "f4bbad01b2d1cdaf450fc7ad68488ab2b6a3bd7043bdd0e75dda1654ccc38236",
+      ".gitignore": "9b27bde1c0541dcee292f12c8a7421803da8c5961299b670787514cb23336dea",
+      "Dockerfile": "6e102d3897410d0f42bd1e26fc900398fbddda73aba5841ca07de9fed042064f",
+      "expected-runtime-sources.json": "05ef953341f576fabd644bb729c5363d7d91f5788afd20bab5f716c7c6321610",
+      "inputs.json": "361eaa0c149fb7afe496c210782732a1d7794dff8a51686aaef8f64e5b1e0429",
+      "js-client/package-lock.json": "5467e64cd992cdd36b8bdd42bec2ea1312270627e70d3083ab86b0654ce40d56",
+      "js-client/package.json": "db868a32386ac6fe82d5097284f21e75b794bb72af1dbc9cdf6f6a76e2c65572",
+      "python-requirements.lock": "05c6c0a13214c933a2a666b4372b949aef3902ede1d4e9390efe8ba9e70ba6a6",
+      "qualification/check-cleanup.mjs": "54da817308a5f844c065210177df5d4a01a23b32404426ad9a2851de1c74bef9",
+      "qualification/README.md": "bc6447b50225a159b12b520a28bd14a99936baca0dee3de24c187a61a2736f97",
+      "README.md": "9e96a14971d45bb2db8d7ab4047efe137272debf67c2795b11ffe4475004124c",
+      "run.mjs": "086b2525d89fdc0b17e23ebcf8574ab1f976eeeaf3e968e948a1408a126ba448",
+      "scripts/configure-all-features.mjs": "d1d109a6547e9d95c597312960efded296cce3e6f03c97194d639290f30bddf7",
+      "scripts/configure-exec-approval.mjs": "df78ee935a79e58aacf4a8dc92c52717645e710caf283c4600ab5e8e940c5803",
+      "scripts/configure-files.mjs": "fb9fbd5d8e7a0ecb1a288e0813ea0677b94fbd3e997b34d3b29801042ff09899",
+      "scripts/configure-outbound.mjs": "9a92622432e5868ec999c52cb12a3e2bfeda4e5a42391311ed6a185a3712393b",
+      "scripts/configure-portable.mjs": "dbf58787570674fa79081772874553544ba30dd6dba32d2d94cd3f2eae8f56e5",
+      "scripts/configure-questions.mjs": "e9b65a91b34be8488d21fad19762d7abeccf3e9d5c426f8d3bccf2b4536a0617",
+      "scripts/configure-queue-observer.mjs": "00813dfea4ff086e07865cf7ef8aa1fbfdaac955a19312d846fcc9c8197bc312",
+      "scripts/file-fixtures.mjs": "bcee116cccdb147bb742530da868db9877f38360c870b683619d6a7b1577bedc",
+      "scripts/ingress.mjs": "e3a52b5e82485a5264dcd032740682be96b7b19ded1117281c55b8134dd27d55",
+      "scripts/init-lab.mjs": "566fdf1eaadc3571c80ad7f7abfb977ffc3c139b22171062b65f521a42332ab7",
+      "scripts/model-fixture.mjs": "000afe5a36d3f0d0cfbd842a58c1a54c5770ccf367167471c5bbdf4fefbe9fdb",
+      "scripts/observe-queued.mjs": "8f02f951999a10cc6852fae4f37a3c049858da48f54add897b0cdb0be36d5f32",
+      "scripts/portable-context.mjs": "ec39aa8e54e2e407799f6d49572caf0ef23f41e6e82425130f41d7babf1c0e77",
+      "scripts/prepare-raw-retention.mjs": "593bcd98e640820ed4e5f6d879ddca1cdec9221443b62d2d28d868f64a6bc44f",
+      "scripts/prove-cross-client.mjs": "69835579863457e6f239d8508dec7f29ce9ff6c796cef6c194edf76032105eee",
+      "scripts/prove-js-interop.mjs": "9478c3c7ff97e8cd241b4de28eb87c8c1131dad3412ba24a4d8cc9d59f187c45",
+      "scripts/prove-outbound-questions.mjs": "ad0d4ab346a24fd30f383e46eb6c221479ef5c24dd8baf66ce471f3c58c8650d",
+      "scripts/prove-outbound.mjs": "309861ca82d1030eaab9009af6d1481e4776bdb5c66938255d2b6c258d54dcf6",
+      "scripts/prove-push.mjs": "2907573a1da9b9e3efb2c6c782dc5c84836dcac315c8bac67718074e845ac297",
+      "scripts/prove-python-interop.py": "020993a78163081c96e3a3b39c8db054f1e848a69e461947a8f668a1b7da9065",
+      "scripts/prove-questions.mjs": "38cc6223e9f4b04f9326d6577dcd946ee414137ed2bc98856c75716263a53525",
+      "scripts/prove-raw-files.mjs": "e8df6ec73d8fdfbe9f69ebbca4b607becd2192aeee171e8c55bba0f424f40d91",
+      "scripts/prove-raw-list-tasks.mjs": "c7da53d695e2030efd4017ff38c2f2ef4a629451fc8625648c24d874afde718e",
+      "scripts/prove-recovery.mjs": "162b11da70d2268a3423271770ae853b9cdb9137b75d927770a29f0410ce9bc5",
+      "scripts/prove-sdk-list-tasks.mjs": "2fadf576d763887e2437db32a180c33ec2673826096402536439abc6fc070c72",
+      "scripts/prove-sdk-raw-files.mjs": "52c2a6611dc90baf13e6b492ecfb0951bc54344b2b6a34b499dee2035cbe4be4",
+      "scripts/prove-sdk.mjs": "1ea138a09b60bc8b4a0ace590fa1ed9e8bc714a3cf162908eb55648534d0abbe",
+      "scripts/prove-source-receipts.mjs": "4d29ea8409ccc8c566c9efdabb22ae800b82dec9d54514d946f7c5cc793ffb63",
+      "scripts/prove.mjs": "c20b25e1b9f227fae6ceac0ffa2477d0e08b2d327678391f50741f4ec8853368",
+      "scripts/queue-observer/index.mjs": "6571454bad10323e18c39ffd9fe4e957c8fd2604a1a921cba3d2cb9916d3e80d",
+      "scripts/queue-observer/openclaw.plugin.json": "c93b495663fd15537d985be07d4739871cb27a5b693258dae07c96772d266c10",
+      "scripts/raw-file-fixtures.mjs": "2f106d947289be3bd3f86940b429b2d302f018a5382c351504fa7cf1012a9bdc",
+      "scripts/raw-model-case.mjs": "75a84729eb32d1ed574ef3315e214ed62dd7b8dda26d4332ff1729b2a30b7731",
+      "scripts/remote-fixture.mjs": "97f61ed9cd5efce59afde475fe53672cab05f405f3a0c77209e14ab3fabf2ed2",
+      "scripts/remote-peer.mjs": "cc32dae766b39af4272bb05db29d9ebfad5499c3c96a087ee89a16bf6e9501a1",
+      "scripts/source-model-case.mjs": "c3e00287d0cf104940e0ec4668d955f22fec48b2c4c81f6602eb57cd38eda518",
+      "scripts/verify-raw-retention.mjs": "a3d9c6f63fb2818a05f5d370b77d8895d88b6efd3885c147287fb58b60e5f861",
+      "scripts/wait-ready.mjs": "6977619ac0fce0d43b2564f0cbfe12980bcc33bcff9d3ef2f6b409893c0f35ff"
+    },
+    "git": {
+      "commit": "407c26fdd9466f5034902e7c28f9fb5e311bc835",
+      "clean": true
+    }
+  },
+  "build": {
+    "mode": "cold-build",
+    "images": {
+      "gateway": "a2a-portable-gateway:2584d0d05e74198d06d9",
+      "fixtures": "a2a-portable-fixtures:2584d0d05e74198d06d9",
+      "sdk-client": "a2a-portable-sdk-client:2584d0d05e74198d06d9",
+      "python-client": "a2a-portable-python-client:2584d0d05e74198d06d9"
+    },
+    "imageIds": {
+      "gateway": "sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51",
+      "fixtures": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+      "sdk-client": "sha256:cab2e084bbc2886eb55e58bd863e666508c3be977e6fe4e8005e230dd4dbe005",
+      "python-client": "sha256:185ca94eb85b2781d51e644a5edb1fbed225a04b62b0ac094af8b6f43512e9a1"
+    }
+  },
+  "stages": [
+    {
+      "name": "harness-commit",
+      "startedAt": "2026-12-16T18:25:44.103Z",
+      "status": "passed",
+      "log": "logs/001-harness-commit.log",
+      "elapsedMs": 6,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "harness-status",
+      "startedAt": "2026-12-16T18:25:44.109Z",
+      "status": "passed",
+      "log": "logs/002-harness-status.log",
+      "elapsedMs": 7,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "docker-info",
+      "startedAt": "2026-12-16T18:25:44.116Z",
+      "status": "passed",
+      "log": "logs/003-docker-info.log",
+      "elapsedMs": 579,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "compose-version",
+      "startedAt": "2026-12-16T18:25:44.695Z",
+      "status": "passed",
+      "log": "logs/004-compose-version.log",
+      "elapsedMs": 30,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "build-gateway",
+      "startedAt": "2026-12-16T18:25:44.725Z",
+      "status": "passed",
+      "log": "logs/005-build-gateway.log",
+      "elapsedMs": 574678,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "image-gateway",
+      "startedAt": "2026-12-16T18:35:19.412Z",
+      "status": "passed",
+      "log": "logs/006-image-gateway.log",
+      "elapsedMs": 84,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "build-fixtures",
+      "startedAt": "2026-12-16T18:35:19.503Z",
+      "status": "passed",
+      "log": "logs/007-build-fixtures.log",
+      "elapsedMs": 3694,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "image-fixtures",
+      "startedAt": "2026-12-16T18:35:23.199Z",
+      "status": "passed",
+      "log": "logs/008-image-fixtures.log",
+      "elapsedMs": 64,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "build-sdk-client",
+      "startedAt": "2026-12-16T18:35:23.265Z",
+      "status": "passed",
+      "log": "logs/009-build-sdk-client.log",
+      "elapsedMs": 2290,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "image-sdk-client",
+      "startedAt": "2026-12-16T18:35:25.558Z",
+      "status": "passed",
+      "log": "logs/010-image-sdk-client.log",
+      "elapsedMs": 88,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "build-python-client",
+      "startedAt": "2026-12-16T18:35:25.647Z",
+      "status": "passed",
+      "log": "logs/011-build-python-client.log",
+      "elapsedMs": 8951,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "image-python-client",
+      "startedAt": "2026-12-16T18:35:34.599Z",
+      "status": "passed",
+      "log": "logs/012-image-python-client.log",
+      "elapsedMs": 54,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "runtime-provenance",
+      "startedAt": "2026-12-16T18:35:34.654Z",
+      "status": "passed",
+      "log": "logs/013-runtime-provenance.log",
+      "elapsedMs": 444,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start-fixtures",
+      "startedAt": "2026-12-16T18:35:35.103Z",
+      "status": "passed",
+      "log": "logs/014-start-fixtures.log",
+      "elapsedMs": 813,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "published-port",
+      "startedAt": "2026-12-16T18:35:35.917Z",
+      "status": "passed",
+      "log": "logs/015-published-port.log",
+      "elapsedMs": 71,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "initialize",
+      "startedAt": "2026-12-16T18:35:35.992Z",
+      "status": "passed",
+      "log": "logs/016-initialize.log",
+      "elapsedMs": 560,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "native-config-migration",
+      "startedAt": "2026-12-16T18:35:36.553Z",
+      "status": "passed",
+      "log": "logs/017-native-config-migration.log",
+      "elapsedMs": 14355,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start-disabled",
+      "startedAt": "2026-12-16T18:35:50.909Z",
+      "status": "passed",
+      "log": "logs/018-start-disabled.log",
+      "elapsedMs": 278,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "ready-disabled",
+      "startedAt": "2026-12-16T18:35:51.188Z",
+      "status": "passed",
+      "log": "logs/019-ready-disabled.log",
+      "elapsedMs": 6695,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "default-off",
+      "startedAt": "2026-12-16T18:35:57.884Z",
+      "status": "passed",
+      "log": "logs/020-default-off.log",
+      "elapsedMs": 5345,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "stop-for-enable",
+      "startedAt": "2026-12-16T18:36:03.230Z",
+      "status": "passed",
+      "log": "logs/021-stop-for-enable.log",
+      "elapsedMs": 1132,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "enable-raw",
+      "startedAt": "2026-12-16T18:36:04.362Z",
+      "status": "passed",
+      "log": "logs/022-enable-raw.log",
+      "elapsedMs": 811,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "start-enabled",
+      "startedAt": "2026-12-16T18:36:05.173Z",
+      "status": "passed",
+      "log": "logs/023-start-enabled.log",
+      "elapsedMs": 250,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "ready-enabled",
+      "startedAt": "2026-12-16T18:36:05.423Z",
+      "status": "passed",
+      "log": "logs/024-ready-enabled.log",
+      "elapsedMs": 6993,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "raw-files",
+      "startedAt": "2026-12-16T18:36:12.418Z",
+      "status": "passed",
+      "log": "logs/025-raw-files.log",
+      "elapsedMs": 15153,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "sdk-raw",
+      "startedAt": "2026-12-16T18:36:27.593Z",
+      "status": "passed",
+      "log": "logs/026-sdk-raw.log",
+      "elapsedMs": 4747,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "retention-prepare",
+      "startedAt": "2026-12-16T18:36:32.342Z",
+      "status": "passed",
+      "log": "logs/027-retention-prepare.log",
+      "elapsedMs": 180,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "retention-restart",
+      "startedAt": "2026-12-16T18:36:32.522Z",
+      "status": "passed",
+      "log": "logs/028-retention-restart.log",
+      "elapsedMs": 758,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "retention-ready",
+      "startedAt": "2026-12-16T18:36:33.281Z",
+      "status": "passed",
+      "log": "logs/029-retention-ready.log",
+      "elapsedMs": 6840,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "source-receipts",
+      "startedAt": "2026-12-16T18:36:40.121Z",
+      "status": "passed",
+      "log": "logs/030-source-receipts.log",
+      "elapsedMs": 22947,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "outbound",
+      "startedAt": "2026-12-16T18:37:03.070Z",
+      "status": "passed",
+      "log": "logs/031-outbound.log",
+      "elapsedMs": 5402,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "outbound-questions",
+      "startedAt": "2026-12-16T18:37:08.473Z",
+      "status": "passed",
+      "log": "logs/032-outbound-questions.log",
+      "elapsedMs": 1602,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "questions",
+      "startedAt": "2026-12-16T18:37:10.076Z",
+      "status": "passed",
+      "log": "logs/033-questions.log",
+      "elapsedMs": 9255,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "streaming",
+      "startedAt": "2026-12-16T18:37:19.331Z",
+      "status": "passed",
+      "log": "logs/034-streaming.log",
+      "elapsedMs": 4939,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "streaming-restart",
+      "startedAt": "2026-12-16T18:37:24.271Z",
+      "status": "passed",
+      "log": "logs/035-streaming-restart.log",
+      "elapsedMs": 859,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "streaming-ready",
+      "startedAt": "2026-12-16T18:37:25.130Z",
+      "status": "passed",
+      "log": "logs/036-streaming-ready.log",
+      "elapsedMs": 7627,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "streaming-replay",
+      "startedAt": "2026-12-16T18:37:32.758Z",
+      "status": "passed",
+      "log": "logs/037-streaming-replay.log",
+      "elapsedMs": 310,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "sdk-streaming",
+      "startedAt": "2026-12-16T18:37:33.070Z",
+      "status": "passed",
+      "log": "logs/038-sdk-streaming.log",
+      "elapsedMs": 5635,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "push",
+      "startedAt": "2026-12-16T18:37:38.707Z",
+      "status": "passed",
+      "log": "logs/039-push.log",
+      "elapsedMs": 22503,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "listing",
+      "startedAt": "2026-12-16T18:38:01.216Z",
+      "status": "passed",
+      "log": "logs/040-listing.log",
+      "elapsedMs": 22782,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "recovery",
+      "startedAt": "2026-12-16T18:38:24.000Z",
+      "status": "passed",
+      "log": "logs/041-recovery.log",
+      "elapsedMs": 22089,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cross-client",
+      "startedAt": "2026-12-16T18:38:46.091Z",
+      "status": "passed",
+      "log": "logs/042-cross-client.log",
+      "elapsedMs": 15333,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "native-retention",
+      "startedAt": "2026-12-16T18:39:01.426Z",
+      "status": "passed",
+      "log": "logs/043-native-retention.log",
+      "elapsedMs": 128865,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "final-model-state",
+      "startedAt": "2026-12-16T18:41:10.292Z",
+      "status": "passed",
+      "log": "logs/044-final-model-state.log",
+      "elapsedMs": 146,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-list-container",
+      "startedAt": "2026-12-16T18:41:10.445Z",
+      "status": "passed",
+      "log": "logs/045-cleanup-list-container.log",
+      "elapsedMs": 21,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-inspect-container",
+      "startedAt": "2026-12-16T18:41:10.467Z",
+      "status": "passed",
+      "log": "logs/046-cleanup-inspect-container.log",
+      "elapsedMs": 16,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-list-volume",
+      "startedAt": "2026-12-16T18:41:10.484Z",
+      "status": "passed",
+      "log": "logs/047-cleanup-list-volume.log",
+      "elapsedMs": 14,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-inspect-volume",
+      "startedAt": "2026-12-16T18:41:10.499Z",
+      "status": "passed",
+      "log": "logs/048-cleanup-inspect-volume.log",
+      "elapsedMs": 13,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-list-network",
+      "startedAt": "2026-12-16T18:41:10.513Z",
+      "status": "passed",
+      "log": "logs/049-cleanup-list-network.log",
+      "elapsedMs": 14,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-inspect-network",
+      "startedAt": "2026-12-16T18:41:10.527Z",
+      "status": "passed",
+      "log": "logs/050-cleanup-inspect-network.log",
+      "elapsedMs": 15,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup",
+      "startedAt": "2026-12-16T18:41:10.542Z",
+      "status": "passed",
+      "log": "logs/051-cleanup.log",
+      "elapsedMs": 957,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-list-container",
+      "startedAt": "2026-12-16T18:41:11.500Z",
+      "status": "passed",
+      "log": "logs/052-cleanup-list-container.log",
+      "elapsedMs": 18,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-list-volume",
+      "startedAt": "2026-12-16T18:41:11.518Z",
+      "status": "passed",
+      "log": "logs/053-cleanup-list-volume.log",
+      "elapsedMs": 17,
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "cleanup-list-network",
+      "startedAt": "2026-12-16T18:41:11.536Z",
+      "status": "passed",
+      "log": "logs/054-cleanup-list-network.log",
+      "elapsedMs": 16,
+      "exitCode": 0,
+      "signal": null
+    }
+  ],
+  "cleanup": {
+    "attempted": true,
+    "passed": true
+  },
+  "diskPreflight": {
+    "availableBytes": 153415557120,
+    "requiredBytes": 25769803776,
+    "filesystem": "/redacted-workspace/evidence/portable-lab-2026-12-16/qualified-cold-run"
+  },
+  "host": {
+    "node": "v24.18.0",
+    "os": "darwin",
+    "dockerOS": "linux",
+    "dockerArch": "aarch64",
+    "dockerMemory": 16745758720,
+    "cpus": 10
+  },
+  "runtimeProvenance": {
+    "commit": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b",
+    "runtimeSourceFiles": 46,
+    "sourceHashesMatch": true,
+    "workerAssets": [
+      {
+        "fileName": "fs-safe-darwin-arm64.node",
+        "sha256": "32d5922594725337c3db4d8f2035295f38b89aa866da6851e5f4f15e869dfca3"
+      },
+      {
+        "fileName": "fs-safe-darwin-x64.node",
+        "sha256": "031f00efc620c6e7e851024077bae0b72a469d1cac9547b14bfaa5d005323829"
+      }
+    ],
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "arm64"
+  },
+  "origin": "http://127.0.0.1:55005",
+  "pendingModelStreams": 0,
+  "finishedAt": "2026-12-16T18:41:11.552Z"
+}

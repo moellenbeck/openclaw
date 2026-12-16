@@ -1,0 +1,597 @@
+ Container a2a-portable-dae35f6dcee5-gateway-run-1326a765ea75 Creating 
+ Container a2a-portable-dae35f6dcee5-gateway-run-1326a765ea75 Created 
+Doctor: startup
+┌  OpenClaw doctor
+Doctor: archive preparation
+Doctor: retained runtimes
+Doctor: maintenance begin
+Doctor: Preserve original state
+Doctor: database preflight
+Doctor: schema admission
+Doctor: state database repair
+Doctor: database migrations
+Doctor: heartbeat migration backups
+Doctor: state schema
+Doctor: Agent deletion journal
+Doctor: UI protocol
+Doctor: Source install
+Doctor: CLI launcher
+Doctor: Plugin runtime links
+│
+◇  Startup optimization ────────────────────────────────────────────────╮
+│                                                                       │
+│  - NODE_COMPILE_CACHE is not set; repeated CLI runs can be slower on  │
+│    small hosts (Raspberry Pi/VM).                                     │
+│  - Optional cache for CLI commands only (not Gateway services):       │
+│    export NODE_COMPILE_CACHE=/var/tmp/openclaw-compile-cache          │
+│    mkdir -p /var/tmp/openclaw-compile-cache                           │
+│                                                                       │
+├───────────────────────────────────────────────────────────────────────╯
+Doctor: config flow
+Doctor: state write admission
+Doctor: stale update runs
+Doctor: state migrations import
+Doctor: state dir migrations
+Doctor: legacy config migration
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+Doctor: state schema
+Doctor: retired state repair
+Doctor: session entry state
+Doctor: plugin plan import
+Doctor: plugin plan
+Doctor: plugin convergence import
+Doctor: plugin convergence
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+Doctor: cron repair import
+Doctor: cron repair
+Doctor: cron policy scan
+Doctor: legacy state migrations
+[state-migrations] Auto-migrated legacy state:
+- Migrated plugins.bundledDiscovery → shared SQLite state
+│
+◇  Doctor changes ────────────────────────────────────────────╮
+│                                                             │
+│  - Migrated plugins.bundledDiscovery → shared SQLite state  │
+│                                                             │
+├─────────────────────────────────────────────────────────────╯
+Doctor: retired a2ui widgets
+Doctor: relative session store
+Doctor: automatic config repair
+Doctor: heartbeat retirement
+│
+◇  Doctor changes ───────────────────────────────────────────────────────╮
+│                                                                        │
+│  Migrated legacy config keys in the active openclaw.json:              │
+│  - Added skill-workshop to plugins.allow; Skill Workshop ran outside   │
+│    the allowlist while it was built in.                                │
+│  - Retired heartbeat configuration after ordinary automation data was  │
+│    verified.                                                           │
+│                                                                        │
+├────────────────────────────────────────────────────────────────────────╯
+Doctor: config snapshot
+Doctor: file
+Doctor: hash
+Doctor: parse
+Doctor: includes
+Doctor: env
+Doctor: validate
+Doctor: materialize
+Doctor: observe
+Doctor: plugin metadata completion
+│
+◇  Doctor warnings ────────────────────────────────────────────────────────╮
+│                                                                          │
+│  - GitHub link previews and the reader are now provided by the bundled   │
+│    "github" plugin. Your plugins.allow list excludes "github", so these  │
+│    features remain unavailable. To restore them, append "github" to the  │
+│    existing allowlist and enable it in Plugins. To keep them disabled    │
+│    without this notice, set plugins.entries.github.enabled=false.        │
+│    Doctor does not change either choice.                                 │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+Doctor: Config repairs
+Doctor: contributions
+Doctor: Write config migrations
+│
+◇  Doctor changes ────────────────────────────────────────────────╮
+│                                                                 │
+│  Recorded webhook listener decisions; removed pins will not be  │
+│  recreated.                                                     │
+│                                                                 │
+├─────────────────────────────────────────────────────────────────╯
+Updated config: /lab/state/openclaw.json
+  Backup: /lab/state.update-captures/doctor-1afdc32a-091e-4044-a957-3d09754602ec/payload/0
+Doctor: Agent database admission
+Doctor: core/doctor/agent-database-admission: check
+Doctor: Native helpers and child pipes
+Doctor: core/doctor/appcontainer-spawn: check
+Doctor: core/doctor/native-status: check
+Doctor: Auth profile migration
+│
+◇  Model catalog credentials ─────────────────────────────────────────────╮
+│                                                                         │
+│  Found 1 plaintext model credential. Run openclaw doctor --fix to copy  │
+│  and verify them in agent SQLite before plaintext catalog               │
+│  authentication is retired.                                             │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ───────────────────────────────────────────────────╮
+│                                                                    │
+│  Copied and verified 1 model credential in agent SQLite. Existing  │
+│  catalog values remain active until the runtime migration lands.   │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+Doctor: Auth profiles
+Doctor: Gmail Gog
+Doctor: core/doctor/gmail-gog: check
+Doctor: Gateway auth
+Doctor: Node hosting preconditions
+Doctor: core/doctor/node-hosting-preconditions: check
+Doctor: Plugin health inspection and repair
+Doctor: openai/daybreak-alias-retirement: check
+Doctor: skill-workshop/tool-policy: check
+Doctor: Legacy state
+Doctor: core/doctor/removed-workspaces-state: check
+Doctor: core/doctor/session-archive-read-cache: check
+Doctor: Chat history
+Doctor: Agent memory schema
+Doctor: Legacy plugin manifests
+Doctor: Configured plugin repair
+Doctor: Plugin registry
+│
+◇  Plugin registry ──────────────────────────────────────────╮
+│                                                            │
+│  Plugin registry rebuilt: 84/185 enabled plugins indexed.  │
+│                                                            │
+├────────────────────────────────────────────────────────────╯
+Doctor: Legacy plugin captures
+Doctor: Updater runtimes
+Doctor: Retained update database snapshots
+Doctor: core/doctor/update-snapshots: check
+Doctor: Stale runtime build
+Doctor: core/doctor/stale-runtime-build: check
+Doctor: Project clones
+Doctor: State integrity
+│
+◇  State integrity ───────────────────────────────────────────────────╮
+│                                                                     │
+│  - OAuth dir not present (/lab/state/credentials). Skipping create  │
+│    because no WhatsApp/pairing channel config is active.            │
+│                                                                     │
+├─────────────────────────────────────────────────────────────────────╯
+(node:7) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin matrix: createPluginStateSyncKeyedStore is deprecated; use createPluginStateKeyedStoreV2 and await its operations instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:7) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: PluginStateSyncKeyedStore.entries is deprecated; use await openKeyedStoreV2().entries() instead. Synchronous operations still commit before returning; legacy callbacks retain transaction-local ordering. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+│
+◇  Backups ───────────────────────────────────────────────────────────╮
+│                                                                     │
+│  No successful backup is recorded.                                  │
+│  Create one now with openclaw --profile a2a-lab backup create.      │
+│  Schedule versioned backups with openclaw --profile a2a-lab backup  │
+│  enable --repository <dir>.                                         │
+│                                                                     │
+├─────────────────────────────────────────────────────────────────────╯
+Doctor: Codex session routes
+Doctor: Telegram General-topic conversations
+Doctor: core/doctor/telegram-general-topic-conversations: check
+Doctor: Chat history headers
+Doctor: Chat history labels
+Doctor: Config audit
+Doctor: Legacy cron
+Doctor: Sandbox
+Doctor: Gateway services
+Doctor: Host desktop
+│
+◇  Gateway ──────────────────────────────────────────────────────────╮
+│                                                                    │
+│  service management skipped: non-default state dir or config path  │
+│                                                                    │
+├────────────────────────────────────────────────────────────────────╯
+│
+◇  Host desktop ────────────────────────────────────────────────────╮
+│                                                                   │
+│  disabled; enable the Desktop lab with desktop.host.enabled=true  │
+│                                                                   │
+├───────────────────────────────────────────────────────────────────╯
+Doctor: Default account routing
+Doctor: core/doctor/default-account-routing: check
+Doctor: Channel package-state capabilities
+Doctor: core/doctor/channel-package-state-capabilities: check
+Doctor: Startup channel maintenance
+Doctor: systemd linger
+Doctor: Skills
+│
+◇  Skills ─────────────────────────────────────────────────────────────────╮
+│                                                                          │
+│  31 allowed skills are not usable in this environment (missing           │
+│  binaries, env vars, or config).                                         │
+│  - 1password, blogwatcher, blucli, camsnap, coding-agent, eightctl,      │
+│    gemini, gh-issues, gifgrep, github, gog, goplaces, himalaya,          │
+│    mcporter, model-usage, nano-pdf, obsidian, openai-whisper,            │
+│    openai-whisper-api, openhue, oracle, ordercli, sag, sherpa-onnx-tts,  │
+│    songsee, sonoscli, spotify-player, summarize, tmux, trello, xurl      │
+│  Missing local binaries may exist on paired nodes; these skills remain   │
+│  enabled.                                                                │
+│  Inspect details: openclaw --profile a2a-lab skills check --agent <id>   │
+│  or openclaw --profile a2a-lab skills info <name> --agent <id>           │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Doctor changes ────────────────╮
+│                                 │
+│  - Disabled openai-whisper-api  │
+│  - Disabled sherpa-onnx-tts     │
+│                                 │
+├─────────────────────────────────╯
+Doctor: Model allowlist
+Doctor: Heartbeat cadence migration
+Doctor: Heartbeat scratch migration
+Doctor: TOOLS.md migration
+Doctor: Heartbeat task cron migration
+Doctor: Shell completion
+Doctor: Gateway health
+Doctor: Memory search
+│
+◇  Gateway ─────────────────────────────────────────────╮
+│                                                       │
+│  Gateway health will be checked after Doctor repair.  │
+│                                                       │
+├───────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Remember across conversations is effectively enabled for agent "main",  │
+│  but the Active Memory plugin is disabled. Add active-memory to          │
+│  plugins.allow, set plugins.entries.active-memory.enabled=true, or set   │
+│  memory.search.rememberAcrossConversations to false.                     │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  Memory search provider is set to "openai" but no API key was found.     │
+│  Without working primary or fallback embeddings, memory sync stops for   │
+│  explicitly configured providers or existing vector indexes; new and     │
+│  changed memory files are not indexed.                                   │
+│                                                                          │
+│                                                                          │
+│  Fix (pick one):                                                         │
+│  - Set OPENAI_API_KEY in your environment                                │
+│  - Configure credentials: openclaw --profile a2a-lab configure           │
+│    --section model                                                       │
+│  - For keyword-only recall without a key, set memory.search.provider to  │
+│    "none" for this agent (including any agent override), then run        │
+│    openclaw --profile a2a-lab memory index --force --agent main          │
+│                                                                          │
+│  Then rerun: openclaw --profile a2a-lab doctor                           │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+│
+◇  Memory search ──────────────────────────────╮
+│                                              │
+│  Dreaming: enabled (cadence 0 3 * * *).      │
+│  Last recorded dreaming run: none recorded.  │
+│  Next scheduled run: cron disabled.          │
+│                                              │
+├──────────────────────────────────────────────╯
+Doctor: Gateway daemon
+Doctor: Write config
+Updated config: /lab/state/openclaw.json
+  Backup: /lab/state.update-captures/doctor-1afdc32a-091e-4044-a957-3d09754602ec/payload/0
+Doctor: Final config validation
+Doctor: external config
+Doctor: maintenance ready
+Doctor: maintenance finish
+Doctor: after restart diagnostics
+Doctor: Node runtime
+Doctor: Runtime capabilities
+Doctor: Gateway config
+│
+◇  Runtime capabilities (Doctor process) ──────────────────────────────────╮
+│                                                                          │
+│  Runtime: node 24.22.1; flavor=jit; linux/arm64                          │
+│  Execution profile: dynamic-execution; dynamic code=runtime-default      │
+│  executableMemory: unknown. No generated-native-code probe was run;      │
+│  such a probe can terminate a hardened process. External children have   │
+│  their own policy; self-reexec workers use this image again.             │
+│  codeGenerationFromStrings: available. Ordinary runtime default; no      │
+│  disabling flag was observed.                                            │
+│  interpreter: available. Ordinary Node/Bun runtime includes an           │
+│  interpreter; embedding or sandbox restrictions may limit dynamic        │
+│  execution.                                                              │
+│  debugger: unknown. Use the runtime inspector to attach; no debugger     │
+│  port was opened by diagnostics.                                         │
+│  cpuProfiling: unknown. Local CPU profiling is independent of debugger   │
+│  breakpoints. Not yet requested in this process; use                     │
+│  diagnostics.cpuProfile.                                                 │
+│  heapSampling: unknown. Requires HeapProfiler sampling methods. Not yet  │
+│  requested in this process; use diagnostics.heapProfile.                 │
+│  heapSnapshot: unknown. Native snapshots and allocation sampling are     │
+│  separate capabilities. Not yet requested in this process; use           │
+│  diagnostics.heapSnapshot explicitly.                                    │
+│  Executable-memory policy: JIT may require executable memory; host       │
+│  signing and sandbox policy still apply.                                 │
+│  Packaged native binaries are a target inventory, not workload           │
+│  qualification. Verify the selected backend, libc, signature and native  │
+│  operations on this exact artifact. Installed plugins and external       │
+│  child runtimes require their own evidence.                              │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+Doctor: Database engines
+Doctor: Provider catalog projection
+Doctor: Runtime tool schemas
+[tools] tools.allow allowlist contains unknown entries (ask_user, secrets). These entries are shipped core tools but unavailable in the current runtime/provider/model/config.
+(node:7) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: createOpenClawCodingTools is deprecated; use await createOpenClawCodingToolsAsync() instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(node:7) [DEP_PLUGIN_SDK] DeprecationWarning: Plugin SDK: ensureAuthProfileStoreWithoutExternalProfiles is deprecated; use ensureAuthProfileStoreWithoutExternalProfilesAsync instead. The legacy contract remains supported during its deprecation period. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+│
+◇  Database engines ───────────────────────────────────────────────────────────────────╮
+│                                                                                      │
+│  Shared state: default=sqlite, override=inherit, effective=sqlite                    │
+│  (configured); observed=sqlite                                                       │
+│  Agent data: default=sqlite, override=inherit, effective=sqlite                      │
+│  (configured)                                                                        │
+│  Workboard: default=sqlite, override=inherit, effective=sqlite                       │
+│  (configured)                                                                        │
+│  Logbook: default=sqlite, override=inherit, effective=sqlite                         │
+│  (configured)                                                                        │
+│  Team Reports: default=sqlite, override=inherit, effective=sqlite                    │
+│  (configured)                                                                        │
+│  Database quarantine: default=sqlite, override=fixed local,                          │
+│  effective=sqlite (configured)                                                       │
+│  Managed update handoffs: default=sqlite, override=fixed local,                      │
+│  effective=sqlite (configured)                                                       │
+│  Package activation journal: default=sqlite, override=fixed local,                   │
+│  effective=sqlite (configured)                                                       │
+│  Shared state root: /lab/state/state/openclaw.sqlite (physical=sqlite)               │
+│  state (/lab/state/state/openclaw.sqlite); default=sqlite,                           │
+│  override=inherit, effective=sqlite; observed=sqlite; schema=42,                     │
+│  expected=42, pending=0; connectivity=local; namespace=not applicable;               │
+│  storeId=not applicable; database=local file; extensions=none;                       │
+│  admittedExtensions=unknown; degraded=unknown; custody=none,                         │
+│  lease=none; backup=unknown; legacy=none                                             │
+│  state (/lab/state/voice-calls/state/openclaw.sqlite); default=sqlite,               │
+│  override=inherit, effective=sqlite; observed=unknown (mismatch                      │
+│  unknown); schema=unknown, expected=42, pending=unknown;                             │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  agent (/lab/state/agents/main/agent/openclaw-agent.sqlite);                         │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;              │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  workboard (/lab/state/plugins/workboard/workboard.sqlite);                          │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;              │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  logbook (/lab/state/logbook/logbook.sqlite); default=sqlite,                        │
+│  override=inherit, effective=sqlite; observed=unknown (mismatch                      │
+│  unknown); schema=unknown, expected=unknown, pending=unknown;                        │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  team-reports (/lab/state/plugins/team-reports/team-reports.sqlite);                 │
+│  default=sqlite, override=inherit, effective=sqlite; observed=unknown                │
+│  (mismatch unknown); schema=unknown, expected=unknown, pending=unknown;              │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  quarantine (/lab/state/state/openclaw-quarantine.sqlite);                           │
+│  default=sqlite, override=fixed local (local by design),                             │
+│  effective=sqlite; observed=unknown (mismatch unknown); schema=unknown,              │
+│  expected=2, pending=unknown; connectivity=unknown; namespace=unknown;               │
+│  storeId=unknown; database=unknown; extensions=unknown;                              │
+│  admittedExtensions=unknown; degraded=unknown; custody=unverifiable,                 │
+│  lease=unverifiable; backup=unknown; legacy=none; Next: Store is not                 │
+│  present. Initialize it through its owning feature, then rerun openclaw              │
+│  doctor.                                                                             │
+│  managed-update (/tmp/openclaw-1000/managed-update-handoffs.sqlite);                 │
+│  default=sqlite, override=fixed local (local by design),                             │
+│  effective=sqlite; observed=unknown (mismatch unknown);                              │
+│  schema=unversioned, expected=not applicable, pending=unknown;                       │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  package-activation                                                                  │
+│  (/.openclaw.package-activation-f53b52ad6d21cceb72dfa78f.control/operation.sqlite);  │
+│  default=sqlite, override=fixed local (local by design),                             │
+│  effective=sqlite; observed=unknown (mismatch unknown);                              │
+│  schema=unversioned, expected=not applicable, pending=unknown;                       │
+│  connectivity=unknown; namespace=unknown; storeId=unknown;                           │
+│  database=unknown; extensions=unknown; admittedExtensions=unknown;                   │
+│  degraded=unknown; custody=unverifiable, lease=unverifiable;                         │
+│  backup=unknown; legacy=none; Next: Store is not present. Initialize it              │
+│  through its owning feature, then rerun openclaw doctor.                             │
+│  credentials (/lab/state/client/credentials.sqlite); default=sqlite,                 │
+│  override=fixed local (local by design), effective=sqlite;                           │
+│  observed=sqlite; schema=1, expected=1, pending=0; connectivity=local;               │
+│  namespace=not applicable; storeId=not applicable; database=local file;              │
+│  extensions=none; admittedExtensions=unknown; degraded=unknown;                      │
+│  custody=unverifiable, lease=unverifiable; backup=unknown; legacy=none               │
+│                                                                                      │
+├──────────────────────────────────────────────────────────────────────────────────────╯
+Doctor: Claude CLI
+Doctor: Command owner
+Doctor: Legacy plugin dependencies
+│
+◇  Command owner ──────────────────────────────────────────────────────────╮
+│                                                                          │
+│  No channel command owner is configured.                                 │
+│  A command owner is your trusted human operator account, allowed to      │
+│  update OpenClaw with /update, restart the Gateway, change               │
+│  configuration, and approve commands. Chat allowlists do not grant this  │
+│  authority.                                                              │
+│  Local Control UI/WebChat clients with operator.admin already have       │
+│  owner authority; no channel is required. Run openclaw --profile         │
+│  a2a-lab dashboard on the Gateway host and open its link in your         │
+│  browser (use openclaw --profile a2a-lab dashboard --json                │
+│  --browser-only on a headless host).                                     │
+│  If this browser needs administrator access, open Settings > Profile >   │
+│  Your access > Request admin, then run its displayed openclaw --profile  │
+│  a2a-lab devices approve <requestId> command on the Gateway host.        │
+│  For external channels, run openclaw --profile a2a-lab channels add and  │
+│  complete a channel's setup to choose your operator account, including   │
+│  servers and groups without DM pairing.                                  │
+│  For CLI channel pairing, run openclaw --profile a2a-lab pairing         │
+│  approve <channel> <code> --owner to set the first owner, only when no   │
+│  command owner is configured.                                            │
+│  Without --owner, approval grants DM access only. Control UI             │
+│  channel-sender approval has a separate owner checkbox.                  │
+│  For an existing channel sender, set commands.ownerAllowFrom to your     │
+│  channel user id, for example openclaw --profile a2a-lab config set      │
+│  commands.ownerAllowFrom '["telegram:123456789"]'                        │
+│  Restart the Gateway after changing commands.ownerAllowFrom if it is     │
+│  already running.                                                        │
+│                                                                          │
+├──────────────────────────────────────────────────────────────────────────╯
+Doctor: Stale plugin runtime symlinks
+Doctor: UI protocol freshness
+Doctor: Disk space
+Doctor: Session maintenance limits
+Doctor: core/doctor/session-maintenance-limits: check
+Doctor: SQLite database size
+Doctor: Workspace status
+Doctor: Channel ingress dead letters
+Doctor: Session snapshots
+Doctor: Codex bwrap sandbox
+Doctor: Security
+│
+◇  Security ──────────────────────────────────────────────────────────────╮
+│                                                                         │
+│  - tools: filesystem write tools are disabled, but exec is still        │
+│    available.                                                           │
+│    Runtime tools: exec; disabled filesystem tools: write, edit,         │
+│    apply_patch.                                                         │
+│    Effective exec host is "gateway" with sandbox.mode="off" and         │
+│    workspaceAccess="none".                                              │
+│    The exec shell can still write wherever that host or sandbox         │
+│    filesystem permits.                                                  │
+│    For read-only agents, also deny exec/process; otherwise use sandbox  │
+│    mode "all" with workspaceAccess "ro" or "none".                      │
+│  - agents.entries.main.tools: filesystem write tools are disabled, but  │
+│    exec is still available.                                             │
+│    Runtime tools: exec; disabled filesystem tools: write, edit,         │
+│    apply_patch.                                                         │
+│    Effective exec host is "gateway" with sandbox.mode="off" and         │
+│    workspaceAccess="none".                                              │
+│    The exec shell can still write wherever that host or sandbox         │
+│    filesystem permits.                                                  │
+│    For read-only agents, also deny exec/process; otherwise use sandbox  │
+│    mode "all" with workspaceAccess "ro" or "none".                      │
+│  - WARNING: openclaw.json contains plaintext secret-bearing config      │
+│    fields.                                                              │
+│    Migrate them to SecretRefs with openclaw --profile a2a-lab secrets   │
+│    configure or openclaw --profile a2a-lab secrets apply, then verify   │
+│    with openclaw --profile a2a-lab secrets audit --check.               │
+│    Paths: gateway.auth.token, models.providers.lab.apiKey               │
+│    Agents or workspace tools that can read config files may see these   │
+│    API keys/tokens.                                                     │
+│  - WARNING: Gateway bound to "lan" (0.0.0.0) (network-accessible).      │
+│    Use strong authentication credentials and keep them private.         │
+│    Safer remote access: keep bind loopback and use Tailscale Serve or   │
+│    an SSH tunnel.                                                       │
+│    Example tunnel: ssh -N -L 18789:127.0.0.1:18789 user@gateway-host    │
+│    Docs: https://docs.openclaw.ai/gateway/remote                        │
+│  - Run: openclaw --profile a2a-lab security audit --deep                │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+Doctor: Web fetch proxy
+Doctor: Bundle LSP environment
+Doctor: GitHub projects
+│
+◇  GitHub projects ───────────────────────────────────────────────────────╮
+│                                                                         │
+│  Set gateway.controlUi.github.token with gateway.controlUi.github.host  │
+│  matching gateway.github.host for private project access. Public        │
+│  github.com can also use GH_TOKEN/GITHUB_TOKEN; otherwise search is     │
+│  public-only.                                                           │
+│                                                                         │
+├─────────────────────────────────────────────────────────────────────────╯
+Doctor: Browser
+Doctor: OAuth TLS
+Doctor: Hooks model
+Doctor: Saved model output caps
+Doctor: Model references
+Doctor: ACP agent model
+Doctor: Local audio acceleration
+Doctor: Skill Workshop tool policy
+Doctor: Workspace alias
+Doctor: Bootstrap size
+Doctor: Memory provenance
+Doctor: WhatsApp responsiveness
+Doctor: Device pairing
+Doctor: Workspace suggestions
+│
+◇  Workspace ──────────────────────────────────────────────────────╮
+│                                                                  │
+│  - Tip: back up the agent workspace in a private git repo; keep  │
+│    ~/.openclaw out of git (credentials, sessions). Details:      │
+│    /concepts/agent-workspace#git-backup-recommended-private      │
+│                                                                  │
+├──────────────────────────────────────────────────────────────────╯
+│
+◇  Workspace ────────────────────────────────────────────────────────────────────────────╮
+│                                                                                        │
+│  Memory system not found in workspace.                                                 │
+│  Paste this into your agent:                                                           │
+│                                                                                        │
+│  Install the memory system by applying:                                                │
+│  https://github.com/openclaw/openclaw/commit/9ffea23f31ca1df5183b25668f8f814bee0fb34e  │
+│  https://github.com/openclaw/openclaw/commit/7d1fee70e76f2f634f1b41fca927ee663914183a  │
+│                                                                                        │
+├────────────────────────────────────────────────────────────────────────────────────────╯
+Fix now:
+- tools.allow does not include "skill_workshop".
+  Location: tools.allow
+  Next step: Add "skill_workshop" to tools.allow.
+  Docs: https://docs.openclaw.ai/tools/skill-workshop
+- tools.allow does not include "skill_workshop".
+  Location: tools.allow
+  Next step: Add "skill_workshop" to tools.allow.
+  Docs: https://docs.openclaw.ai/tools/skill-workshop
+Doctor: maintenance release
+│
+└  Doctor complete.
+

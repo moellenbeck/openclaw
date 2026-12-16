@@ -1,0 +1,142 @@
+{
+  "project": "a2a-portable-b79ab93db55e",
+  "fingerprint": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+  "containers": [
+    {
+      "id": "5436bba0f0368c4bc185ecfeccd175b89e7cb3ba34881a422ce47049afed3a50",
+      "image": "sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51",
+      "service": "gateway",
+      "readOnly": true,
+      "user": "node",
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "destination": "/lab"
+        }
+      ],
+      "tmpfs": {
+        "/home/node/.cache": "uid=1000,gid=1000",
+        "/tmp": ""
+      },
+      "environmentKeys": [
+        "NODE_OPTIONS",
+        "NODE_VERSION",
+        "OPENCLAW_CONFIG_PATH",
+        "OPENCLAW_GATEWAY_TOKEN",
+        "OPENCLAW_SKIP_CRON",
+        "OPENCLAW_STATE_DIR",
+        "PATH",
+        "YARN_VERSION"
+      ],
+      "networks": [
+        "a2a-portable-b79ab93db55e_lab"
+      ],
+      "ports": {}
+    },
+    {
+      "id": "b19436c74007d2598ff52c3bce3927ce6a927e9a47f04ba0d9d8259ee9d8a761",
+      "image": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+      "service": "ingress",
+      "readOnly": true,
+      "user": "node",
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [],
+      "tmpfs": {},
+      "environmentKeys": [
+        "NODE_VERSION",
+        "PATH",
+        "YARN_VERSION"
+      ],
+      "networks": [
+        "a2a-portable-b79ab93db55e_frontend",
+        "a2a-portable-b79ab93db55e_lab"
+      ],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "55005"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2a54de7a770674421e7fdfa0443c50f0a4043f567f4212de64fe7290c41c46b",
+      "image": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+      "service": "model",
+      "readOnly": true,
+      "user": "node",
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [],
+      "tmpfs": {
+        "/tmp": ""
+      },
+      "environmentKeys": [
+        "NODE_VERSION",
+        "PATH",
+        "YARN_VERSION"
+      ],
+      "networks": [
+        "a2a-portable-b79ab93db55e_lab"
+      ],
+      "ports": {}
+    },
+    {
+      "id": "e4eed21e8f4adef7700890d6821417f12cd5b0e394d2b075de684cce8aeb59d5",
+      "image": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+      "service": "remote",
+      "readOnly": true,
+      "user": "node",
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "mounts": [],
+      "tmpfs": {},
+      "environmentKeys": [
+        "A2A_RAW_FILES_LAB",
+        "NODE_VERSION",
+        "PATH",
+        "YARN_VERSION"
+      ],
+      "networks": [
+        "a2a-portable-b79ab93db55e_lab"
+      ],
+      "ports": {}
+    }
+  ],
+  "networks": [
+    {
+      "name": "a2a-portable-b79ab93db55e_lab",
+      "internal": true
+    },
+    {
+      "name": "a2a-portable-b79ab93db55e_frontend",
+      "internal": false
+    }
+  ],
+  "volume": {
+    "name": "a2a-portable-b79ab93db55e_state",
+    "createdAt": "2026-12-16T18:35:36Z",
+    "fresh": true
+  },
+  "passed": true
+}

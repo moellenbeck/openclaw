@@ -1,0 +1,6 @@
+{"stage":"accepted","taskId":"088a8204-12f9-40f8-9a77-7df6e3dde40f","messageId":"8aa18a76-f71c-424f-a0c3-54eab6874003"}
+{"stage":"first-question","taskId":"088a8204-12f9-40f8-9a77-7df6e3dde40f","questionId":"ask_d6573ffe4dff0aa96a39e6e8f5ccd226"}
+{"stage":"second-question","taskId":"088a8204-12f9-40f8-9a77-7df6e3dde40f","questionId":"ask_2204d4e52b441e2f768c36dff4a07496"}
+ Container a2a-portable-b79ab93db55e-gateway-1 Restarting 
+ Container a2a-portable-b79ab93db55e-gateway-1 Started 
+{"nativeAskUser":true,"queuedBehindActiveRun":false,"multiQuestionAnswers":true,"sameTaskContinuation":true,"peerIsolation":true,"invalidAnswerPreservesQuestion":true,"previousAnswerReplay":true,"persistedAnswerReplay":true,"modelCalls":3}

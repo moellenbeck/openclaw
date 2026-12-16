@@ -1,0 +1,32 @@
+{
+  "taskId": "55939856-db48-4edc-a851-e8c290597dd3",
+  "message": {
+    "messageId": "9e6fd5aa-6e72-4a4e-9b36-32c267f79c3e",
+    "role": "ROLE_USER",
+    "parts": [
+      {
+        "text": "A2A_OUTBOUND_E2E A2A_CRASH_E2E REMOTE_SUCCESS"
+      }
+    ]
+  },
+  "before": {
+    "model": {
+      "calls": 45,
+      "pending": [],
+      "lastAuthToolNames": [],
+      "fileImageInputs": 4
+    },
+    "remote": {
+      "sends": 8,
+      "gets": 11,
+      "uniqueMessages": 8,
+      "continuations": 1,
+      "tasks": 7,
+      "fileGets": 0,
+      "fileRedirects": 0,
+      "hostedBytes": 131072,
+      "rawFileSends": 1,
+      "urlFileSends": 0
+    }
+  }
+}

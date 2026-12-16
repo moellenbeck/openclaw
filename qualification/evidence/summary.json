@@ -1,0 +1,51 @@
+{
+  "qualifiedAt": "2026-12-16T18:41:11.552Z",
+  "runtimeCommit": "a6ae45b4c865bc8b43c1814a3a7bd98ebeb7fe4b",
+  "testedHarnessCommit": "407c26fdd9466f5034902e7c28f9fb5e311bc835",
+  "imageInputFingerprint": "2584d0d05e74198d06d9ee231dfa425e8746463599eaab87b520fad1a33b3365",
+  "imageIds": {
+    "gateway": "sha256:ad8922f77d28c6c618e8c9af0708ae54b738f2222d7d03debe9cc2ddc94e1d51",
+    "fixtures": "sha256:1942de24f8d54487b5975225d676afff43a85027faf96826e86fe2edf528184b",
+    "sdk-client": "sha256:cab2e084bbc2886eb55e58bd863e666508c3be977e6fe4e8005e230dd4dbe005",
+    "python-client": "sha256:185ca94eb85b2781d51e644a5edb1fbed225a04b62b0ac094af8b6f43512e9a1"
+  },
+  "coldRunPassed": true,
+  "stagesPassed": 54,
+  "freshCheckout": true,
+  "freshVolume": true,
+  "pendingModelStreams": 0,
+  "cleanupVerified": true,
+  "lifecycleControls": [
+    {
+      "mode": "signal",
+      "code": 130,
+      "signal": null,
+      "status": "interrupted",
+      "cleanupVerified": true,
+      "report": "cleanup-signal/report.json"
+    },
+    {
+      "mode": "gateway-failure",
+      "code": 1,
+      "signal": null,
+      "status": "failed",
+      "cleanupVerified": true,
+      "report": "cleanup-gateway-failure/report.json"
+    }
+  ],
+  "scopeGuardPassed": true,
+  "syntax": {
+    "javascriptFiles": 38,
+    "localImportsChecked": 33,
+    "pythonParsed": true,
+    "passed": true
+  },
+  "host": {
+    "node": "v24.18.0",
+    "os": "darwin",
+    "dockerOS": "linux",
+    "dockerArch": "aarch64",
+    "dockerMemory": 16745758720,
+    "cpus": 10
+  }
+}

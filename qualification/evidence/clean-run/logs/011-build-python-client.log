@@ -1,0 +1,117 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.42kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#2 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 213B done
+#4 DONE 0.0s
+
+#5 [python-client 1/5] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#5 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 4.70kB done
+#6 DONE 0.0s
+
+#7 [python-client 2/5] WORKDIR /client
+#7 CACHED
+
+#8 [python-client 3/5] COPY python-requirements.lock /client/requirements.lock
+#8 DONE 0.0s
+
+#9 [python-client 4/5] RUN pip install --no-cache-dir --require-hashes --report /client/install-report.json -r /client/requirements.lock
+#9 1.387 Collecting a2a-sdk==1.4.1 (from -r /client/requirements.lock (line 1))
+#9 1.482   Downloading a2a_sdk-1.4.1-py3-none-any.whl (312 kB)
+#9 1.529 Collecting annotated-types==0.8.0 (from -r /client/requirements.lock (line 2))
+#9 1.539   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 1.555 Collecting anyio==4.16.0 (from -r /client/requirements.lock (line 3))
+#9 1.565   Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 1.585 Collecting certifi==2026.11.20 (from -r /client/requirements.lock (line 4))
+#9 1.597   Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 1.666 Collecting cffi==2.1.1 (from -r /client/requirements.lock (line 5))
+#9 1.678   Downloading cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (222 kB)
+#9 1.745 Collecting charset-normalizer==3.5.3 (from -r /client/requirements.lock (line 6))
+#9 1.763   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (238 kB)
+#9 1.850 Collecting cryptography==51.0.1 (from -r /client/requirements.lock (line 7))
+#9 1.862   Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_aarch64.whl (4.9 MB)
+#9 2.026      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 29.4 MB/s  0:00:00
+#9 2.046 Collecting google-api-core==2.46.2 (from -r /client/requirements.lock (line 8))
+#9 2.058   Downloading google_api_core-2.46.2-py3-none-any.whl (235 kB)
+#9 2.085 Collecting google-auth==2.63.7 (from -r /client/requirements.lock (line 9))
+#9 2.099   Downloading google_auth-2.63.7-py3-none-any.whl (283 kB)
+#9 2.125 Collecting googleapis-common-protos==1.76.0 (from -r /client/requirements.lock (line 10))
+#9 2.138   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#9 2.159 Collecting h11==0.16.0 (from -r /client/requirements.lock (line 11))
+#9 2.170   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 2.183 Collecting httpcore==1.0.9 (from -r /client/requirements.lock (line 12))
+#9 2.196   Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 2.211 Collecting httpx==0.29.0 (from -r /client/requirements.lock (line 13))
+#9 2.226   Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+#9 2.240 Collecting idna==3.22 (from -r /client/requirements.lock (line 14))
+#9 2.252   Downloading idna-3.22-py3-none-any.whl (70 kB)
+#9 2.358 Collecting json-rpc==1.15.3 (from -r /client/requirements.lock (line 15))
+#9 2.392   Downloading json_rpc-1.15.3-py2.py3-none-any.whl (50 kB)
+#9 2.408 Collecting opentelemetry-api==1.46.1 (from -r /client/requirements.lock (line 16))
+#9 2.419   Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#9 2.433 Collecting packaging==26.4 (from -r /client/requirements.lock (line 17))
+#9 2.445   Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#9 2.462 Collecting proto-plus==1.29.0 (from -r /client/requirements.lock (line 18))
+#9 2.473   Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+#9 2.543 Collecting protobuf==7.37.0 (from -r /client/requirements.lock (line 19))
+#9 2.552   Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_aarch64.whl (359 kB)
+#9 2.581 Collecting pyasn1==0.6.5 (from -r /client/requirements.lock (line 20))
+#9 2.592   Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#9 2.608 Collecting pyasn1_modules==0.4.2 (from -r /client/requirements.lock (line 21))
+#9 2.619   Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+#9 2.637 Collecting pycparser==3.12 (from -r /client/requirements.lock (line 22))
+#9 2.648   Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#9 2.696 Collecting pydantic==2.14.4 (from -r /client/requirements.lock (line 23))
+#9 2.708   Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#9 3.045 Collecting pydantic_core==2.50.5 (from -r /client/requirements.lock (line 24))
+#9 3.057   Downloading pydantic_core-2.50.5-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#9 3.122      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 32.5 MB/s  0:00:00
+#9 3.140 Collecting requests==2.34.2 (from -r /client/requirements.lock (line 25))
+#9 3.151   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#9 3.164 Collecting typing-inspection==0.4.5 (from -r /client/requirements.lock (line 26))
+#9 3.173   Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#9 3.189 Collecting typing_extensions==4.16.0 (from -r /client/requirements.lock (line 27))
+#9 3.202   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 3.216 Collecting urllib3==2.8.1 (from -r /client/requirements.lock (line 28))
+#9 3.252   Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#9 3.504 Installing collected packages: urllib3, typing_extensions, pycparser, pyasn1, protobuf, packaging, json-rpc, idna, h11, charset-normalizer, certifi, annotated-types, typing-inspection, requests, pydantic_core, pyasn1_modules, proto-plus, opentelemetry-api, httpcore, googleapis-common-protos, cffi, anyio, pydantic, httpx, cryptography, google-auth, google-api-core, a2a-sdk
+#9 5.247 
+#9 5.249 Successfully installed a2a-sdk-1.4.1 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 cryptography-51.0.1 google-api-core-2.46.2 google-auth-2.63.7 googleapis-common-protos-1.76.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 json-rpc-1.15.3 opentelemetry-api-1.46.1 packaging-26.4 proto-plus-1.29.0 protobuf-7.37.0 pyasn1-0.6.5 pyasn1_modules-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic_core-2.50.5 requests-2.34.2 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.1
+#9 5.249 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 5.249 
+#9 5.249 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#9 5.249 [notice] To update, run: pip install --upgrade pip
+#9 DONE 5.5s
+
+#10 [python-client 5/5] COPY scripts /client/scripts
+#10 DONE 0.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 1.6s done
+#11 exporting manifest sha256:7ec55a2f84ba8ff2c2b4a352ce6546b6644a153e49fe82fd508e6ed26c662ae8 done
+#11 exporting config sha256:e020d47fc03f8e46f270eab528f40a88ad597a93790e67947a38811afb8396d7 0.0s done
+#11 exporting attestation manifest sha256:e2706df3f92877be73c0fcdb142285b0d2ba579c716efc712822677593b3ec25 done
+#11 exporting manifest list sha256:185ca94eb85b2781d51e644a5edb1fbed225a04b62b0ac094af8b6f43512e9a1 done
+#11 naming to docker.io/library/a2a-portable-python-client:2584d0d05e74198d06d9 done
+#11 unpacking to docker.io/library/a2a-portable-python-client:2584d0d05e74198d06d9
+#11 unpacking to docker.io/library/a2a-portable-python-client:2584d0d05e74198d06d9 0.6s done
+#11 DONE 2.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/y045fblmmnw2lh54d5aabh0mi

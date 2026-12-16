@@ -1,0 +1,15 @@
+{
+  "mode": "gateway-failure",
+  "project": "a2a-portable-d85419312c50",
+  "stage": "ready-disabled",
+  "containerIds": [
+    "cfc9b95d6669",
+    "f810c38a6345",
+    "ca6e40d7a292",
+    "88901e436e7e"
+  ],
+  "volumes": [
+    "a2a-portable-d85419312c50_state"
+  ],
+  "injectedAt": "2026-12-16T18:41:06.834Z"
+}

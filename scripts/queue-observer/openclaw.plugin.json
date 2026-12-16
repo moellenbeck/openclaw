@@ -1,0 +1,6 @@
+{
+  "id": "a2a-lab-queue-observer",
+  "name": "A2A lab queue observer",
+  "activation": { "onStartup": true },
+  "configSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+}

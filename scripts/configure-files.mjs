@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import { outputFile } from './file-fixtures.mjs';
+const path = '/lab/state/openclaw.json';
+const config = JSON.parse(fs.readFileSync(path, 'utf8'));
+config.models.providers.lab.models[0].input = ['text', 'image'];
+config.channels.a2a.advertisedUrl = 'http://ingress:8080';
+config.tools.allow = [...new Set([...(config.tools.allow ?? []), 'read'])];
+config.tools.deny = [...new Set([...(config.tools.deny ?? []).filter(tool => tool !== 'group:fs'), 'write', 'edit', 'apply_patch'])];
+config.tools.fs = { ...config.tools.fs, workspaceOnly: true };
+fs.writeFileSync('/lab/workspace/a2a-output.bin', outputFile, { mode: 0o600 });
+fs.writeFileSync(path, JSON.stringify(config, null, 2), { mode: 0o600 });

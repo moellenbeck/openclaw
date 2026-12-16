@@ -1,0 +1,11 @@
+file:///lab-scripts/wait-ready.mjs:5
+if (recoverCrashLoop && (process.env.OPENCLAW_CONFIG_PATH !== '/lab/state/openclaw.json' || process.env.OPENCLAW_GATEWAY_TOKEN !== 'a2a-lab-synthetic-gateway-token')) throw new Error('Crash-loop recovery is restricted to the isolated lab');
+                                                                                                                                                                             ^
+
+Error: Crash-loop recovery is restricted to the isolated lab
+    at file:///lab-scripts/wait-ready.mjs:5:174
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.1

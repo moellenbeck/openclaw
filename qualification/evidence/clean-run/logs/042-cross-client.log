@@ -1,0 +1,21 @@
+ Container a2a-portable-b79ab93db55e-sdk-client-run-8c00015a16a5 Creating 
+ Container a2a-portable-b79ab93db55e-sdk-client-run-8c00015a16a5 Created 
+{"client":"@a2a-js/sdk@1.3.0","contextId":"interop-c6ce4e90-17b8-4b9e-9921-7f503b21ae34","jsTaskId":"b2897184-fb26-4751-88ba-8a2fe1a1e3c6","jsMessageId":"e6d47518-a216-4145-9679-b22e60526f58","baselineCalls":47}
+ Container a2a-portable-b79ab93db55e-python-client-run-1082f67ec587 Creating 
+ Container a2a-portable-b79ab93db55e-python-client-run-1082f67ec587 Created 
+{"client":"@a2a-js/sdk@1.3.0","contextId":"interop-c6ce4e90-17b8-4b9e-9921-7f503b21ae34","jsTaskId":"b2897184-fb26-4751-88ba-8a2fe1a1e3c6","jsMessageId":"e6d47518-a216-4145-9679-b22e60526f58","baselineCalls":47,"pythonTaskId":"22e087ec-fed6-4a47-b37f-936f1b554af7","pythonMessageId":"73c008ed-e3b3-47f0-95c5-a6f9b568e843","pythonClient":"a2a-sdk==1.4.1","crossClientReplay":true,"pythonReconnect":true}
+ Container a2a-portable-b79ab93db55e-sdk-client-run-370cac62181d Creating 
+ Container a2a-portable-b79ab93db55e-sdk-client-run-370cac62181d Created 
+{"client":"@a2a-js/sdk@1.3.0","phase":"finish","sameTasks":true,"pagination":true,"exactCutoff":true,"peerIsolation":true,"errors":true,"modelCallsDelta":2}
+ Container a2a-portable-b79ab93db55e-python-client-run-af48456e6360 Creating 
+ Container a2a-portable-b79ab93db55e-python-client-run-af48456e6360 Created 
+{"client":"a2a-sdk==1.4.1","sameTasks":true,"pagination":true,"exactNanosecondCutoff":true,"peerIsolation":true,"errors":true,"modelCallsDelta":2}
+ Container a2a-portable-b79ab93db55e-gateway-1 Restarting 
+ Container a2a-portable-b79ab93db55e-gateway-1 Started 
+ Container a2a-portable-b79ab93db55e-sdk-client-run-e18efe385fa9 Creating 
+ Container a2a-portable-b79ab93db55e-sdk-client-run-e18efe385fa9 Created 
+{"client":"@a2a-js/sdk@1.3.0","phase":"verify","sameTasks":true,"pagination":true,"exactCutoff":true,"peerIsolation":true,"errors":true,"modelCallsDelta":2}
+ Container a2a-portable-b79ab93db55e-python-client-run-a3742e7af2a0 Creating 
+ Container a2a-portable-b79ab93db55e-python-client-run-a3742e7af2a0 Created 
+{"client":"a2a-sdk==1.4.1","sameTasks":true,"pagination":true,"exactNanosecondCutoff":true,"peerIsolation":true,"errors":true,"modelCallsDelta":2}
+{"crossLanguageInteroperability":true,"restart":true,"newModelCalls":2}
