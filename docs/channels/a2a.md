@@ -219,18 +219,20 @@ task failed. This does not change error reporting on human-facing channels.
 
 `ListTasks` returns only tasks owned by the authenticated peer, including active
 and retained terminal tasks. Optional filters are `contextId`, `status` (an A2A
-`TASK_STATE_*` value), and `statusTimestampAfter` (RFC 3339, inclusive).
+`TASK_STATE_*` value), and `statusTimestampAfter` (RFC 3339, inclusive, preserving
+fractional-second precision).
 Results are ordered by most recent status timestamp, then task ID.
 
 `pageSize` defaults to 50 and accepts 1–100. Pass `nextPageToken` back as
 `pageToken` with the same peer and filters. The response includes `tasks`,
 `nextPageToken`, `pageSize`, and `totalSize` before pagination. A page may contain
-fewer tasks to stay below the HTTP response limit. A status change can move a task
+fewer tasks to stay below the HTTP response limit, including the JSON-RPC ID and
+cursor. Invalid filters identify the affected field and expectation. A status change can move a task
 between pages; restart enumeration when reconciling a changing task set.
 
 Artifacts are omitted by default; set `includeArtifacts: true` to include retained
 results. `historyLength` limits each history to its most recent messages; zero
-returns no history. This plugin currently does not retain full conversation
+omits the history property. This plugin currently does not retain full conversation
 history in A2A tasks. Transient streaming previews are not listed. Existing task
 retention limits apply, and terminal results remain listable after restart.
 

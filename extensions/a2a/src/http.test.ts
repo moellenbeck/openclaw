@@ -1175,7 +1175,10 @@ it("stores peer-owned push configuration and delivers authenticated task snapsho
         { result: {} },
       );
       await expectReply(
-        harness.post(rpc("DeleteTaskPushNotificationConfig", { taskId, id: "notice" }), "beta-secret"),
+        harness.post(
+          rpc("DeleteTaskPushNotificationConfig", { taskId, id: "notice" }),
+          "beta-secret",
+        ),
         rpcError(-32001),
       );
       await expectReply(
@@ -1262,19 +1265,20 @@ it("lists only peer-owned tasks with filters, bounded history, artifacts, and sc
   const first = await harness.post(rpc("ListTasks", { contextId: "listed", pageSize: 1 }));
   const { result: page } = (await first.json()) as {
     result: {
-      tasks: { id: string; artifacts: unknown[] }[];
+      tasks: { id: string; artifacts?: unknown[] }[];
       nextPageToken: string;
       pageSize: number;
       totalSize: number;
     };
   };
-  expect(page).toMatchObject({ tasks: [{ id: ids[1], artifacts: [] }], pageSize: 1, totalSize: 2 });
+  expect(page).toMatchObject({ tasks: [{ id: ids[1] }], pageSize: 1, totalSize: 2 });
+  expect(page.tasks[0]).not.toHaveProperty("artifacts");
   expect(page.nextPageToken).not.toBe("");
   await expectReply(
     harness.post(
       rpc("ListTasks", { contextId: "listed", pageSize: 1, pageToken: page.nextPageToken }),
     ),
-    { result: { tasks: [{ id: ids[0], artifacts: [] }], nextPageToken: "", totalSize: 2 } },
+    { result: { tasks: [{ id: ids[0] }], nextPageToken: "", totalSize: 2 } },
   );
   await expectReply(
     harness.post(
@@ -1328,3 +1332,123 @@ it("lists only peer-owned tasks with filters, bounded history, artifacts, and sc
     await expectReply(harness.post(rpc("ListTasks", params)), rpcError(-32602));
   }
 });
+
+it("lists large retained results using the full RPC budget and preserves overflow fallback", async () => {
+  const harness = await startHttpHarness({ onDispatch: async () => {} });
+  const first = await harness.taskStore.create("budget", "alpha", "big");
+  await harness.taskStore.complete(first.id, "x".repeat(960 * 1024));
+  first.status.timestamp = "2026-01-02T00:00:00.000Z";
+  const second = await harness.taskStore.create("budget", "alpha", "small");
+  await harness.taskStore.complete(second.id, "y".repeat(60 * 1024));
+  second.status.timestamp = "2026-01-01T00:00:00.000Z";
+  const params = { contextId: "budget", includeArtifacts: true };
+  await expectReply(harness.post(taskRequest(first.id)), { result: { id: first.id } });
+  await expectReply(harness.post(rpc("ListTasks", params)), {
+    result: { tasks: [{ id: first.id }, { id: second.id }], nextPageToken: "" },
+  });
+  const response = await harness.post(rpc("ListTasks", params, "i".repeat(8192)));
+  const page = (await response.json()) as { result: { tasks: unknown[]; nextPageToken: string } };
+  expect(page.result.tasks).toHaveLength(1);
+  expect(page.result.nextPageToken).not.toBe("");
+  expect(Buffer.byteLength(await response.text())).toBeLessThanOrEqual(1024 * 1024);
+  await expectReply(
+    harness.post(rpc("ListTasks", { ...params, pageToken: page.result.nextPageToken })),
+    {
+      result: { tasks: [{ id: second.id }], nextPageToken: "" },
+    },
+  );
+  await expectReply(
+    harness.post([
+      rpc("ListTasks", { ...params, pageSize: 1 }, "a"),
+      rpc("ListTasks", { ...params, pageSize: 1 }, "b"),
+    ]),
+    [
+      rpcFailure("a", -32000, expect.stringContaining("response")),
+      rpcFailure("b", -32000, expect.stringContaining("response")),
+    ],
+  );
+  first.artifacts = [{ artifactId: "oversized", parts: [{ text: "x".repeat(1024 * 1024) }] }];
+  await expectReply(
+    harness.post(rpc("ListTasks", params)),
+    rpcFailure("bad", -32000, "A2A response exceeds the 1 MiB limit"),
+  );
+});
+
+it("preserves sub-millisecond cutoffs and binds cursors to their exact instant", async () => {
+  const harness = await startHttpHarness({ onDispatch: async () => {} });
+  const older = await harness.taskStore.create("precision", "alpha", "older");
+  const newer = await harness.taskStore.create("precision", "alpha", "newer");
+  older.status.timestamp = "2026-01-02T10:00:00.000Z";
+  newer.status.timestamp = "2026-01-02T10:00:00.001Z";
+  for (const cutoff of [
+    "2026-01-02T10:00:00.000001Z",
+    "2026-01-02T11:00:00.000001+01:00",
+    "2026-01-02T10:00:00.000000000001Z",
+  ]) {
+    await expectReply(
+      harness.post(rpc("ListTasks", { contextId: "precision", statusTimestampAfter: cutoff })),
+      {
+        result: { tasks: [{ id: newer.id }], totalSize: 1 },
+      },
+    );
+  }
+  const params = {
+    contextId: "precision",
+    pageSize: 1,
+    statusTimestampAfter: "2026-01-02T10:00:00.000Z",
+  };
+  const first = await harness.post(rpc("ListTasks", params));
+  const { result } = (await first.json()) as { result: { nextPageToken: string } };
+  await expectReply(
+    harness.post(
+      rpc("ListTasks", {
+        ...params,
+        pageToken: result.nextPageToken,
+        statusTimestampAfter: "2026-01-02T11:00:00.000000+01:00",
+      }),
+    ),
+    {
+      result: { tasks: [{ id: older.id }], totalSize: 2 },
+    },
+  );
+  await expectReply(
+    harness.post(
+      rpc("ListTasks", {
+        ...params,
+        pageToken: result.nextPageToken,
+        statusTimestampAfter: "2026-01-02T10:00:00.000001Z",
+      }),
+    ),
+    rpcError(-32602),
+  );
+});
+
+it("omits unrequested history without changing the retained history", async () => {
+  const harness = await startHttpHarness({ onDispatch: async () => {} });
+  const task = await harness.taskStore.create("history", "alpha", "history");
+  task.history = [{ messageId: "message", role: "ROLE_USER", parts: [{ text: "retained" }] }];
+  const response = await harness.post(rpc("ListTasks", { historyLength: 0 }));
+  const { result } = (await response.json()) as { result: { tasks: unknown[] } };
+  expect(result.tasks).toHaveLength(1);
+  expect(result.tasks[0]).not.toHaveProperty("history");
+  expect(result.tasks[0]).not.toHaveProperty("artifacts");
+  await expectReply(harness.post(taskRequest(task.id)), { result: { history: task.history } });
+});
+
+it.each([
+  [{ includeArtifacts: "private-value" }, "includeArtifacts", "boolean"],
+  [{ pageSize: 101 }, "pageSize", "100"],
+  [{ historyLength: -1 }, "historyLength", "0"],
+  [{ statusTimestampAfter: "private-value" }, "statusTimestampAfter", "datetime"],
+] as const)(
+  "identifies invalid ListTasks parameters without echoing their values: %j",
+  async (params, field, expected) => {
+    const harness = await startHttpHarness();
+    const response = await harness.post(rpc("ListTasks", params));
+    const body = (await response.json()) as { error: { code: number; message: string } };
+    expect(body.error.code).toBe(-32602);
+    expect(body.error.message).toContain(field);
+    expect(body.error.message).toContain(expected);
+    expect(body.error.message).not.toContain("private-value");
+  },
+);
