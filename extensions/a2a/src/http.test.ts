@@ -180,7 +180,7 @@ async function startHttpHarness(options?: {
     return {
       status: response.statusCode,
       json: async (): Promise<unknown> => JSON.parse(response.body ?? ""),
-      text: async () => response.body ?? "",
+      text: async () => Buffer.from(response.body ?? "").toString("utf8"),
     };
   };
 
