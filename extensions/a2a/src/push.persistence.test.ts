@@ -58,6 +58,13 @@ it("retries failed delivery, restores unacknowledged snapshots, and retains ackn
         );
         expect(attempts).toEqual(["TASK_STATE_WORKING", "TASK_STATE_WORKING"]);
         await first.stop();
+        const now = Date.now();
+        const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+        expect(first.get(task.id, "notice", "alpha")).toEqual(config);
+        expect(first.list(task.id, "alpha", 10).configs).toEqual([config]);
+        expect((await durable.entries())[0]).not.toHaveProperty("expiresAt");
+        const [stored] = await durable.entries();
+        await durable.register(stored!.key, stored!.value, { ttlMs: 60 * 60 * 1000 });
         const resumed = new A2aPushNotifications(
           openA2aPushStore(runtime, "default"),
           tasks,
@@ -66,14 +73,24 @@ it("retries failed delivery, restores unacknowledged snapshots, and retains ackn
         );
         services.push(resumed);
         await resumed.restore();
+        expect((await durable.entries())[0]).not.toHaveProperty("expiresAt");
         expect(resumed.get(task.id, "notice", "alpha")).toEqual(config);
         expect(() => resumed.get(task.id, "notice", "beta")).toThrow("Task not found");
+        clock.mockReturnValue(now + 25 * 60 * 60 * 1000);
+        expect(resumed.get(task.id, "notice", "alpha")).toEqual(config);
+        expect(resumed.list(task.id, "alpha", 10).configs).toEqual([config]);
+        await resumed.stop();
+        const longRunning = new A2aPushNotifications(durable, tasks, account, warnings);
+        services.push(longRunning);
+        await longRunning.restore();
+        expect(longRunning.get(task.id, "notice", "alpha")).toEqual(config);
+        clock.mockReturnValue(now);
         await new Promise((resolve) => setTimeout(resolve, 100));
         expect(attempts).toHaveLength(2);
         failures = 100;
         await tasks.complete(task.id, "done");
         await vi.waitFor(() => expect(attempts).toHaveLength(3));
-        await resumed.stop();
+        await longRunning.stop();
         failures = 0;
         const restoredTasks = new A2aTaskStore(
           openTerminalStore(runtime, "default"),
@@ -91,12 +108,22 @@ it("retries failed delivery, restores unacknowledged snapshots, and retains ackn
         await vi.waitFor(() => expect(attempts).toHaveLength(4));
         expect(attempts.at(-1)).toBe("TASK_STATE_COMPLETED");
         await recovered.delete(task.id, "notice", "alpha");
+        await expect(recovered.delete(task.id, "notice", "alpha")).resolves.toEqual({});
+        await expect(recovered.delete(task.id, "notice", "beta")).rejects.toThrow("Task not found");
+        expect(await durable.entries()).toEqual([]);
+        await recovered.create({ ...config, id: "retained" }, "alpha");
+        clock.mockReturnValue(now + 50 * 60 * 60 * 1000);
+        await recovered.stop();
+        const expired = new A2aPushNotifications(durable, restoredTasks, account, warnings);
+        services.push(expired);
+        await expired.restore();
         expect(await durable.entries()).toEqual([]);
         expect(warnings).not.toHaveBeenCalled();
       },
     );
   } finally {
     await Promise.all(services.map((service) => service.stop()));
+    vi.restoreAllMocks();
     await state.cleanup();
   }
 });

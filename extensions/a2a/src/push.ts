@@ -16,7 +16,6 @@ import type { ResolvedA2aChannelAccount } from "./types.js";
 type StoredPush = {
   config: A2aPushConfig;
   ownerPeer: string;
-  expiresAt: number;
   delivered?: string;
 };
 export type A2aPushStore = Pick<
@@ -38,7 +37,6 @@ export function openA2aPushStore(runtime: PluginRuntime, accountId: string): A2a
     namespace: `a2a-push-${accountId}`,
     maxEntries: 500,
     overflowPolicy: "reject-new",
-    defaultTtlMs: 24 * 60 * 60 * 1000,
   });
 }
 
@@ -48,7 +46,7 @@ export class A2aPushNotifications {
   #active = 0;
   #stopped = false;
   #mutations: Promise<unknown> = Promise.resolve();
-  #expiryTimer?: ReturnType<typeof setInterval>;
+  #cleanupTimer?: ReturnType<typeof setInterval>;
 
   constructor(
     private readonly durable: A2aPushStore,
@@ -85,18 +83,19 @@ export class A2aPushNotifications {
       if (key !== keyOf(value.config)) {
         throw new Error("Invalid persisted A2A push configuration key");
       }
-      if (value.expiresAt <= Date.now() || !this.tasks.get(value.config.taskId, value.ownerPeer)) {
+      if (!this.tasks.get(value.config.taskId, value.ownerPeer)) {
         await this.durable.delete(key);
         continue;
       }
+      await this.durable.register(key, value);
       this.#attach(value);
     }
-    this.#expiryTimer = setInterval(() => {
+    this.#cleanupTimer = setInterval(() => {
       void this.#exclusive(() => this.#prune()).catch(() =>
-        this.warn("A2A push expiry cleanup failed"),
+        this.warn("A2A push task cleanup failed"),
       );
     }, 60_000);
-    this.#expiryTimer.unref();
+    this.#cleanupTimer.unref();
   }
 
   #attach(value: StoredPush) {
@@ -138,7 +137,6 @@ export class A2aPushNotifications {
       const value: StoredPush = {
         config: structuredClone(config),
         ownerPeer: peer,
-        expiresAt: Date.now() + 24 * 60 * 60 * 1000,
       };
       await this.durable.register(keyOf(config), value);
       this.#attach(value);
@@ -157,7 +155,7 @@ export class A2aPushNotifications {
   get(taskId: string, id: string, peer: string) {
     this.#requireTask(taskId, peer);
     const entry = this.#entries.get(keyOf({ taskId, id }));
-    if (!entry || entry.value.ownerPeer !== peer || entry.value.expiresAt <= Date.now()) {
+    if (!entry || entry.value.ownerPeer !== peer) {
       throw new A2aProtocolError(-32001, "Push configuration not found");
     }
     return structuredClone(entry.value.config);
@@ -168,12 +166,7 @@ export class A2aPushNotifications {
     const scope = JSON.stringify([peer, taskId]);
     const after = readA2aPageToken(pageToken, scope);
     const configs = [...this.#entries.values()]
-      .filter(
-        (entry) =>
-          entry.value.ownerPeer === peer &&
-          entry.value.config.taskId === taskId &&
-          entry.value.expiresAt > Date.now(),
-      )
+      .filter((entry) => entry.value.ownerPeer === peer && entry.value.config.taskId === taskId)
       .map((entry) => entry.value.config)
       .toSorted((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
       .filter((config) => after === undefined || config.id > after);
@@ -186,8 +179,14 @@ export class A2aPushNotifications {
 
   delete(taskId: string, id: string, peer: string) {
     return this.#exclusive(async () => {
-      this.get(taskId, id, peer);
-      await this.#remove(this.#entries.get(keyOf({ taskId, id }))!);
+      this.#requireTask(taskId, peer);
+      const entry = this.#entries.get(keyOf({ taskId, id }));
+      if (entry) {
+        if (entry.value.ownerPeer !== peer) {
+          throw new A2aProtocolError(-32001, "Push configuration not found");
+        }
+        await this.#remove(entry);
+      }
       return {};
     });
   }
@@ -203,17 +202,14 @@ export class A2aPushNotifications {
 
   async #prune() {
     for (const entry of this.#entries.values()) {
-      if (
-        entry.value.expiresAt <= Date.now() ||
-        !this.tasks.get(entry.value.config.taskId, entry.value.ownerPeer)
-      ) {
+      if (!this.tasks.get(entry.value.config.taskId, entry.value.ownerPeer)) {
         await this.#remove(entry);
       }
     }
   }
 
   #schedule(entry: Entry) {
-    if (this.#stopped || entry.controller.signal.aborted || entry.value.expiresAt <= Date.now()) {
+    if (this.#stopped || entry.controller.signal.aborted) {
       return;
     }
     const task = this.tasks.get(entry.value.config.taskId, entry.value.ownerPeer);
@@ -270,7 +266,7 @@ export class A2aPushNotifications {
     }
     for (let attempt = 0; attempt < 5; attempt++) {
       signal.throwIfAborted();
-      if (entry.value.expiresAt <= Date.now() || fingerprint !== entry.requested) {
+      if (fingerprint !== entry.requested) {
         return;
       }
       try {
@@ -305,9 +301,7 @@ export class A2aPushNotifications {
         }
         signal.throwIfAborted();
         const value = { ...entry.value, delivered: fingerprint };
-        await this.durable.register(keyOf(config), value, {
-          ttlMs: Math.max(1, value.expiresAt - Date.now()),
-        });
+        await this.durable.register(keyOf(config), value);
         entry.value = value;
         return;
       } catch (error) {
@@ -322,7 +316,7 @@ export class A2aPushNotifications {
 
   async stop() {
     this.#stopped = true;
-    clearInterval(this.#expiryTimer);
+    clearInterval(this.#cleanupTimer);
     await this.#mutations;
     for (const entry of this.#entries.values()) {
       entry.controller.abort();

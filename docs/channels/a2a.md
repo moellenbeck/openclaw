@@ -257,12 +257,15 @@ endpoints. Private destinations require the exact origin already configured in
 that peer's URL. Redirects are rejected, and each delivery rechecks the address.
 
 Configurations and successful-delivery fingerprints use native SQLite plugin
-state. Each configuration expires 24 hours after creation; an account accepts
+state. Configurations remain available while their task is retained, including
+when active work lasts longer than 24 hours. They are removed after the task is
+purged or the owning peer deletes them. An account accepts
 500 configurations, at most four per task. Four deliveries can run concurrently.
 Each changed snapshot gets at most five attempts with a ten-second request limit
 and 1, 2, 4, and 8-second retry delays. Delivery failure is logged without callback
 credentials or message content and does not change the task result. Delete stops
-pending retries and waits for an in-flight request to stop.
+pending retries and waits for an in-flight request to stop. Repeated deletion
+succeeds while the caller still owns the retained task.
 
 After restart, undelivered current snapshots are retried. A crash between remote
 acceptance and local acknowledgement can produce duplicates; recipients should

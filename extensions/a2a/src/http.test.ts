@@ -1171,6 +1171,14 @@ it("stores peer-owned push configuration and delivers authenticated task snapsho
         { result: {} },
       );
       await expectReply(
+        harness.post(rpc("DeleteTaskPushNotificationConfig", { taskId, id: "notice" })),
+        { result: {} },
+      );
+      await expectReply(
+        harness.post(rpc("DeleteTaskPushNotificationConfig", { taskId, id: "notice" }), "beta-secret"),
+        rpcError(-32001),
+      );
+      await expectReply(
         harness.post(rpc("GetTaskPushNotificationConfig", { taskId, id: "notice" })),
         rpcError(-32001),
       );
