@@ -1,9 +1,9 @@
 import type { OpenClawConfig } from "openclaw/plugin-sdk/config-contracts";
 import { expect, it, vi } from "vitest";
-import { A2aPeerAuthorizationError, captureA2aPeerAuthorization } from "./peer-authorization.js";
+import { authenticateA2aPeer } from "./peer-authorization.js";
 
 it.each(["peer removed", "account removed", "disabled", "rotated", "stopped", "unavailable"])(
-  "retires the captured peer credential after %s",
+  "refuses new requests after %s",
   (change) => {
     let config: OpenClawConfig = {
       channels: { a2a: { peers: { alpha: { token: "original-token" } } } },
@@ -16,15 +16,13 @@ it.each(["peer removed", "account removed", "disabled", "rotated", "stopped", "u
       }
       return config;
     };
-    const authorization = captureA2aPeerAuthorization({
+    const peerName = authenticateA2aPeer({
       authorization: "Bearer original-token",
       accountId: "default",
       readConfig,
       signal: controller.signal,
     });
-    expect(authorization?.peerName).toBe("alpha");
-    expect(authorization?.isCurrent()).toBe(true);
-    expect(authorization!.assertCurrent).not.toThrow();
+    expect(peerName).toBe("alpha");
     if (change === "peer removed") {
       config = { channels: { a2a: { peers: {} } } };
     } else if (change === "account removed") {
@@ -38,10 +36,8 @@ it.each(["peer removed", "account removed", "disabled", "rotated", "stopped", "u
     } else {
       available = false;
     }
-    expect(authorization?.isCurrent()).toBe(false);
-    expect(authorization!.assertCurrent).toThrow(A2aPeerAuthorizationError);
     expect(
-      captureA2aPeerAuthorization({
+      authenticateA2aPeer({
         authorization: "Bearer original-token",
         accountId: "default",
         readConfig,
@@ -56,7 +52,7 @@ it("does not lend the default account credential to another account", () => {
     channels: { a2a: { peers: { alpha: { token: "original-token" } } } },
   }));
   expect(
-    captureA2aPeerAuthorization({
+    authenticateA2aPeer({
       authorization: "Bearer original-token",
       accountId: "other",
       readConfig,

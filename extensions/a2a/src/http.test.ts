@@ -205,7 +205,7 @@ async function workingTask(harness: Awaited<ReturnType<typeof startHttpHarness>>
 }
 
 it.each(["request body", "durable admission", "blocking result", "batch result"] as const)(
-  "rechecks peer authorization after awaiting %s",
+  "applies token rotation at request admission (rotation during %s)",
   async (phase) => {
     const waitsForResult = phase === "blocking result" || phase === "batch result";
     const entered = createDeferred<void>();
@@ -238,7 +238,7 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
     if (completed) {
       await harness.taskStore.complete(completed.id, "prior private artifact");
     }
-    const request = sendRequest({ messageId: "revoked-during-await" });
+    const request = sendRequest({ messageId: "rotated-during-await" });
     const body = JSON.stringify(completed ? [taskRequest(completed.id), request] : request);
     await withServer(
       (req, res) => {
@@ -285,10 +285,16 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
           }
           release.resolve();
           const response = await received;
-          expect(response.status).toBe(401);
-          expect(response.text).not.toContain("private final answer");
-          expect(response.text).not.toContain("prior private artifact");
-          expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
+          expect(response.status).toBe(phase === "request body" ? 401 : 200);
+          if (phase === "request body") {
+            expect(response.text).not.toContain("private final answer");
+          } else {
+            expect(response.text).toContain("private final answer");
+          }
+          if (completed) {
+            expect(response.text).toContain("prior private artifact");
+          }
+          expect(harness.onDispatch).toHaveBeenCalledTimes(phase === "request body" ? 0 : 1);
           if (phase === "request body") {
             expect(originalTaskId).toBeUndefined();
           } else {
@@ -297,12 +303,21 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
               taskResult({
                 id: originalTaskId,
                 status: {
-                  state:
-                    phase === "durable admission" ? "TASK_STATE_REJECTED" : "TASK_STATE_COMPLETED",
+                  state: "TASK_STATE_COMPLETED",
                 },
               }),
             );
-            expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
+            expect(harness.onDispatch).toHaveBeenCalledTimes(1);
+            await expectReply(
+              harness.post(taskRequest(originalTaskId!), "alpha-secret"),
+              {
+                error: expect.any(String),
+              },
+              401,
+            );
+            await expectReply(harness.post(taskRequest(originalTaskId!), "beta-secret"), {
+              error: { code: -32001 },
+            });
             if (completed) {
               await expectReply(harness.post(taskRequest(completed.id), "replacement-secret"), {
                 result: {

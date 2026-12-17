@@ -10,6 +10,10 @@ Enable `channels.a2a`, set your public `advertisedUrl`, and configure a separate
 bearer token for each trusted peer under `channels.a2a.peers`. Add a peer's URL
 and outbound token when OpenClaw should initiate messages to it.
 
+Each request authenticates when its work starts. Rotating a peer token changes
+access for new requests; it does not discard an admitted task or its response.
+Channel shutdown and native run cancellation retain their normal lifecycle behavior.
+
 Agent Card discovery is public. Limit `channels.a2a.exposeAgents` if only selected
 agents should be advertised.
 

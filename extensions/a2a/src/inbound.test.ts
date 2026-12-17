@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveA2aChannelAccount } from "./accounts.js";
 import { a2aChannelPlugin } from "./channel.js";
 import { dispatchA2aInbound } from "./inbound.js";
-import { A2aPeerAuthorizationError, captureA2aPeerAuthorization } from "./peer-authorization.js";
+import { authenticateA2aPeer } from "./peer-authorization.js";
 import { A2aTaskStore } from "./task-store.js";
 import {
   createPendingStoreFixture,
@@ -79,7 +79,7 @@ async function createA2aInboundFixture(peerName = "hermes") {
     messageId: "incoming-message",
     peerName,
     text: "hello from an external agent",
-    assertAuthority: () => {},
+    abortSignal: new AbortController().signal,
   };
   return {
     store,
@@ -98,16 +98,23 @@ beforeEach(async () => {
 });
 
 describe("A2A channel inbound dispatch", () => {
-  it.each(["ingress", "envelope"] as const)(
-    "refuses native dispatch when its credential is revoked during %s preparation",
-    async (phase) => {
+  it.each([
+    { phase: "ingress", stopped: false },
+    { phase: "envelope", stopped: false },
+    { phase: "ingress", stopped: true },
+    { phase: "envelope", stopped: true },
+  ] as const)(
+    "retains admitted identity through $phase preparation unless the channel stops (stopped: $stopped)",
+    async ({ phase, stopped }) => {
       let config = { channels: { a2a: { peers: { hermes: { token: "before" } } } } };
-      const authority = captureA2aPeerAuthorization({
+      const controller = new AbortController();
+      const peerName = authenticateA2aPeer({
         authorization: "Bearer before",
         accountId: "default",
         readConfig: () => config,
-        signal: new AbortController().signal,
+        signal: controller.signal,
       })!;
+      expect(peerName).toBe("hermes");
       let enter!: () => void;
       let resume!: () => void;
       const entered = new Promise<void>((resolve) => {
@@ -135,13 +142,26 @@ describe("A2A channel inbound dispatch", () => {
           return value;
         });
       }
-      const pending = fixture.run({ assertAuthority: authority.assertCurrent });
+      const pending = fixture.run({ peerName, abortSignal: controller.signal });
       try {
         await entered;
         config = { channels: { a2a: { peers: { hermes: { token: "replacement" } } } } };
+        if (stopped) {
+          controller.abort();
+        }
         resume();
-        await expect(pending).rejects.toBeInstanceOf(A2aPeerAuthorizationError);
-        expect(fixture.dispatch).not.toHaveBeenCalled();
+        if (stopped) {
+          await expect(pending).rejects.toMatchObject({ name: "AbortError" });
+          expect(fixture.dispatch).not.toHaveBeenCalled();
+        } else {
+          await expect(pending).resolves.toBeUndefined();
+          expect(fixture.dispatch).toHaveBeenCalledOnce();
+          // Native dispatch retains the same lifecycle guard after preparation.
+          const { assertAuthority } = fixture.dispatch.mock.calls[0]![0];
+          expect(assertAuthority).not.toThrow();
+          controller.abort();
+          expect(assertAuthority).toThrow();
+        }
       } finally {
         resume();
         await pending.catch(() => {});

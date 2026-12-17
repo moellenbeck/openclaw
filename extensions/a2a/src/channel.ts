@@ -36,11 +36,7 @@ import { DEFAULT_ACCOUNT_ID } from "./accounts.js";
 import { A2A_CHANNEL_ID, a2aChannelSetupPlugin } from "./channel-base.js";
 import { dispatchA2aInbound } from "./inbound.js";
 import { sendA2aChannelText } from "./outbound.js";
-import {
-  captureA2aPeerAuthorization,
-  A2aPeerAuthorizationError,
-  type A2aPeerAuthorization,
-} from "./peer-authorization.js";
+import { authenticateA2aPeer } from "./peer-authorization.js";
 import {
   A2aProtocolError,
   A2aRpcRequestSchema,
@@ -320,9 +316,8 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
 
           async function processRpcRequest(
             input: unknown,
-            authorization: A2aPeerAuthorization,
+            peerName: string,
           ): Promise<A2aRpcResponse | undefined> {
-            const { peerName } = authorization;
             const parsed = A2aRpcRequestSchema.safeParse(input);
             const candidateId = isRecord(input) ? input.id : undefined;
             const id =
@@ -343,9 +338,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
 
             let result: unknown;
             try {
-              if (!authorization.isCurrent()) {
-                throw new A2aProtocolError(-32000, "Peer authorization is no longer current");
-              }
               const method = resolveA2aRpcMethod(request.method);
               if (method === undefined) {
                 throw new A2aProtocolError(-32601, `Method not found: ${request.method}`);
@@ -401,17 +393,9 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                   messageId,
                 );
                 const started = await store.start(task.id);
-                if (started && !authorization.isCurrent()) {
-                  // Durable admission can outlive its credential. Keep the original identity
-                  // rejected rather than executing it or making its replay new work.
-                  await store.reject(task.id, "Peer authorization changed before dispatch");
-                } else if (started && !ctx.abortSignal.aborted) {
+                if (started && !ctx.abortSignal.aborted) {
                   // Reserve detached work before the HTTP request releases its admission root.
                   void runDetachedWebhookWork(async () => {
-                    if (!authorization.isCurrent()) {
-                      await store.reject(task.id, "Peer authorization changed before dispatch");
-                      return;
-                    }
                     await dispatchA2aInbound({
                       account,
                       config,
@@ -422,14 +406,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                       messageId,
                       peerName,
                       text,
-                      assertAuthority: authorization.assertCurrent,
+                      abortSignal: ctx.abortSignal,
                     });
                   })
-                    .catch((error: unknown) =>
-                      error instanceof A2aPeerAuthorizationError
-                        ? store.reject(task.id, error.message)
-                        : store.fail(task.id, error),
-                    )
+                    .catch((error: unknown) => store.fail(task.id, error))
                     .catch((error: unknown) => {
                       ctx.log?.error(`A2A task persistence failed: ${String(error)}`);
                     });
@@ -483,13 +463,14 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
               return true;
             }
 
-            const authorization = captureA2aPeerAuthorization({
+            const authentication = {
               authorization: request.headers.authorization,
               accountId: account.accountId,
               readConfig: () => runtime.config.current(),
               signal: ctx.abortSignal,
-            });
-            if (!authorization) {
+            };
+            // Reject unauthenticated uploads before spending the body-read budget.
+            if (!authenticateA2aPeer(authentication)) {
               writeJsonResponse(response, 401, {
                 error: "Unauthorized; configure channels.a2a.peers with a matching Bearer token",
               });
@@ -531,7 +512,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
               return true;
             }
 
-            if (!authorization.isCurrent()) {
+            // This is the work admission boundary. Rotation before it denies the
+            // request; later rotation governs new requests, not this operation.
+            const peerName = authenticateA2aPeer(authentication);
+            if (!peerName) {
               writeJsonResponse(response, 401, {
                 error: "Peer authorization is no longer current",
               });
@@ -556,7 +540,7 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 return true;
               }
               if (payload.length > MAX_BATCH_REQUESTS) {
-                const error = isRateLimited(authorization.peerName)
+                const error = isRateLimited(peerName)
                   ? createRpcError(null, -32000, "Peer is rate limited")
                   : createRpcError(
                       null,
@@ -567,18 +551,11 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 return true;
               }
               const responses = (
-                await Promise.all(payload.map((entry) => processRpcRequest(entry, authorization)))
+                await Promise.all(payload.map((entry) => processRpcRequest(entry, peerName)))
               ).filter((entry): entry is A2aRpcResponse => entry !== undefined);
               result = responses.length > 0 ? responses : undefined;
             } else {
-              result = await processRpcRequest(payload, authorization);
-            }
-            // Blocking waits and sibling batch requests can span credential publication.
-            if (!authorization.isCurrent()) {
-              writeJsonResponse(response, 401, {
-                error: "Peer authorization is no longer current",
-              });
-              return true;
+              result = await processRpcRequest(payload, peerName);
             }
             if (result) {
               writeRpcResponse(response, result);

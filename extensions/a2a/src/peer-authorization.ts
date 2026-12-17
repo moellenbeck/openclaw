@@ -4,19 +4,6 @@ import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
 import { DEFAULT_ACCOUNT_ID } from "./accounts.js";
 
 type RuntimeConfig = ReturnType<PluginRuntime["config"]["current"]>;
-export type A2aPeerAuthorization = Readonly<{
-  peerName: string;
-  isCurrent: () => boolean;
-  assertCurrent: () => void;
-}>;
-
-export class A2aPeerAuthorizationError extends Error {
-  constructor() {
-    super("A2A peer authorization is no longer current");
-    this.name = "A2aPeerAuthorizationError";
-  }
-}
-
 function readPeerToken(config: RuntimeConfig, peerName: string): string | undefined {
   const channel = config.channels?.a2a;
   if (
@@ -29,13 +16,13 @@ function readPeerToken(config: RuntimeConfig, peerName: string): string | undefi
   return channel.peers?.[peerName]?.token;
 }
 
-/** Bind a peer credential to its account owner; later effects read only published runtime facts. */
-export function captureA2aPeerAuthorization(params: {
+/** Authenticate a new request; admitted work retains only the peer identity. */
+export function authenticateA2aPeer(params: {
   authorization: string | undefined;
   accountId: string;
   readConfig: () => RuntimeConfig;
   signal: AbortSignal;
-}): A2aPeerAuthorization | undefined {
+}): string | undefined {
   const { accountId, readConfig, signal } = params;
   // A2A publishes one default account. Another owner must never borrow its credentials.
   if (accountId !== DEFAULT_ACCOUNT_ID || signal.aborted) {
@@ -60,30 +47,7 @@ export function captureA2aPeerAuthorization(params: {
     ) {
       continue;
     }
-    const isCurrent = () => {
-      if (signal.aborted) {
-        return false;
-      }
-      try {
-        const current = readPeerToken(readConfig(), peerName);
-        return (
-          current !== undefined &&
-          timingSafeEqual(digest, createHash("sha256").update(current).digest())
-        );
-      } catch {
-        // A retired or unavailable config owner cannot authorize work or disclosure.
-        return false;
-      }
-    };
-    return {
-      peerName,
-      isCurrent,
-      assertCurrent: () => {
-        if (!isCurrent()) {
-          throw new A2aPeerAuthorizationError();
-        }
-      },
-    };
+    return peerName;
   }
   return undefined;
 }

@@ -18,9 +18,9 @@ export async function dispatchA2aInbound(params: {
   messageId: string;
   peerName: string;
   text: string;
-  assertAuthority: () => void;
+  abortSignal: AbortSignal;
 }): Promise<void> {
-  params.assertAuthority();
+  params.abortSignal.throwIfAborted();
   const reportPersistenceError = (error: unknown) => {
     logError(`A2A task persistence failed: ${String(error)}`);
   };
@@ -59,7 +59,7 @@ export async function dispatchA2aInbound(params: {
     dmPolicy: "allowlist",
     allowFrom: Object.keys(params.account.config.peers ?? {}),
   });
-  params.assertAuthority();
+  params.abortSignal.throwIfAborted();
   if (ingress.ingress.admission !== "dispatch") {
     await params.store.reject(params.taskId, "A2A peer was blocked by channel ingress policy");
     return;
@@ -71,7 +71,7 @@ export async function dispatchA2aInbound(params: {
     cfg: params.config,
     route,
   });
-  params.assertAuthority();
+  params.abortSignal.throwIfAborted();
   const body = buildEnvelope({
     channel: "A2A",
     from: params.peerName,
@@ -136,7 +136,8 @@ export async function dispatchA2aInbound(params: {
     channel: "a2a",
     accountId: params.account.accountId,
     route: { agentId: route.agentId, dmScope: route.dmScope, sessionKey: route.sessionKey },
-    assertAuthority: params.assertAuthority,
+    // Retain the channel lifetime independently of the admitted peer credential.
+    assertAuthority: () => params.abortSignal.throwIfAborted(),
     ctxPayload,
     delivery: {
       deliver: async (payload, info) => {
