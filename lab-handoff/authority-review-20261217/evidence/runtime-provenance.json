@@ -1,0 +1,71 @@
+{
+  "sourceCommit": "ff374cfdd1d915c0a99197972b968334998d9235",
+  "runtimeTrackedSourceClean": true,
+  "candidateImage": "a2a-authority-fix:ff374cfdd1d9",
+  "toolchainBaseImage": "sha256:fac8694e977d3fc412eb5a9d3e2f8bd07f1b258354e241a0f1ca01aa1960deab",
+  "proofRunnerSha256": "0aa048b2321d83875f8ea3d62237e269f38d34870620682fdb38b288efebf7d4",
+  "containers": [
+    {
+      "name": "a2a-authority-fix-20261217-build",
+      "id": "c023bd08d2801aa5411652d8c4a5c805613a9a1a353287eb3d7ce9534253e2d5",
+      "image": "sha256:fac8694e977d3fc412eb5a9d3e2f8bd07f1b258354e241a0f1ca01aa1960deab",
+      "user": "node",
+      "networkMode": "bridge",
+      "networks": [],
+      "mounts": [],
+      "ports": {},
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "memory": 8589934592,
+      "nanoCpus": 3000000000,
+      "label": "20261217"
+    },
+    {
+      "name": "a2a-authority-fix-20261217-test",
+      "id": "92e11cc125ace9182e074b73c05df1159632e16e41a1c57edb475a2ba14aa72b",
+      "image": "sha256:fac8694e977d3fc412eb5a9d3e2f8bd07f1b258354e241a0f1ca01aa1960deab",
+      "user": "node",
+      "networkMode": "none",
+      "networks": [
+        "none"
+      ],
+      "mounts": [],
+      "ports": {},
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "memory": 6442450944,
+      "nanoCpus": 2000000000,
+      "label": "20261217"
+    },
+    {
+      "name": "a2a-authority-fix-20261217-gateway",
+      "id": "b7d31eb9f0b24f781068e7a2a4f4fbc191d14f0b4c28824a2674e2e93c1388cf",
+      "image": "sha256:f3199cd984727e78675d08651fd1382524179dbfdb7b5ed7f130b87d4e02c73d",
+      "user": "node",
+      "networkMode": "none",
+      "networks": [
+        "none"
+      ],
+      "mounts": [],
+      "ports": {},
+      "capDrop": [
+        "ALL"
+      ],
+      "securityOpt": [
+        "no-new-privileges:true"
+      ],
+      "memory": 4294967296,
+      "nanoCpus": 2000000000,
+      "label": "20261217"
+    }
+  ],
+  "note": "Public native asset preparation used bridge on own build container; bridge disconnected before any builds/Gateway runs. Test and fresh candidate containers explicitly use network none. Git metadata added to candidate overlay only, permitting full tracked-source validation; runtime source bytes unchanged."
+}

@@ -1,0 +1,245 @@
+$ node --import ./scripts/tsx.mjs scripts/build-all.mts
+[build-all] native-protocol
+[build-all] native-protocol done in 168ms
+[build-all] runtime:scripts:check
+[build-all] runtime:scripts:check done in 5.31s
+[build-all] plugins:assets:build
+[clawrouter] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/clawrouter
+[deep-research] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/deep-research
+[knowledge] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/knowledge
+[mcp-relay] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/mcp-relay
+[memory-core] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/memory-core
+[nostr] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr
+[openclaw-id-access] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/openclaw-id-access
+[whatsapp] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp
+[workboard] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/workboard
+[x] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/x
+[build-all] plugins:assets:build done in 15.2s
+[build-all] tsdown-ai (cache restored)
+[tsdown-build] invocation 1/1 finished in 1.4s
+[build-all] tsdown-ai done in 5.87s
+[build-all] tsdown-packages (cache restored)
+[tsdown-build] invocation 1/1 finished in 2.0s
+[build-all] tsdown-packages done in 5.24s
+[build-all] tsdown
+[tsdown-build] invocation 1/2 finished in 1.6s
+[tsdown-cache] tsdown-runtime-agent-core: reused
+[tsdown-cache] tsdown-runtime-gateway-protocol: reused
+[tsdown-cache] tsdown-runtime-gateway-client: reused
+[tsdown-cache] tsdown-runtime-net-policy: reused
+[tsdown-cache] tsdown-runtime-media-generation-core: reused
+[tsdown-cache] tsdown-runtime-media-understanding-common: reused
+[tsdown-cache] tsdown-runtime-markdown-core: reused
+[tsdown-cache] tsdown-runtime-normalization-core: reused
+[tsdown-cache] tsdown-runtime-retry: reused
+[tsdown-cache] tsdown-runtime-worker-runtime: reused
+[tsdown-cache] tsdown-runtime-sdk: reused
+[tsdown-cache] tsdown-runtime-media-core: reused
+[tsdown-cache] tsdown-runtime-acp-core: reused
+[tsdown-cache] tsdown-runtime-terminal-core: reused
+[tsdown-cache] tsdown-runtime-llm-core: reused
+[tsdown-cache] tsdown-runtime-model-catalog-core: reused
+[tsdown-build] still running pid=3079; no output for 127s
+node_modules/.pnpm/playwright-core@1.64.1_patch_hash=eedf680682a6840d82c6ad530a60875857aa8c0372785acf8e8e5df9c2e3ac16/node_modules/playwright-core/lib/coreBundle.js (68254:28) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+       [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/playwright-core@1.64.1_patch_hash=eedf680682a6840d82c6ad530a60875857aa8c0372785acf8e8e5df9c2e3ac16/node_modules/playwright-core/lib/coreBundle.js:68254:29 [38;5;246m][0m
+       [38;5;246m│[0m
+ [38;5;246m68254 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mp[0m[38;5;249mr[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m      │[0m                             ──┬─  
+ [38;5;240m      │[0m                               ╰─── Use of direct `eval` here.
+ [38;5;240m      │[0m 
+ [38;5;240m      │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m───────╯[0m
+
+node_modules/.pnpm/playwright-core@1.64.1_patch_hash=eedf680682a6840d82c6ad530a60875857aa8c0372785acf8e8e5df9c2e3ac16/node_modules/playwright-core/lib/coreBundle.js (68261:28) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+       [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/playwright-core@1.64.1_patch_hash=eedf680682a6840d82c6ad530a60875857aa8c0372785acf8e8e5df9c2e3ac16/node_modules/playwright-core/lib/coreBundle.js:68261:29 [38;5;246m][0m
+       [38;5;246m│[0m
+ [38;5;246m68261 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mv[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mp[0m[38;5;249mr[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m      │[0m                             ──┬─  
+ [38;5;240m      │[0m                               ╰─── Use of direct `eval` here.
+ [38;5;240m      │[0m 
+ [38;5;240m      │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m───────╯[0m
+
+extensions/browser/src/browser/page-function-runtime.ts (13:31) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m extensions/browser/src/browser/page-function-runtime.ts:13:32 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m13 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mk[0m[38;5;249mn[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m"[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m;[0m[38;5;249m\[0m[38;5;249mn[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mn[0m[38;5;249mS[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m   │[0m                                ──┬─  
+ [38;5;240m   │[0m                                  ╰─── Use of direct `eval` here.
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m────╯[0m
+
+node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js (2400:30) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js:2400:31 [38;5;246m][0m
+      [38;5;246m│[0m
+ [38;5;246m2400 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mA[0m[38;5;249mS[0m[38;5;249mM[0m[38;5;249m_[0m[38;5;249mC[0m[38;5;249mO[0m[38;5;249mN[0m[38;5;249mS[0m[38;5;249mT[0m[38;5;249mS[0m[38;5;249m[[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249mf[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m     │[0m                               ──┬─  
+ [38;5;240m     │[0m                                 ╰─── Use of direct `eval` here.
+ [38;5;240m     │[0m 
+ [38;5;240m     │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m──────╯[0m
+
+node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js (2423:32) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js:2423:33 [38;5;246m][0m
+      [38;5;246m│[0m
+ [38;5;246m2423 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249md[0m[38;5;249mu[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mE[0m[38;5;249mx[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249ms[0m[38;5;249m[[0m[38;5;249mn[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249mf[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m     │[0m                                 ──┬─  
+ [38;5;240m     │[0m                                   ╰─── Use of direct `eval` here.
+ [38;5;240m     │[0m 
+ [38;5;240m     │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m──────╯[0m
+
+node_modules/.pnpm/@acemir+cssom@0.9.32/node_modules/@acemir/cssom/lib/errorUtils.js (31:8) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/@acemir+cssom@0.9.32/node_modules/@acemir/cssom/lib/errorUtils.js:31:9 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m31 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0meval[38;5;249m([0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mT[0m[38;5;249my[0m[38;5;249mp[0m[38;5;249me[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m   │[0m            ──┬─  
+ [38;5;240m   │[0m              ╰─── Use of direct `eval` here.
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m────╯[0m
+
+[tsdown-build] still running pid=3079; no output for 342s
+node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js (2400:30) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js:2400:31 [38;5;246m][0m
+      [38;5;246m│[0m
+ [38;5;246m2400 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mA[0m[38;5;249mS[0m[38;5;249mM[0m[38;5;249m_[0m[38;5;249mC[0m[38;5;249mO[0m[38;5;249mN[0m[38;5;249mS[0m[38;5;249mT[0m[38;5;249mS[0m[38;5;249m[[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249mf[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m     │[0m                               ──┬─  
+ [38;5;240m     │[0m                                 ╰─── Use of direct `eval` here.
+ [38;5;240m     │[0m 
+ [38;5;240m     │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m──────╯[0m
+
+node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js (2423:32) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m node_modules/.pnpm/web-tree-sitter@0.27.1/node_modules/web-tree-sitter/web-tree-sitter.js:2423:33 [38;5;246m][0m
+      [38;5;246m│[0m
+ [38;5;246m2423 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249md[0m[38;5;249mu[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mE[0m[38;5;249mx[0m[38;5;249mp[0m[38;5;249mo[0m[38;5;249mr[0m[38;5;249mt[0m[38;5;249ms[0m[38;5;249m[[0m[38;5;249mn[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m][0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249mf[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mc[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m     │[0m                                 ──┬─  
+ [38;5;240m     │[0m                                   ╰─── Use of direct `eval` here.
+ [38;5;240m     │[0m 
+ [38;5;240m     │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m──────╯[0m
+
+[tsdown-build] still running pid=3079; no output for 38s
+extensions/browser/src/browser/page-function-runtime.ts (13:31) [33m[EVAL] [0mUse of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m extensions/browser/src/browser/page-function-runtime.ts:13:32 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m13 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249m [0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249mk[0m[38;5;249mn[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249mn[0m[38;5;249m [0m[38;5;249m=[0m[38;5;249m [0meval[38;5;249m([0m[38;5;249m`[0m[38;5;249m"[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249m [0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m;[0m[38;5;249m\[0m[38;5;249mn[0m[38;5;249m([0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mo[0m[38;5;249mp[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249m.[0m[38;5;249mf[0m[38;5;249mn[0m[38;5;249mS[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m}[0m[38;5;249m)[0m[38;5;249m`[0m[38;5;249m)[0m[38;5;249m;[0m
+ [38;5;240m   │[0m                                ──┬─  
+ [38;5;240m   │[0m                                  ╰─── Use of direct `eval` here.
+ [38;5;240m   │[0m 
+ [38;5;240m   │[0m [38;5;115mHelp[0m: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+[38;5;246m────╯[0m
+
+[tsdown-build] still running pid=3079; no output for 38s
+[tsdown-build] invocation 2/2 finished in 246.4s
+[build-all] tsdown done in 4m 13.8s
+[build-all] external-plugins:local-dist
+[external-plugin-local-dist] built 102 plugins in 7103ms
+[build-all] external-plugins:local-dist done in 8.06s
+[build-all] write-unified-entry-dts
+[tsdown-unified] openclaw-dts: cache miss (signature-mismatch)
+
+ WARN  TypeScript 7.0 does not yet have a stable API and is experimental. Some options will be unavailable.
+
+[tsdown-build] still running pid=3248; no output for 59s
+[tsdown-build] still running pid=3248; no output for 60s
+[tsdown-build] invocation 1/1 finished in 153.0s
+[build-all] write-unified-entry-dts done in 2m 41.9s
+[build-all] check-cli-bootstrap-imports
+agents/identity-file.worker.js: 201 evaluated modules (budget 220)
+extensions/codex/catalog-page.worker.js: 67 evaluated modules (budget 100)
+CLI bootstrap import guard passed.
+[build-all] check-cli-bootstrap-imports done in 6.80s
+[build-all] plugins:assets:copy
+[browser] copy: node scripts/copy-chrome-extension.mjs
+[clawrouter] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/clawrouter --copy
+[deep-research] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/deep-research --copy
+[knowledge] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/knowledge --copy
+[mcp-relay] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/mcp-relay --copy
+[memory-core] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/memory-core --copy
+[nostr] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr --copy
+[openclaw-id-access] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/openclaw-id-access --copy
+[whatsapp] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp --copy
+[workboard] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/workboard --copy
+[x] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/x --copy
+[build-all] plugins:assets:copy done in 1.51s
+[build-all] runtime-postbuild
+[plugin-control-plane-loads] verified 56 built modules with native require and checked doctor closures
+runtime-postbuild: 14 phases completed in 5073ms (slowest: built plugin control-plane loads 2187ms)
+[build-all] runtime-postbuild done in 5.72s
+[build-all] build-stamp
+[build-all] ui:build
+[build-all] build-stamp done in 7ms
+[build-all] runtime-postbuild-stamp
+[build-all] runtime-postbuild-stamp done in 4ms
+[build-all] check-plugin-sdk-exports
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/activity.js
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/activity.d.ts
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/approvals.js
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/approvals.d.ts
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/session-input.js
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/session-input.d.ts
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/transcript.js
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/transcript.d.ts
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/history-state.js
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/history-state.d.ts
+[ui:validators] unchanged packages/gateway-protocol/src/compiled/sender-identity.js
+[ui:validators] unchanged packages/gateway-protocol/src/compiled/sender-identity.d.ts
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/board.js
+[ui:validators] unchanged ui/src/lib/protocol-validators.generated/board.d.ts
+Public plugin SDK declaration graph: 5260531/5315536 bytes (5250000-byte ratchet + 65536-byte output variance).
+OK: All 162 public plugin-sdk subpaths verified.
+[build-all] check-plugin-sdk-exports done in 2.05s
+Control UI build: reused content cache; refreshed release identity
+verified 1024 finalized Control UI sidecars
+Control UI performance:
+  measurement: generated asset hashes normalized for budgets; served sizes retain sidecars with identity fallback; Node v24.22.1
+  document: 58828 B raw, 13952 B gzip (limit: 14026 B)
+  startup JS: 3 requests, 89.8 KiB gzip (91924 B), 79.8 KiB br normalized; served 92477 B gzip, 82339 B br, 288147 B raw (limits: 7 requests, 90.0 KiB gzip / 92137 B)
+  startup JS gzip vs baseline: 91924 B (baseline 91561 B + growth allowance 512 B = growth limit 92073 B; build-variance allowance 64 B; enforcement limit 92137 B; max committed baseline 325131 B)
+  startup CSS: 1 request, 38.0 KiB gzip (38930 B), 32.6 KiB br normalized; served 39100 B gzip, 33574 B br, 227350 B raw (limits: 1 request, advisory target 46080 B, hard ceiling 51200 B; headroom 12270 B)
+  largest ordinary JS: assets/control-ui-boot-shared-Dd7Ltp3c.js, 551.7 KiB gzip (limit: 551.3 KiB)
+  largest CSS: assets/control-ui-boot-shared-styles-CGNyijml.css, 54754 B gzip (hard ceiling 58315 B; headroom 3561 B)
+  all JS: 2694 requests, 17663.6 KiB gzip (18087494 B), 16753.0 KiB br normalized; served 18109162 B gzip, 17175310 B br, 40416100 B raw
+  all CSS: 123 requests, 321.2 KiB gzip (328859 B), 282.4 KiB br normalized; served 329072 B gzip, 289360 B br, 1712721 B raw (fixed ceilings: 328859 B gzip, 1712885 B raw)
+  route boot accounting: initial-entry assets plus measured immediate dynamic imports; existing initial-entry limits unchanged
+  chat boot JS: 20 requests, 1271.2 KiB gzip (1301695 B), 1085.2 KiB br normalized; served 1309201 B gzip, 1118072 B br, 4199563 B raw (1209771 B beyond initial-entry JS; limits: 20 requests, 1301131 B gzip)
+  chat boot CSS: 3 requests, 130.6 KiB gzip (133731 B), 110.7 KiB br normalized; served 133901 B gzip, 113583 B br, 828311 B raw (2 beyond initial-entry CSS; limit: 3 requests)
+  new boot JS: 15 requests, 785.2 KiB gzip (804073 B), 667.3 KiB br normalized; served 809207 B gzip, 688054 B br, 2618010 B raw (712149 B beyond initial-entry JS; limits: 17 requests, 803364 B gzip)
+  new boot CSS: 3 requests, 96.9 KiB gzip (99257 B), 82.5 KiB br normalized; served 99427 B gzip, 84627 B br, 607152 B raw (2 beyond initial-entry CSS; limit: 3 requests)
+  isolated Mermaid JS: 1 request, 241.8 KiB gzip (247575 B), 202.8 KiB br normalized; served 247580 B gzip, 207521 B br, 706477 B raw (limits: 1 deferred asset, 256.0 KiB gzip; forbidden at startup)
+  locale catalog JS: 44 requests, 2802.3 KiB gzip (2869550 B), 2417.6 KiB br normalized; served 2871060 B gzip, 2476833 B br, 11521063 B raw (largest pair: ru, 146.5 KiB gzip; limits: 1 base + 1 config-hint asset per locale, 300.0 KiB combined; forbidden at startup)
+    ar: 135667 B gzip (base 17179 B + config hints 118488 B; cap 307200 B; headroom 171533 B)
+    ca: 126350 B gzip (base 16255 B + config hints 110095 B; cap 307200 B; headroom 180850 B)
+    de: 132075 B gzip (base 16635 B + config hints 115440 B; cap 307200 B; headroom 175125 B)
+    es: 125782 B gzip (base 16093 B + config hints 109689 B; cap 307200 B; headroom 181418 B)
+    fa: 136751 B gzip (base 17199 B + config hints 119552 B; cap 307200 B; headroom 170449 B)
+    fr: 129441 B gzip (base 16479 B + config hints 112962 B; cap 307200 B; headroom 177759 B)
+    hi: 145551 B gzip (base 18573 B + config hints 126978 B; cap 307200 B; headroom 161649 B)
+    id: 116169 B gzip (base 15037 B + config hints 101132 B; cap 307200 B; headroom 191031 B)
+    it: 125283 B gzip (base 15955 B + config hints 109328 B; cap 307200 B; headroom 181917 B)
+    ja-JP: 133163 B gzip (base 17182 B + config hints 115981 B; cap 307200 B; headroom 174037 B)
+    ko: 123538 B gzip (base 16268 B + config hints 107270 B; cap 307200 B; headroom 183662 B)
+    nl: 125117 B gzip (base 15975 B + config hints 109142 B; cap 307200 B; headroom 182083 B)
+    pl: 132677 B gzip (base 16841 B + config hints 115836 B; cap 307200 B; headroom 174523 B)
+    pt-BR: 122965 B gzip (base 15868 B + config hints 107097 B; cap 307200 B; headroom 184235 B)
+    ru: 150041 B gzip (base 18959 B + config hints 131082 B; cap 307200 B; headroom 157159 B)
+    sv: 122559 B gzip (base 15789 B + config hints 106770 B; cap 307200 B; headroom 184641 B)
+    th: 144851 B gzip (base 18231 B + config hints 126620 B; cap 307200 B; headroom 162349 B)
+    tr: 126699 B gzip (base 16170 B + config hints 110529 B; cap 307200 B; headroom 180501 B)
+    uk: 148363 B gzip (base 18741 B + config hints 129622 B; cap 307200 B; headroom 158837 B)
+    vi: 124902 B gzip (base 16380 B + config hints 108522 B; cap 307200 B; headroom 182298 B)
+    zh-CN: 120171 B gzip (base 15887 B + config hints 104284 B; cap 307200 B; headroom 187029 B)
+    zh-TW: 121435 B gzip (base 16023 B + config hints 105412 B; cap 307200 B; headroom 185765 B)
+  violations:
+    - largest JS gzip: 551.7 KiB exceeds 551.3 KiB
+    - chat boot JS gzip: 1271.2 KiB exceeds 1270.6 KiB
+    - new boot JS gzip: 785.2 KiB exceeds 784.5 KiB
+[build-all] ui:build done in 25.5s
+[build-all] write-build-info
+[build-all] write-build-info done in 163ms
+[build-all] write-cli-startup-metadata (cache restored)
+[build-all] write-cli-startup-metadata done in 4.50s
+[build-all] phase timings: total 8m 19.9s; slowest tsdown 4m 13.8s; write-unified-entry-dts 2m 41.9s; ui:build 25.5s; plugins:assets:build 15.2s; external-plugins:local-dist 8.06s; check-cli-bootstrap-imports 6.80s; tsdown-ai (reused) 5.87s; runtime-postbuild 5.72s; runtime:scripts:check 5.31s; tsdown-packages (reused) 5.24s; write-cli-startup-metadata (reused) 4.50s; check-plugin-sdk-exports 2.05s; plugins:assets:copy 1.51s; native-protocol 168ms; write-build-info 163ms; build-stamp 7ms; runtime-postbuild-stamp 4ms

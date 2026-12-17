@@ -1,0 +1,130 @@
+{
+  "variant": "baseline",
+  "startedAt": "2026-12-17T12:36:40.740Z",
+  "stages": [
+    {
+      "name": "fresh-state-initialized",
+      "at": "2026-12-17T12:37:09.143Z"
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-17T12:37:21.614Z",
+      "pid": 1902
+    },
+    {
+      "name": "seed-completed",
+      "at": "2026-12-17T12:37:26.156Z",
+      "taskId": "6e2adeb8-4a65-4867-8a53-d8bfc17b7410"
+    },
+    {
+      "name": "native-model-request-held",
+      "at": "2026-12-17T12:37:26.480Z",
+      "call": 2
+    },
+    {
+      "name": "rotation-written-via-normal-config-file",
+      "at": "2026-12-17T12:37:26.609Z"
+    },
+    {
+      "name": "reload-observed-with-admitted-work",
+      "at": "2026-12-17T12:37:27.361Z",
+      "decision": "deferred",
+      "heldDisconnected": false
+    },
+    {
+      "name": "admitted-batch-completed",
+      "at": "2026-12-17T12:37:27.435Z",
+      "taskId": "73ab4c53-98a0-43f7-a5db-ed83bf922ab9",
+      "modelCalls": 2
+    },
+    {
+      "name": "reload-applied",
+      "at": "2026-12-17T12:37:27.887Z",
+      "channelRestartObserved": true
+    },
+    {
+      "name": "new-auth-old-auth-peer-isolation-replay-verified",
+      "at": "2026-12-17T12:37:27.897Z",
+      "modelCalls": 2
+    },
+    {
+      "name": "fresh-run-after-reload-completed",
+      "at": "2026-12-17T12:37:28.157Z",
+      "modelCalls": 3
+    }
+  ],
+  "modelCalls": 3,
+  "success": true,
+  "reloadWhileHeld": "deferred",
+  "heldDisconnectedBeforeRelease": false,
+  "batchResponse": {
+    "status": 200,
+    "body": [
+      {
+        "jsonrpc": "2.0",
+        "id": "held",
+        "result": {
+          "task": {
+            "id": "73ab4c53-98a0-43f7-a5db-ed83bf922ab9",
+            "contextId": "proof-held",
+            "status": {
+              "state": "TASK_STATE_COMPLETED",
+              "timestamp": "2026-12-17T12:37:27.427Z"
+            },
+            "artifacts": [
+              {
+                "artifactId": "fbfe24fc-f1de-4b42-9507-1b7a3b03129e",
+                "parts": [
+                  {
+                    "text": "SYNTHETIC_HELD_COMPLETED"
+                  }
+                ]
+              }
+            ],
+            "history": []
+          }
+        }
+      },
+      {
+        "jsonrpc": "2.0",
+        "id": "seed-read",
+        "result": {
+          "id": "6e2adeb8-4a65-4867-8a53-d8bfc17b7410",
+          "contextId": "proof-seed",
+          "status": {
+            "state": "TASK_STATE_COMPLETED",
+            "timestamp": "2026-12-17T12:37:26.144Z"
+          },
+          "artifacts": [
+            {
+              "artifactId": "2ce92be6-e62f-4173-bcf1-53a8f5866e70",
+              "parts": [
+                {
+                  "text": "SYNTHETIC_NORMAL_COMPLETED"
+                }
+              ]
+            }
+          ],
+          "history": []
+        }
+      }
+    ]
+  },
+  "gatewayExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2026-12-17T12:37:28.661Z",
+  "reloadLog": [
+    "[gateway] startup phase: cli.main.gateway-run-reload-environment starting total=2928.3ms",
+    "[gateway] startup phase: cli.main.gateway-run-reload-environment 0.4ms total=2928.8ms start=2928.3ms rssMb=417.7 heapUsedMb=129.7 workers=3 workerHeapSamples=3/3 workerHeapMb=143.7 workerHeapSource=cached",
+    "2026-12-17T12:37:18.916+00:00 [gateway] http server listening (4 plugins: a2a, memory-core, openai, skill-workshop; 5.9s)",
+    "2026-12-17T12:37:21.495+00:00 [a2a] [default] starting account (reason: startup)",
+    "2026-12-17T12:37:27.334+00:00 [reload] config change detected; evaluating reload (channels.a2a.peers.alpha.token)",
+    "2026-12-17T12:37:27.340+00:00 [reload] config change requires channel reload (a2a) — deferring until 1 operation(s), 1 reply(ies), 1 embedded run(s), 2 gateway request(s), 1 admitted agent run(s) complete",
+    "2026-12-17T12:37:27.853+00:00 [gateway/channels] restarting a2a channel",
+    "2026-12-17T12:37:27.856+00:00 [a2a] [default] starting account (reason: config-reload)",
+    "2026-12-17T12:37:27.857+00:00 [reload] config hot reload applied (channels.a2a.peers.alpha.token)",
+    "2026-12-17T12:37:27.862+00:00 [reload] config source revision 1 accepted (file)"
+  ]
+}

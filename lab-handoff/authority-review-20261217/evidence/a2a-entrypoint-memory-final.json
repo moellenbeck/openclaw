@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 2,
+  "scope": "cold-import",
+  "measurement": {
+    "cpu": "child-process-through-exit-hook-microseconds",
+    "rss": "process-peak-MiB",
+    "termination": "explicit-process-exit"
+  },
+  "generatedAt": "2026-12-17T13:08:51.129Z",
+  "repoRoot": "/work",
+  "provenance": {
+    "before": {
+      "source": {
+        "commit": "ff374cfdd1d915c0a99197972b968334998d9235",
+        "tree": "c48c82947f9ca50c6e8e22b3447a07e2b3fdf510",
+        "trackedClean": true
+      },
+      "build": {
+        "path": "dist/build-info.json",
+        "sha256": "95183494205defea1a6e59a7a0bfe999b15eaba3c072ef63454b90844bed855d",
+        "bytes": 190,
+        "declaredCommit": "ff374cfdd1d915c0a99197972b968334998d9235"
+      },
+      "entries": [
+        {
+          "path": "dist/extensions/a2a/index.js",
+          "sha256": "7bf0a38e6cf5056552761a40b8e4784af00362536d96cad349d26f593e3f61ae",
+          "bytes": 493
+        }
+      ]
+    },
+    "after": {
+      "source": {
+        "commit": "ff374cfdd1d915c0a99197972b968334998d9235",
+        "tree": "c48c82947f9ca50c6e8e22b3447a07e2b3fdf510",
+        "trackedClean": true
+      },
+      "build": {
+        "path": "dist/build-info.json",
+        "sha256": "95183494205defea1a6e59a7a0bfe999b15eaba3c072ef63454b90844bed855d",
+        "bytes": 190,
+        "declaredCommit": "ff374cfdd1d915c0a99197972b968334998d9235"
+      },
+      "entries": [
+        {
+          "path": "dist/extensions/a2a/index.js",
+          "sha256": "7bf0a38e6cf5056552761a40b8e4784af00362536d96cad349d26f593e3f61ae",
+          "bytes": 493
+        }
+      ]
+    },
+    "dependencyClosure": "not-attested"
+  },
+  "selectedExtensions": [
+    "a2a"
+  ],
+  "baseline": {
+    "status": "ok",
+    "code": 0,
+    "signal": null,
+    "error": null,
+    "maxRssMb": 44.8359375,
+    "resources": {
+      "pid": 126,
+      "maxRssKb": 45912,
+      "userCpuUs": 20074,
+      "systemCpuUs": 15613,
+      "totalCpuUs": 35687,
+      "runtime": {
+        "node": "v24.22.1",
+        "v8": "13.6.233.17-node.58",
+        "abi": "137",
+        "platform": "linux",
+        "arch": "arm64"
+      }
+    },
+    "completion": "baseline",
+    "cleanup": {
+      "childClosed": true,
+      "processGroup": "verified"
+    },
+    "stderrPreview": "__OPENCLAW_IMPORT_COMPLETE__=1b72e7d8-5623-4fc3-a199-de87ca76175a\n__OPENCLAW_IMPORT_RESOURCES__={\"pid\":126,\"maxRssKb\":45912,\"userCpuUs\":20074,\"systemCpuUs\":15613,\"runtime\":{\"node\":\"v24.22.1\",\"v8\":\"13.6.233.17-node.58\",\"abi\":\"137\",\"platform\":\"linux\",\"arch\":\"arm64\"}}"
+  },
+  "combined": null,
+  "counts": {
+    "totalEntries": 1,
+    "ok": 1,
+    "fail": 0,
+    "timeout": 0
+  },
+  "options": {
+    "concurrency": 1,
+    "timeoutMs": 90000,
+    "combinedTimeoutMs": 180000,
+    "skipCombined": true
+  },
+  "topByDeltaMb": [
+    {
+      "dir": "a2a",
+      "file": "/work/dist/extensions/a2a/index.js",
+      "relativeFile": "dist/extensions/a2a/index.js",
+      "cpuDeltaFromBaseline": {
+        "userCpuUs": 235642,
+        "systemCpuUs": 111743,
+        "totalCpuUs": 347385
+      },
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "maxRssMb": 103.48046875,
+      "resources": {
+        "pid": 133,
+        "maxRssKb": 105964,
+        "userCpuUs": 255716,
+        "systemCpuUs": 127356,
+        "totalCpuUs": 383072,
+        "runtime": {
+          "node": "v24.22.1",
+          "v8": "13.6.233.17-node.58",
+          "abi": "137",
+          "platform": "linux",
+          "arch": "arm64"
+        }
+      },
+      "completion": "imports",
+      "cleanup": {
+        "childClosed": true,
+        "processGroup": "verified"
+      },
+      "stderrPreview": "__OPENCLAW_IMPORT_COMPLETE__=5606fd85-0248-46a1-b4a8-24d153c26ed5\n__OPENCLAW_IMPORT_RESOURCES__={\"pid\":133,\"maxRssKb\":105964,\"userCpuUs\":255716,\"systemCpuUs\":127356,\"runtime\":{\"node\":\"v24.22.1\",\"v8\":\"13.6.233.17-node.58\",\"abi\":\"137\",\"platform\":\"linux\",\"arch\":\"arm64\"}}",
+      "deltaFromBaselineMb": 58.64453125
+    }
+  ],
+  "results": [
+    {
+      "dir": "a2a",
+      "file": "/work/dist/extensions/a2a/index.js",
+      "relativeFile": "dist/extensions/a2a/index.js",
+      "cpuDeltaFromBaseline": {
+        "userCpuUs": 235642,
+        "systemCpuUs": 111743,
+        "totalCpuUs": 347385
+      },
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "maxRssMb": 103.48046875,
+      "resources": {
+        "pid": 133,
+        "maxRssKb": 105964,
+        "userCpuUs": 255716,
+        "systemCpuUs": 127356,
+        "totalCpuUs": 383072,
+        "runtime": {
+          "node": "v24.22.1",
+          "v8": "13.6.233.17-node.58",
+          "abi": "137",
+          "platform": "linux",
+          "arch": "arm64"
+        }
+      },
+      "completion": "imports",
+      "cleanup": {
+        "childClosed": true,
+        "processGroup": "verified"
+      },
+      "stderrPreview": "__OPENCLAW_IMPORT_COMPLETE__=5606fd85-0248-46a1-b4a8-24d153c26ed5\n__OPENCLAW_IMPORT_RESOURCES__={\"pid\":133,\"maxRssKb\":105964,\"userCpuUs\":255716,\"systemCpuUs\":127356,\"runtime\":{\"node\":\"v24.22.1\",\"v8\":\"13.6.233.17-node.58\",\"abi\":\"137\",\"platform\":\"linux\",\"arch\":\"arm64\"}}",
+      "deltaFromBaselineMb": 58.64453125
+    }
+  ],
+  "qualification": {
+    "qualified": true,
+    "gaps": [],
+    "scope": "cold-import-snapshot",
+    "temporaryHomeRemoved": true
+  }
+}

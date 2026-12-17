@@ -1,0 +1,11 @@
+{
+  "base": "c49e8189c7c3f37b1ffab19931a670a339180d53",
+  "perFileDelta": {
+    "extensions/a2a/src/http.test.ts": 15,
+    "extensions/a2a/src/inbound.test.ts": 20,
+    "extensions/a2a/src/peer-authorization.test.ts": -4
+  },
+  "netGrowth": 31,
+  "allocation": 31,
+  "matching": true
+}

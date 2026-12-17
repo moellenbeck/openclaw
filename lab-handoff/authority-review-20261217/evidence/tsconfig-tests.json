@@ -1,0 +1,16 @@
+{
+  "extends": "/work/test/tsconfig/tsconfig.extensions.test.json",
+  "include": [
+    "/work/test/types/vitest-codex-attempt-runtime.d.ts",
+    "/work/src/**/*.d.ts",
+    "/work/ui/**/*.d.ts",
+    "/work/extensions/**/*.d.ts",
+    "/work/packages/**/*.d.ts",
+    "/work/extensions/a2a/src/http.test.ts",
+    "/work/extensions/a2a/src/inbound.test.ts",
+    "/work/extensions/a2a/src/peer-authorization.test.ts"
+  ],
+  "compilerOptions": {
+    "rootDir": "/work"
+  }
+}

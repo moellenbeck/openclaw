@@ -1,0 +1,5 @@
+[openclaw] Staging pinned Bun fork openclaw-v1.4.4-20261026-191755ec11-webkit-b82bc917e9 (one-time download)…
+[openclaw] could not stage the pinned fork: Command failed: /bin/bash /work/scripts/stage-openclaw-bun.sh /home/node/.cache/openclaw/bun/openclaw-v1.4.4-20261026-191755ec11-webkit-b82bc917e9/linux-arm64/.stage-GmSorS linux arm64; using oxlint.
+[plugin-sdk boundary dts] emitted 14274 files
+Found 0 warnings and 0 errors.
+Finished in 7.9s on 3 files with 293 rules using 1 threads.

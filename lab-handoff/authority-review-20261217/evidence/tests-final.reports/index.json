@@ -1,0 +1,77 @@
+{
+  "requested": "/audit/reports/final.json",
+  "complete": true,
+  "entries": [
+    {
+      "invocation": 1,
+      "config": "test/vitest/vitest.extension-database-workers.config.ts",
+      "args": [
+        "run",
+        "--config",
+        "test/vitest/vitest.extension-database-workers.config.ts",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=/audit/reports/final.json"
+      ],
+      "includePatterns": [
+        "extensions/a2a/src/inbound.test.ts",
+        "extensions/a2a/src/task-store.persistence.test.ts"
+      ],
+      "state": "finished",
+      "acceptedAttempt": 1,
+      "attempts": [
+        {
+          "json": "/audit/reports/final.json.reports-TE1jBV/1/1/report.json",
+          "blob": "/audit/reports/final.json.reports-TE1jBV/1/1/blob.json",
+          "outcome": {
+            "code": 0,
+            "exitedNormally": true,
+            "noOutputTimedOut": false,
+            "signal": null,
+            "groupJoined": true
+          }
+        }
+      ]
+    },
+    {
+      "invocation": 2,
+      "config": "test/vitest/vitest.extensions.config.ts",
+      "args": [
+        "run",
+        "--config",
+        "test/vitest/vitest.extensions.config.ts",
+        "--maxWorkers=1",
+        "--reporter=json",
+        "--outputFile=/audit/reports/final.json"
+      ],
+      "includePatterns": [
+        "extensions/a2a/**/*.test.ts"
+      ],
+      "state": "finished",
+      "acceptedAttempt": 1,
+      "attempts": [
+        {
+          "json": "/audit/reports/final.json.reports-TE1jBV/2/1/report.json",
+          "blob": "/audit/reports/final.json.reports-TE1jBV/2/1/blob.json",
+          "outcome": {
+            "code": 0,
+            "exitedNormally": true,
+            "noOutputTimedOut": false,
+            "signal": null,
+            "groupJoined": true
+          }
+        }
+      ]
+    }
+  ],
+  "error": "",
+  "aggregate": "/audit/reports/final.json",
+  "publication": "",
+  "merge": {
+    "code": 0,
+    "exitedNormally": true,
+    "noOutputTimedOut": false,
+    "signal": null,
+    "groupJoined": true
+  }
+}

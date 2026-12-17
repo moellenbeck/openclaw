@@ -1,0 +1,11 @@
+{
+  "extends": "/work/tsconfig.extensions.json",
+  "include": [
+    "/work/src/**/*.d.ts",
+    "/work/ui/src/**/*.d.ts",
+    "/work/extensions/a2a/**/*.ts"
+  ],
+  "compilerOptions": {
+    "rootDir": "/work"
+  }
+}

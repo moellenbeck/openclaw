@@ -1,0 +1,14 @@
+{
+  "commit": "ff374cfdd1d915c0a99197972b968334998d9235",
+  "bothContainersMatchChangedFiles": true,
+  "sha256": {
+    "extensions/a2a/src/channel.ts": "b86e8652e877b4d4fafd1074e83b8fe90aaf6c61595b8a838263e1104ad113c8",
+    "extensions/a2a/src/inbound.ts": "cf1be9f761d48ed15d1b5a69e1437b61e02a3ff5e9b27ce7b232bac631627b0d",
+    "extensions/a2a/src/peer-authorization.ts": "86ed56c275014fa5d3cc779ddca03bc7210ed43c71d37e10648a3d5e17e57db0",
+    "extensions/a2a/src/http.test.ts": "6433b4dcd29283a6bf9928d4e5a19976d11eba6401852e05132fb1ecacc1ec6a",
+    "extensions/a2a/src/inbound.test.ts": "9c72238e717675f614613f6e2ca11e1d0b8fa9a6fa70e87912b44b6b0b78e56c",
+    "extensions/a2a/src/peer-authorization.test.ts": "a3be0a6c24a0b4e97e2b1a71987cf2baa4d634f05dba20b015bb8661479fb974",
+    "extensions/a2a/README.md": "242125b8d02e4a2a4f33b66f2217b842c29dd72544a2dcfdb25bf0bd1ff4122e",
+    "config/test-lines-allocations/a2a-request-admission-20261217.txt": "22cb4e3df4cdbd435a7d750512c34fcb45660338559915be5f7ad0f7b7f87eff"
+  }
+}

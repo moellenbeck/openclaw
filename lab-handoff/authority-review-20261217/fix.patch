@@ -1,0 +1,505 @@
+From ff374cfdd1d915c0a99197972b968334998d9235 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Martin=20M=C3=B6llenbeck?= <martin.moellenbeck@5minds.de>
+Date: Thu, 17 Dec 2026 13:47:05 +0100
+Subject: [PATCH] fix(a2a): retain admitted peer identity through request
+ completion
+
+Authenticate new requests at the work admission boundary and carry the peer
+identity through RPC processing. Keep channel lifetime checks independently
+of peer-token rotation through inbound preparation and native dispatch.
+
+Preserve fresh-request authentication, peer ownership, durable task admission
+and replay behavior. Extend existing rotation tests with channel-stop controls.
+---
+ .../a2a-request-admission-20261217.txt        |  2 +
+ extensions/a2a/README.md                      |  4 ++
+ extensions/a2a/src/channel.ts                 | 55 ++++++-------------
+ extensions/a2a/src/http.test.ts               | 33 ++++++++---
+ extensions/a2a/src/inbound.test.ts            | 40 ++++++++++----
+ extensions/a2a/src/inbound.ts                 | 11 ++--
+ extensions/a2a/src/peer-authorization.test.ts | 16 ++----
+ extensions/a2a/src/peer-authorization.ts      | 44 ++-------------
+ 8 files changed, 92 insertions(+), 113 deletions(-)
+ create mode 100644 config/test-lines-allocations/a2a-request-admission-20261217.txt
+
+diff --git a/config/test-lines-allocations/a2a-request-admission-20261217.txt b/config/test-lines-allocations/a2a-request-admission-20261217.txt
+new file mode 100644
+index 000000000..65ed50d5c
+--- /dev/null
++++ b/config/test-lines-allocations/a2a-request-admission-20261217.txt
+@@ -0,0 +1,2 @@
++# Preserve admitted A2A requests through token rotation; separately prove channel abort.
++31
+diff --git a/extensions/a2a/README.md b/extensions/a2a/README.md
+index 928803cdf..ff0fe4978 100644
+--- a/extensions/a2a/README.md
++++ b/extensions/a2a/README.md
+@@ -10,6 +10,10 @@ Enable `channels.a2a`, set your public `advertisedUrl`, and configure a separate
+ bearer token for each trusted peer under `channels.a2a.peers`. Add a peer's URL
+ and outbound token when OpenClaw should initiate messages to it.
+ 
++Each request authenticates when its work starts. Rotating a peer token changes
++access for new requests; it does not discard an admitted task or its response.
++Channel shutdown and native run cancellation retain their normal lifecycle behavior.
++
+ Agent Card discovery is public. Limit `channels.a2a.exposeAgents` if only selected
+ agents should be advertised.
+ 
+diff --git a/extensions/a2a/src/channel.ts b/extensions/a2a/src/channel.ts
+index 7e2b21055..3fa8184d7 100644
+--- a/extensions/a2a/src/channel.ts
++++ b/extensions/a2a/src/channel.ts
+@@ -36,11 +36,7 @@ import { DEFAULT_ACCOUNT_ID } from "./accounts.js";
+ import { A2A_CHANNEL_ID, a2aChannelSetupPlugin } from "./channel-base.js";
+ import { dispatchA2aInbound } from "./inbound.js";
+ import { sendA2aChannelText } from "./outbound.js";
+-import {
+-  captureA2aPeerAuthorization,
+-  A2aPeerAuthorizationError,
+-  type A2aPeerAuthorization,
+-} from "./peer-authorization.js";
++import { authenticateA2aPeer } from "./peer-authorization.js";
+ import {
+   A2aProtocolError,
+   A2aRpcRequestSchema,
+@@ -320,9 +316,8 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+ 
+           async function processRpcRequest(
+             input: unknown,
+-            authorization: A2aPeerAuthorization,
++            peerName: string,
+           ): Promise<A2aRpcResponse | undefined> {
+-            const { peerName } = authorization;
+             const parsed = A2aRpcRequestSchema.safeParse(input);
+             const candidateId = isRecord(input) ? input.id : undefined;
+             const id =
+@@ -343,9 +338,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+ 
+             let result: unknown;
+             try {
+-              if (!authorization.isCurrent()) {
+-                throw new A2aProtocolError(-32000, "Peer authorization is no longer current");
+-              }
+               const method = resolveA2aRpcMethod(request.method);
+               if (method === undefined) {
+                 throw new A2aProtocolError(-32601, `Method not found: ${request.method}`);
+@@ -401,17 +393,9 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+                   messageId,
+                 );
+                 const started = await store.start(task.id);
+-                if (started && !authorization.isCurrent()) {
+-                  // Durable admission can outlive its credential. Keep the original identity
+-                  // rejected rather than executing it or making its replay new work.
+-                  await store.reject(task.id, "Peer authorization changed before dispatch");
+-                } else if (started && !ctx.abortSignal.aborted) {
++                if (started && !ctx.abortSignal.aborted) {
+                   // Reserve detached work before the HTTP request releases its admission root.
+                   void runDetachedWebhookWork(async () => {
+-                    if (!authorization.isCurrent()) {
+-                      await store.reject(task.id, "Peer authorization changed before dispatch");
+-                      return;
+-                    }
+                     await dispatchA2aInbound({
+                       account,
+                       config,
+@@ -422,14 +406,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+                       messageId,
+                       peerName,
+                       text,
+-                      assertAuthority: authorization.assertCurrent,
++                      abortSignal: ctx.abortSignal,
+                     });
+                   })
+-                    .catch((error: unknown) =>
+-                      error instanceof A2aPeerAuthorizationError
+-                        ? store.reject(task.id, error.message)
+-                        : store.fail(task.id, error),
+-                    )
++                    .catch((error: unknown) => store.fail(task.id, error))
+                     .catch((error: unknown) => {
+                       ctx.log?.error(`A2A task persistence failed: ${String(error)}`);
+                     });
+@@ -483,13 +463,14 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+               return true;
+             }
+ 
+-            const authorization = captureA2aPeerAuthorization({
++            const authentication = {
+               authorization: request.headers.authorization,
+               accountId: account.accountId,
+               readConfig: () => runtime.config.current(),
+               signal: ctx.abortSignal,
+-            });
+-            if (!authorization) {
++            };
++            // Reject unauthenticated uploads before spending the body-read budget.
++            if (!authenticateA2aPeer(authentication)) {
+               writeJsonResponse(response, 401, {
+                 error: "Unauthorized; configure channels.a2a.peers with a matching Bearer token",
+               });
+@@ -531,7 +512,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+               return true;
+             }
+ 
+-            if (!authorization.isCurrent()) {
++            // This is the work admission boundary. Rotation before it denies the
++            // request; later rotation governs new requests, not this operation.
++            const peerName = authenticateA2aPeer(authentication);
++            if (!peerName) {
+               writeJsonResponse(response, 401, {
+                 error: "Peer authorization is no longer current",
+               });
+@@ -556,7 +540,7 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+                 return true;
+               }
+               if (payload.length > MAX_BATCH_REQUESTS) {
+-                const error = isRateLimited(authorization.peerName)
++                const error = isRateLimited(peerName)
+                   ? createRpcError(null, -32000, "Peer is rate limited")
+                   : createRpcError(
+                       null,
+@@ -567,18 +551,11 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
+                 return true;
+               }
+               const responses = (
+-                await Promise.all(payload.map((entry) => processRpcRequest(entry, authorization)))
++                await Promise.all(payload.map((entry) => processRpcRequest(entry, peerName)))
+               ).filter((entry): entry is A2aRpcResponse => entry !== undefined);
+               result = responses.length > 0 ? responses : undefined;
+             } else {
+-              result = await processRpcRequest(payload, authorization);
+-            }
+-            // Blocking waits and sibling batch requests can span credential publication.
+-            if (!authorization.isCurrent()) {
+-              writeJsonResponse(response, 401, {
+-                error: "Peer authorization is no longer current",
+-              });
+-              return true;
++              result = await processRpcRequest(payload, peerName);
+             }
+             if (result) {
+               writeRpcResponse(response, result);
+diff --git a/extensions/a2a/src/http.test.ts b/extensions/a2a/src/http.test.ts
+index 7d61711d4..64b0bc972 100644
+--- a/extensions/a2a/src/http.test.ts
++++ b/extensions/a2a/src/http.test.ts
+@@ -205,7 +205,7 @@ async function workingTask(harness: Awaited<ReturnType<typeof startHttpHarness>>
+ }
+ 
+ it.each(["request body", "durable admission", "blocking result", "batch result"] as const)(
+-  "rechecks peer authorization after awaiting %s",
++  "applies token rotation at request admission (rotation during %s)",
+   async (phase) => {
+     const waitsForResult = phase === "blocking result" || phase === "batch result";
+     const entered = createDeferred<void>();
+@@ -238,7 +238,7 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
+     if (completed) {
+       await harness.taskStore.complete(completed.id, "prior private artifact");
+     }
+-    const request = sendRequest({ messageId: "revoked-during-await" });
++    const request = sendRequest({ messageId: "rotated-during-await" });
+     const body = JSON.stringify(completed ? [taskRequest(completed.id), request] : request);
+     await withServer(
+       (req, res) => {
+@@ -285,10 +285,16 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
+           }
+           release.resolve();
+           const response = await received;
+-          expect(response.status).toBe(401);
+-          expect(response.text).not.toContain("private final answer");
+-          expect(response.text).not.toContain("prior private artifact");
+-          expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
++          expect(response.status).toBe(phase === "request body" ? 401 : 200);
++          if (phase === "request body") {
++            expect(response.text).not.toContain("private final answer");
++          } else {
++            expect(response.text).toContain("private final answer");
++          }
++          if (completed) {
++            expect(response.text).toContain("prior private artifact");
++          }
++          expect(harness.onDispatch).toHaveBeenCalledTimes(phase === "request body" ? 0 : 1);
+           if (phase === "request body") {
+             expect(originalTaskId).toBeUndefined();
+           } else {
+@@ -297,12 +303,21 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
+               taskResult({
+                 id: originalTaskId,
+                 status: {
+-                  state:
+-                    phase === "durable admission" ? "TASK_STATE_REJECTED" : "TASK_STATE_COMPLETED",
++                  state: "TASK_STATE_COMPLETED",
+                 },
+               }),
+             );
+-            expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
++            expect(harness.onDispatch).toHaveBeenCalledTimes(1);
++            await expectReply(
++              harness.post(taskRequest(originalTaskId!), "alpha-secret"),
++              {
++                error: expect.any(String),
++              },
++              401,
++            );
++            await expectReply(harness.post(taskRequest(originalTaskId!), "beta-secret"), {
++              error: { code: -32001 },
++            });
+             if (completed) {
+               await expectReply(harness.post(taskRequest(completed.id), "replacement-secret"), {
+                 result: {
+diff --git a/extensions/a2a/src/inbound.test.ts b/extensions/a2a/src/inbound.test.ts
+index 97ebcc3bf..c5dd224bd 100644
+--- a/extensions/a2a/src/inbound.test.ts
++++ b/extensions/a2a/src/inbound.test.ts
+@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+ import { resolveA2aChannelAccount } from "./accounts.js";
+ import { a2aChannelPlugin } from "./channel.js";
+ import { dispatchA2aInbound } from "./inbound.js";
+-import { A2aPeerAuthorizationError, captureA2aPeerAuthorization } from "./peer-authorization.js";
++import { authenticateA2aPeer } from "./peer-authorization.js";
+ import { A2aTaskStore } from "./task-store.js";
+ import {
+   createPendingStoreFixture,
+@@ -79,7 +79,7 @@ async function createA2aInboundFixture(peerName = "hermes") {
+     messageId: "incoming-message",
+     peerName,
+     text: "hello from an external agent",
+-    assertAuthority: () => {},
++    abortSignal: new AbortController().signal,
+   };
+   return {
+     store,
+@@ -98,16 +98,23 @@ beforeEach(async () => {
+ });
+ 
+ describe("A2A channel inbound dispatch", () => {
+-  it.each(["ingress", "envelope"] as const)(
+-    "refuses native dispatch when its credential is revoked during %s preparation",
+-    async (phase) => {
++  it.each([
++    { phase: "ingress", stopped: false },
++    { phase: "envelope", stopped: false },
++    { phase: "ingress", stopped: true },
++    { phase: "envelope", stopped: true },
++  ] as const)(
++    "retains admitted identity through $phase preparation unless the channel stops (stopped: $stopped)",
++    async ({ phase, stopped }) => {
+       let config = { channels: { a2a: { peers: { hermes: { token: "before" } } } } };
+-      const authority = captureA2aPeerAuthorization({
++      const controller = new AbortController();
++      const peerName = authenticateA2aPeer({
+         authorization: "Bearer before",
+         accountId: "default",
+         readConfig: () => config,
+-        signal: new AbortController().signal,
++        signal: controller.signal,
+       })!;
++      expect(peerName).toBe("hermes");
+       let enter!: () => void;
+       let resume!: () => void;
+       const entered = new Promise<void>((resolve) => {
+@@ -135,13 +142,26 @@ describe("A2A channel inbound dispatch", () => {
+           return value;
+         });
+       }
+-      const pending = fixture.run({ assertAuthority: authority.assertCurrent });
++      const pending = fixture.run({ peerName, abortSignal: controller.signal });
+       try {
+         await entered;
+         config = { channels: { a2a: { peers: { hermes: { token: "replacement" } } } } };
++        if (stopped) {
++          controller.abort();
++        }
+         resume();
+-        await expect(pending).rejects.toBeInstanceOf(A2aPeerAuthorizationError);
+-        expect(fixture.dispatch).not.toHaveBeenCalled();
++        if (stopped) {
++          await expect(pending).rejects.toMatchObject({ name: "AbortError" });
++          expect(fixture.dispatch).not.toHaveBeenCalled();
++        } else {
++          await expect(pending).resolves.toBeUndefined();
++          expect(fixture.dispatch).toHaveBeenCalledOnce();
++          // Native dispatch retains the same lifecycle guard after preparation.
++          const { assertAuthority } = fixture.dispatch.mock.calls[0]![0];
++          expect(assertAuthority).not.toThrow();
++          controller.abort();
++          expect(assertAuthority).toThrow();
++        }
+       } finally {
+         resume();
+         await pending.catch(() => {});
+diff --git a/extensions/a2a/src/inbound.ts b/extensions/a2a/src/inbound.ts
+index fd7ce2cc4..113ba4b06 100644
+--- a/extensions/a2a/src/inbound.ts
++++ b/extensions/a2a/src/inbound.ts
+@@ -18,9 +18,9 @@ export async function dispatchA2aInbound(params: {
+   messageId: string;
+   peerName: string;
+   text: string;
+-  assertAuthority: () => void;
++  abortSignal: AbortSignal;
+ }): Promise<void> {
+-  params.assertAuthority();
++  params.abortSignal.throwIfAborted();
+   const reportPersistenceError = (error: unknown) => {
+     logError(`A2A task persistence failed: ${String(error)}`);
+   };
+@@ -59,7 +59,7 @@ export async function dispatchA2aInbound(params: {
+     dmPolicy: "allowlist",
+     allowFrom: Object.keys(params.account.config.peers ?? {}),
+   });
+-  params.assertAuthority();
++  params.abortSignal.throwIfAborted();
+   if (ingress.ingress.admission !== "dispatch") {
+     await params.store.reject(params.taskId, "A2A peer was blocked by channel ingress policy");
+     return;
+@@ -71,7 +71,7 @@ export async function dispatchA2aInbound(params: {
+     cfg: params.config,
+     route,
+   });
+-  params.assertAuthority();
++  params.abortSignal.throwIfAborted();
+   const body = buildEnvelope({
+     channel: "A2A",
+     from: params.peerName,
+@@ -136,7 +136,8 @@ export async function dispatchA2aInbound(params: {
+     channel: "a2a",
+     accountId: params.account.accountId,
+     route: { agentId: route.agentId, dmScope: route.dmScope, sessionKey: route.sessionKey },
+-    assertAuthority: params.assertAuthority,
++    // Retain the channel lifetime independently of the admitted peer credential.
++    assertAuthority: () => params.abortSignal.throwIfAborted(),
+     ctxPayload,
+     delivery: {
+       deliver: async (payload, info) => {
+diff --git a/extensions/a2a/src/peer-authorization.test.ts b/extensions/a2a/src/peer-authorization.test.ts
+index a1174169c..1d722b644 100644
+--- a/extensions/a2a/src/peer-authorization.test.ts
++++ b/extensions/a2a/src/peer-authorization.test.ts
+@@ -1,9 +1,9 @@
+ import type { OpenClawConfig } from "openclaw/plugin-sdk/config-contracts";
+ import { expect, it, vi } from "vitest";
+-import { A2aPeerAuthorizationError, captureA2aPeerAuthorization } from "./peer-authorization.js";
++import { authenticateA2aPeer } from "./peer-authorization.js";
+ 
+ it.each(["peer removed", "account removed", "disabled", "rotated", "stopped", "unavailable"])(
+-  "retires the captured peer credential after %s",
++  "refuses new requests after %s",
+   (change) => {
+     let config: OpenClawConfig = {
+       channels: { a2a: { peers: { alpha: { token: "original-token" } } } },
+@@ -16,15 +16,13 @@ it.each(["peer removed", "account removed", "disabled", "rotated", "stopped", "u
+       }
+       return config;
+     };
+-    const authorization = captureA2aPeerAuthorization({
++    const peerName = authenticateA2aPeer({
+       authorization: "Bearer original-token",
+       accountId: "default",
+       readConfig,
+       signal: controller.signal,
+     });
+-    expect(authorization?.peerName).toBe("alpha");
+-    expect(authorization?.isCurrent()).toBe(true);
+-    expect(authorization!.assertCurrent).not.toThrow();
++    expect(peerName).toBe("alpha");
+     if (change === "peer removed") {
+       config = { channels: { a2a: { peers: {} } } };
+     } else if (change === "account removed") {
+@@ -38,10 +36,8 @@ it.each(["peer removed", "account removed", "disabled", "rotated", "stopped", "u
+     } else {
+       available = false;
+     }
+-    expect(authorization?.isCurrent()).toBe(false);
+-    expect(authorization!.assertCurrent).toThrow(A2aPeerAuthorizationError);
+     expect(
+-      captureA2aPeerAuthorization({
++      authenticateA2aPeer({
+         authorization: "Bearer original-token",
+         accountId: "default",
+         readConfig,
+@@ -56,7 +52,7 @@ it("does not lend the default account credential to another account", () => {
+     channels: { a2a: { peers: { alpha: { token: "original-token" } } } },
+   }));
+   expect(
+-    captureA2aPeerAuthorization({
++    authenticateA2aPeer({
+       authorization: "Bearer original-token",
+       accountId: "other",
+       readConfig,
+diff --git a/extensions/a2a/src/peer-authorization.ts b/extensions/a2a/src/peer-authorization.ts
+index 199d768d3..da040ca53 100644
+--- a/extensions/a2a/src/peer-authorization.ts
++++ b/extensions/a2a/src/peer-authorization.ts
+@@ -4,19 +4,6 @@ import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
+ import { DEFAULT_ACCOUNT_ID } from "./accounts.js";
+ 
+ type RuntimeConfig = ReturnType<PluginRuntime["config"]["current"]>;
+-export type A2aPeerAuthorization = Readonly<{
+-  peerName: string;
+-  isCurrent: () => boolean;
+-  assertCurrent: () => void;
+-}>;
+-
+-export class A2aPeerAuthorizationError extends Error {
+-  constructor() {
+-    super("A2A peer authorization is no longer current");
+-    this.name = "A2aPeerAuthorizationError";
+-  }
+-}
+-
+ function readPeerToken(config: RuntimeConfig, peerName: string): string | undefined {
+   const channel = config.channels?.a2a;
+   if (
+@@ -29,13 +16,13 @@ function readPeerToken(config: RuntimeConfig, peerName: string): string | undefi
+   return channel.peers?.[peerName]?.token;
+ }
+ 
+-/** Bind a peer credential to its account owner; later effects read only published runtime facts. */
+-export function captureA2aPeerAuthorization(params: {
++/** Authenticate a new request; admitted work retains only the peer identity. */
++export function authenticateA2aPeer(params: {
+   authorization: string | undefined;
+   accountId: string;
+   readConfig: () => RuntimeConfig;
+   signal: AbortSignal;
+-}): A2aPeerAuthorization | undefined {
++}): string | undefined {
+   const { accountId, readConfig, signal } = params;
+   // A2A publishes one default account. Another owner must never borrow its credentials.
+   if (accountId !== DEFAULT_ACCOUNT_ID || signal.aborted) {
+@@ -60,30 +47,7 @@ export function captureA2aPeerAuthorization(params: {
+     ) {
+       continue;
+     }
+-    const isCurrent = () => {
+-      if (signal.aborted) {
+-        return false;
+-      }
+-      try {
+-        const current = readPeerToken(readConfig(), peerName);
+-        return (
+-          current !== undefined &&
+-          timingSafeEqual(digest, createHash("sha256").update(current).digest())
+-        );
+-      } catch {
+-        // A retired or unavailable config owner cannot authorize work or disclosure.
+-        return false;
+-      }
+-    };
+-    return {
+-      peerName,
+-      isCurrent,
+-      assertCurrent: () => {
+-        if (!isCurrent()) {
+-          throw new A2aPeerAuthorizationError();
+-        }
+-      },
+-    };
++    return peerName;
+   }
+   return undefined;
+ }
+-- 
+2.56.1
+

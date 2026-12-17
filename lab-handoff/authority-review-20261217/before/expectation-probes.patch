@@ -1,0 +1,54 @@
+--- original/http.test.ts
++++ probe/http.test.ts
+@@ -285,10 +285,14 @@
+           }
+           release.resolve();
+           const response = await received;
+-          expect(response.status).toBe(401);
+-          expect(response.text).not.toContain("private final answer");
+-          expect(response.text).not.toContain("prior private artifact");
+-          expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
++          expect(response.status).toBe(phase === "request body" ? 401 : 200);
++          if (phase === "request body") {
++            expect(response.text).not.toContain("private final answer");
++          } else {
++            expect(response.text).toContain("private final answer");
++          }
++          if (completed) expect(response.text).toContain("prior private artifact");
++          expect(harness.onDispatch).toHaveBeenCalledTimes(phase === "request body" ? 0 : 1);
+           if (phase === "request body") {
+             expect(originalTaskId).toBeUndefined();
+           } else {
+@@ -298,11 +302,17 @@
+                 id: originalTaskId,
+                 status: {
+                   state:
+-                    phase === "durable admission" ? "TASK_STATE_REJECTED" : "TASK_STATE_COMPLETED",
++                    "TASK_STATE_COMPLETED",
+                 },
+               }),
+             );
+-            expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
++            expect(harness.onDispatch).toHaveBeenCalledTimes(1);
++            await expectReply(harness.post(taskRequest(originalTaskId!), "alpha-secret"), {
++              error: expect.any(String),
++            }, 401);
++            await expectReply(harness.post(taskRequest(originalTaskId!), "beta-secret"), {
++              error: { code: -32001 },
++            });
+             if (completed) {
+               await expectReply(harness.post(taskRequest(completed.id), "replacement-secret"), {
+                 result: {
+--- original/inbound.test.ts
++++ probe/inbound.test.ts
+@@ -140,8 +140,8 @@
+         await entered;
+         config = { channels: { a2a: { peers: { hermes: { token: "replacement" } } } } };
+         resume();
+-        await expect(pending).rejects.toBeInstanceOf(A2aPeerAuthorizationError);
+-        expect(fixture.dispatch).not.toHaveBeenCalled();
++        await expect(pending).resolves.toBeUndefined();
++        expect(fixture.dispatch).toHaveBeenCalledTimes(1);
+       } finally {
+         resume();
+         await pending.catch(() => {});
