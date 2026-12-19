@@ -1,0 +1,50 @@
+{
+  "createdAt": "2026-12-19T18:54:44.737439+00:00",
+  "sourceCommit": "62678c1d413ef7ed08130bb47eeba966509eaab2",
+  "parentCommit": "e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7",
+  "toolchain": {
+    "node": "24.22.1",
+    "pnpm": "12.15.0",
+    "architecture": "aarch64"
+  },
+  "baseImage": "sha256:fac8694e977d3fc412eb5a9d3e2f8bd07f1b258354e241a0f1ca01aa1960deab",
+  "runtimeIsolation": {
+    "network": "none",
+    "mounts": [],
+    "publishedPorts": [],
+    "state": "fresh writable layer per container; no reused volumes"
+  },
+  "builds": {
+    "candidate": {
+      "dependencyInstall": "pnpm install --frozen-lockfile, exit 0",
+      "profile": "pnpm build",
+      "exitCode": 0
+    },
+    "parent": {
+      "source": "candidate minus exact commit patch; 14 files verified against public parent files",
+      "failedAttempts": [
+        "pnpm build: TS2339 declaration errors",
+        "pnpm build:docker: same declaration errors"
+      ],
+      "successfulProfile": "pnpm build:runtime",
+      "exitCode": 0
+    },
+    "diagnostic": {
+      "baseImage": "sha256:6f79cbe66c4d37ad8df0d6ed1f1bd7ba986c0f68256faeb117027185340e9b0f",
+      "source": "candidate plus diagnostic-direct-dispatch.patch",
+      "failedAttempt": "full build passed declarations then failed renaming inherited dist/control-ui directory (EXDEV)",
+      "recovery": "removed only generated /work/dist/control-ui in the new diagnostic build container; repeated full pnpm build",
+      "exitCode": 0
+    }
+  },
+  "files": {
+    "source.tar.gz": "f272cd8d0a9af3b37baa38747067789eca747daa472a6e59f02abef4fb6695e6",
+    "lifecycle-fix.patch": "43e8a4b71a75aa5fff71c880cda87a1376e881af2de4e9118a18707c2ea49dc3",
+    "diagnostic-direct-dispatch.patch": "7580a262335bd319f02f5cc6999975937454a6fed1d65351cae013f683f33ab2",
+    "harness/run.mjs": "98e821749c146ab55908b44bf276b6e48f97af5b3644bfa8ffef4c2be2e3f6d1",
+    "harness/verify-source.mjs": "6a1af765fa1149b4a359eb33862e7af19d5622b129700756b46b31425acba42f",
+    "evidence/source-sha256.json": "821adb57fc5de16072465883a5b64270fcb864564788faa5f7feeb6be2745db4",
+    "evidence/parent-source-sha256.json": "e4014db137ed5305a226e0e9aea9c6db36b9697dd3b9913d236d568c27cd4b4c",
+    "evidence/diagnostic-source-sha256.json": "7de762c59e6753d393afd2ce37a8e16ce841076a94ef3b8dcf46f377e2c9d4ac"
+  }
+}

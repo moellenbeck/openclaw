@@ -1,0 +1,110 @@
+[
+  {
+    "nonce": "86536308-c9f5-44c2-b3aa-0428f87ab7d5",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-1",
+    "readAvailable": true,
+    "allowed": false,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "channel",
+      "contextId",
+      "deliveryStatus",
+      "mediaUrl",
+      "messageId",
+      "ok",
+      "payloadOutcomes",
+      "readAvailable",
+      "result",
+      "taskId",
+      "to",
+      "via"
+    ]
+  },
+  {
+    "nonce": "a3db5b6a-3f84-49c9-82b1-273fef1491b7",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-1",
+    "readAvailable": false,
+    "allowed": true,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "contextId",
+      "inputRequired",
+      "state",
+      "taskId",
+      "terminal",
+      "text",
+      "to"
+    ]
+  },
+  {
+    "nonce": "dcdda6b9-4cb5-4ec6-9ea4-d6bca5277e50",
+    "toolCalls": 1,
+    "readAvailable": false,
+    "allowed": false,
+    "denied": true,
+    "error": true,
+    "resultKeys": [
+      "error",
+      "status",
+      "tool"
+    ]
+  },
+  {
+    "nonce": "beb7f683-6b2e-4619-82af-1dbe482bb548",
+    "toolCalls": 1,
+    "readAvailable": false,
+    "allowed": false,
+    "denied": true,
+    "error": true,
+    "resultKeys": [
+      "error",
+      "status",
+      "tool"
+    ]
+  },
+  {
+    "nonce": "dd0a9a82-c5c0-441b-a91f-67eec6fc9905",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-2",
+    "readAvailable": true,
+    "allowed": false,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "channel",
+      "contextId",
+      "deliveryStatus",
+      "mediaUrl",
+      "messageId",
+      "ok",
+      "payloadOutcomes",
+      "readAvailable",
+      "result",
+      "taskId",
+      "to",
+      "via"
+    ]
+  },
+  {
+    "nonce": "64650379-6206-41ed-8098-410c447246ee",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-1",
+    "readAvailable": false,
+    "allowed": true,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "contextId",
+      "inputRequired",
+      "state",
+      "taskId",
+      "terminal",
+      "text",
+      "to"
+    ]
+  }
+]

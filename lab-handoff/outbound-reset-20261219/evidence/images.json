@@ -1,0 +1,23 @@
+[
+  {
+    "tag": "a2a-outbound-reset:62678c1d413e",
+    "id": "sha256:6f79cbe66c4d37ad8df0d6ed1f1bd7ba986c0f68256faeb117027185340e9b0f",
+    "architecture": "arm64",
+    "os": "linux",
+    "harnessSha256": "98e821749c146ab55908b44bf276b6e48f97af5b3644bfa8ffef4c2be2e3f6d1"
+  },
+  {
+    "tag": "a2a-outbound-reset:e5d573bb76de",
+    "id": "sha256:ffcf69e3f1a159a0c5cd26d74d914dba652a2add02cd52ea8aecfd92ebb26925",
+    "architecture": "arm64",
+    "os": "linux",
+    "harnessSha256": "98e821749c146ab55908b44bf276b6e48f97af5b3644bfa8ffef4c2be2e3f6d1"
+  },
+  {
+    "tag": "a2a-outbound-reset:62678c1d413e-diagnostic",
+    "id": "sha256:075a94784bef4490f24752633b122c33bd224f0356d12bd3a0e294a9419c891f",
+    "architecture": "arm64",
+    "os": "linux",
+    "harnessSha256": "98e821749c146ab55908b44bf276b6e48f97af5b3644bfa8ffef4c2be2e3f6d1"
+  }
+]

@@ -1,0 +1,298 @@
+{
+  "variant": "diagnostic",
+  "protocol": "v1",
+  "startedAt": "2026-12-19T18:56:22.187Z",
+  "stages": [
+    {
+      "name": "fresh-state-initialized",
+      "at": "2026-12-19T18:56:35.958Z"
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-19T18:56:41.593Z",
+      "pid": 153
+    },
+    {
+      "name": "originating-send",
+      "at": "2026-12-19T18:56:44.025Z",
+      "peer": "alpha",
+      "nonce": "64dcc156-abe0-46c6-872c-5f3c97c8336a",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-1",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ]
+    },
+    {
+      "name": "originating-read",
+      "at": "2026-12-19T18:56:44.803Z",
+      "peer": "alpha",
+      "nonce": "d02dbf42-37f1-4676-8d11-f431532dcaef",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-1",
+      "readAvailable": false,
+      "allowed": true,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "contextId",
+        "inputRequired",
+        "state",
+        "taskId",
+        "terminal",
+        "text",
+        "to"
+      ]
+    },
+    {
+      "name": "foreign-session-denied",
+      "at": "2026-12-19T18:56:45.422Z",
+      "peer": "alpha",
+      "nonce": "4386fedc-246a-452b-8b1e-492dcbd05c95",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ]
+    },
+    {
+      "name": "foreign-session-denied-zero-peer-io",
+      "at": "2026-12-19T18:56:45.422Z",
+      "delta": 0
+    },
+    {
+      "name": "foreign-peer-denied",
+      "at": "2026-12-19T18:56:45.888Z",
+      "peer": "beta",
+      "nonce": "5fb205fb-6eae-4d1f-9c06-dd8ff597c219",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ]
+    },
+    {
+      "name": "foreign-peer-denied-zero-peer-io",
+      "at": "2026-12-19T18:56:45.889Z",
+      "delta": 0
+    },
+    {
+      "name": "independent-source-send",
+      "at": "2026-12-19T18:56:46.351Z",
+      "peer": "alpha",
+      "nonce": "0bef3e2f-2b09-4f91-9e1c-8ca91cbcfb73",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-2",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ]
+    },
+    {
+      "name": "real-reset-preserved-id-changed-revision",
+      "at": "2026-12-19T18:56:49.780Z",
+      "before": {
+        "key": "agent:main:a2a:default:direct:alpha:reset-owner-c41d128e-e935-419d-a917-aa4023b41ca0",
+        "sessionId": "4a58242d-5c53-4f62-9001-89fb76651446",
+        "lifecycleRevision": null
+      },
+      "after": {
+        "sessionId": "4a58242d-5c53-4f62-9001-89fb76651446",
+        "lifecycleRevision": "03af5b1a-eaa3-46df-94e2-16e352a5a06b"
+      }
+    },
+    {
+      "name": "post-reset-old-task-denied",
+      "at": "2026-12-19T18:56:51.069Z",
+      "peer": "alpha",
+      "nonce": "d07d336f-2e5e-4421-bab8-8f59728169b7",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ]
+    },
+    {
+      "name": "post-reset-old-task-denied-zero-peer-io",
+      "at": "2026-12-19T18:56:51.070Z",
+      "delta": 0
+    },
+    {
+      "name": "post-reset-turn-retained-reset-identity",
+      "at": "2026-12-19T18:56:52.573Z"
+    },
+    {
+      "name": "explicit-operator-reconciliation-allowed",
+      "at": "2026-12-19T18:56:55.056Z"
+    },
+    {
+      "name": "independent-source-read-after-reset",
+      "at": "2026-12-19T18:56:55.520Z",
+      "peer": "alpha",
+      "nonce": "be3a60cc-6394-4cec-b34e-7d54b753fabc",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-2",
+      "readAvailable": false,
+      "allowed": true,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "contextId",
+        "inputRequired",
+        "state",
+        "taskId",
+        "terminal",
+        "text",
+        "to"
+      ]
+    },
+    {
+      "name": "post-reset-new-send",
+      "at": "2026-12-19T18:56:55.830Z",
+      "peer": "alpha",
+      "nonce": "9155a540-3781-40bc-8ff1-74f664bc9a6b",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-3",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ]
+    },
+    {
+      "name": "post-reset-new-read",
+      "at": "2026-12-19T18:56:56.139Z",
+      "peer": "alpha",
+      "nonce": "5d0f58ee-8c89-493d-b320-ec5ea5151c8d",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-3",
+      "readAvailable": false,
+      "allowed": true,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "contextId",
+        "inputRequired",
+        "state",
+        "taskId",
+        "terminal",
+        "text",
+        "to"
+      ]
+    },
+    {
+      "name": "gateway-stopped-for-restart",
+      "at": "2026-12-19T18:56:56.947Z",
+      "exit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-19T18:57:05.466Z",
+      "pid": 387
+    },
+    {
+      "name": "post-restart-old-task-denied",
+      "at": "2026-12-19T18:57:07.578Z",
+      "peer": "alpha",
+      "nonce": "e3f4b65b-e79c-4aed-a53d-3e16a56061cd",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ]
+    },
+    {
+      "name": "post-restart-old-task-denied-zero-peer-io",
+      "at": "2026-12-19T18:57:07.578Z",
+      "delta": 0
+    }
+  ],
+  "success": true,
+  "beforeReset": {
+    "key": "agent:main:a2a:default:direct:alpha:reset-owner-c41d128e-e935-419d-a917-aa4023b41ca0",
+    "sessionId": "4a58242d-5c53-4f62-9001-89fb76651446",
+    "lifecycleRevision": null
+  },
+  "afterReset": {
+    "sessionId": "4a58242d-5c53-4f62-9001-89fb76651446",
+    "lifecycleRevision": "03af5b1a-eaa3-46df-94e2-16e352a5a06b"
+  },
+  "gatewayExit": {
+    "code": 0,
+    "signal": null
+  },
+  "modelCalls": 20,
+  "peerCounters": {
+    "sends": 3,
+    "gets": 4,
+    "rejectedNegotiations": 0,
+    "requests": 7
+  },
+  "finishedAt": "2026-12-19T18:57:08.183Z",
+  "wallTimeMs": 45996
+}

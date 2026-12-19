@@ -1,0 +1,14 @@
+diff --git a/src/gateway/server-methods/send.ts b/src/gateway/server-methods/send.ts
+--- a/src/gateway/server-methods/send.ts
++++ b/src/gateway/server-methods/send.ts
+@@ -324,6 +324,10 @@
+                 sessionKey,
+                 sessionId: normalizeOptionalString(request.sessionId),
+                 messageActionSource: trustedContext.messageActionSource,
++                ...(plugin.actions?.forwardMessageActionSource && {
++                  sessionLifecycleRevision:
++                    trustedContext.messageActionSource?.sessionLifecycleRevision,
++                }),
+                 inboundEventKind,
+                 agentId,
+                 mediaAccess,

@@ -1,0 +1,73 @@
+{
+  "variant": "candidate",
+  "protocol": "legacy",
+  "startedAt": "2026-12-19T18:37:16.119Z",
+  "stages": [
+    {
+      "name": "fresh-state-initialized",
+      "at": "2026-12-19T18:37:44.970Z"
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-19T18:37:54.694Z",
+      "pid": 153
+    },
+    {
+      "name": "originating-send",
+      "at": "2026-12-19T18:37:58.221Z",
+      "peer": "alpha",
+      "nonce": "ca8698dd-21d8-4705-97bf-1b475a26fd92",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-1",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ]
+    },
+    {
+      "name": "originating-read",
+      "at": "2026-12-19T18:37:58.720Z",
+      "peer": "alpha",
+      "nonce": "f03393af-c25c-49a0-92b0-2a147cb125be",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ]
+    }
+  ],
+  "success": false,
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///tmp/reset-proof.mjs:232:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "gatewayExit": {
+    "code": 0,
+    "signal": null
+  },
+  "modelCalls": 4,
+  "peerCounters": {
+    "sends": 1,
+    "gets": 0,
+    "rejectedNegotiations": 1,
+    "requests": 2
+  },
+  "finishedAt": "2026-12-19T18:37:59.527Z",
+  "wallTimeMs": 43408
+}

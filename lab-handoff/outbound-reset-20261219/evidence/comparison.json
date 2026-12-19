@@ -1,0 +1,60 @@
+{
+  "comparisonVerified": true,
+  "runs": [
+    {
+      "run": "candidate-v1",
+      "outcome": "failed positive read before reset",
+      "seconds": 19.597,
+      "peerCounters": {
+        "sends": 1,
+        "gets": 0,
+        "rejectedNegotiations": 0,
+        "requests": 1
+      }
+    },
+    {
+      "run": "candidate-legacy",
+      "outcome": "failed positive read before reset",
+      "seconds": 43.408,
+      "peerCounters": {
+        "sends": 1,
+        "gets": 0,
+        "rejectedNegotiations": 1,
+        "requests": 2
+      }
+    },
+    {
+      "run": "parent-v1",
+      "outcome": "reproduced old task read after real reset",
+      "seconds": 49.239,
+      "peerCounters": {
+        "sends": 2,
+        "gets": 2,
+        "rejectedNegotiations": 0,
+        "requests": 4
+      }
+    },
+    {
+      "run": "diagnostic-v1",
+      "outcome": "passed full lifecycle sequence",
+      "seconds": 45.996,
+      "peerCounters": {
+        "sends": 3,
+        "gets": 4,
+        "rejectedNegotiations": 0,
+        "requests": 7
+      }
+    },
+    {
+      "run": "diagnostic-legacy",
+      "outcome": "passed full lifecycle sequence",
+      "seconds": 45.967,
+      "peerCounters": {
+        "sends": 3,
+        "gets": 4,
+        "rejectedNegotiations": 7,
+        "requests": 14
+      }
+    }
+  ]
+}

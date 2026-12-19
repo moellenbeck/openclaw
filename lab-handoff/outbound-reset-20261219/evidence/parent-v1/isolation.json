@@ -1,0 +1,16 @@
+{
+  "image": "sha256:ffcf69e3f1a159a0c5cd26d74d914dba652a2add02cd52ea8aecfd92ebb26925",
+  "architecture": "arm64",
+  "networkMode": "none",
+  "mounts": [],
+  "portBindings": {},
+  "user": "node",
+  "capDrop": [
+    "ALL"
+  ],
+  "securityOpt": [
+    "no-new-privileges"
+  ],
+  "memory": 4294967296,
+  "nanoCpus": 2000000000
+}

@@ -1,0 +1,315 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 8728,
+      "mode": "new handoff documentation or artifact verifier",
+      "sha256": "56e22db696044e4d88b94fc3d1742a25bcbd55e471b4271fb2a706a6f3705339"
+    },
+    "RUNNING.md": {
+      "bytes": 2997,
+      "mode": "new handoff documentation or artifact verifier",
+      "sha256": "f7a030a8a4a3586cbe58826f215c4b09346c6802849c34d53ebcbdbfbe574b42"
+    },
+    "diagnostic-direct-dispatch.patch": {
+      "bytes": 672,
+      "mode": "verbatim",
+      "originalSha256": "7580a262335bd319f02f5cc6999975937454a6fed1d65351cae013f683f33ab2",
+      "sha256": "7580a262335bd319f02f5cc6999975937454a6fed1d65351cae013f683f33ab2"
+    },
+    "evidence/candidate-legacy/cleanup.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "5011eb04683458cd069a041e013c186a930b78595c6092cfc1a838b6ded8fc93",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/candidate-legacy/evidence-copy.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/candidate-legacy/exit-code.txt": {
+      "bytes": 2,
+      "mode": "verbatim",
+      "originalSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "evidence/candidate-legacy/isolation.json": {
+      "bytes": 325,
+      "mode": "selected fields",
+      "originalSha256": "d7062540a19548daa31176e828daa061c005c5f359f53c65a31f8a6f5f14e960",
+      "sha256": "7085e9f7203d68953ffae35742b795ff11291b1120dbb3cada1cf54f439647cf"
+    },
+    "evidence/candidate-legacy/runtime/peer-requests.jsonl": {
+      "bytes": 231,
+      "mode": "verbatim",
+      "originalSha256": "adbd71a86bb07b85f14f5b822cec19b71fdb7e890207882bcbcb33795f358639",
+      "sha256": "adbd71a86bb07b85f14f5b822cec19b71fdb7e890207882bcbcb33795f358639"
+    },
+    "evidence/candidate-legacy/runtime/report.json": {
+      "bytes": 1766,
+      "mode": "verbatim",
+      "originalSha256": "7b80b6b42fadf5b4d8590c1aa7ed3547b0f824a4c067115c89f4402a6a2386af",
+      "sha256": "7b80b6b42fadf5b4d8590c1aa7ed3547b0f824a4c067115c89f4402a6a2386af"
+    },
+    "evidence/candidate-legacy/runtime/tool-observations.json": {
+      "bytes": 695,
+      "mode": "verbatim",
+      "originalSha256": "b8a7df6d4769db75729667a660604f9a0809bdddc4fd7987ffbe4e6c133456ae",
+      "sha256": "b8a7df6d4769db75729667a660604f9a0809bdddc4fd7987ffbe4e6c133456ae"
+    },
+    "evidence/candidate-v1/cleanup.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "e6bb58d6330e22c224d9c5b73ab2f2a311c7cfc08fefc9e69d852190420a5e2c",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/candidate-v1/evidence-copy.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/candidate-v1/exit-code.txt": {
+      "bytes": 2,
+      "mode": "verbatim",
+      "originalSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "evidence/candidate-v1/isolation.json": {
+      "bytes": 325,
+      "mode": "selected fields",
+      "originalSha256": "019316d3b2f8b46681784369cfc596b4ab12af14c1eedbc008157d640471198c",
+      "sha256": "7085e9f7203d68953ffae35742b795ff11291b1120dbb3cada1cf54f439647cf"
+    },
+    "evidence/candidate-v1/runtime/peer-requests.jsonl": {
+      "bytes": 115,
+      "mode": "verbatim",
+      "originalSha256": "1e701873824f79787a61f70a3e10b8cc98f5d8133f89fe61d21719089416ad18",
+      "sha256": "1e701873824f79787a61f70a3e10b8cc98f5d8133f89fe61d21719089416ad18"
+    },
+    "evidence/candidate-v1/runtime/report.json": {
+      "bytes": 1762,
+      "mode": "verbatim",
+      "originalSha256": "8551f406e36782e1e10dacc687f5240313b5e433841eb55b20a40455cce9bd69",
+      "sha256": "8551f406e36782e1e10dacc687f5240313b5e433841eb55b20a40455cce9bd69"
+    },
+    "evidence/candidate-v1/runtime/tool-observations.json": {
+      "bytes": 695,
+      "mode": "verbatim",
+      "originalSha256": "9845349a37e17ad7e97717cd7424503147443e871af3e763e785028a447e92da",
+      "sha256": "9845349a37e17ad7e97717cd7424503147443e871af3e763e785028a447e92da"
+    },
+    "evidence/comparison.json": {
+      "bytes": 1304,
+      "mode": "verbatim",
+      "originalSha256": "8a194f4c75b00d77bac52ccfe9bc67325317feb9d90ba3001abdf4a9718142bd",
+      "sha256": "8a194f4c75b00d77bac52ccfe9bc67325317feb9d90ba3001abdf4a9718142bd"
+    },
+    "evidence/diagnostic-legacy/cleanup.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "121951f79730430f229beee2582a6237ecbe867c6597cd792f72d7149c422166",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/diagnostic-legacy/evidence-copy.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/diagnostic-legacy/exit-code.txt": {
+      "bytes": 2,
+      "mode": "verbatim",
+      "originalSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "evidence/diagnostic-legacy/isolation.json": {
+      "bytes": 325,
+      "mode": "selected fields",
+      "originalSha256": "f590a6f786a27cea558301a3cb55ae210c69545a0200587e651b2d6ed5ce3c74",
+      "sha256": "55e0d80d0bfbe6f50456c236f1c25ba6419db104c005b1b7c31e73c455ddb99f"
+    },
+    "evidence/diagnostic-legacy/runtime/peer-requests.jsonl": {
+      "bytes": 1757,
+      "mode": "verbatim",
+      "originalSha256": "2c8c8a29bf5381aa3f746d1a842e7fa83b32c309dd1b807c9fe4cc6d73974d66",
+      "sha256": "2c8c8a29bf5381aa3f746d1a842e7fa83b32c309dd1b807c9fe4cc6d73974d66"
+    },
+    "evidence/diagnostic-legacy/runtime/report.json": {
+      "bytes": 7172,
+      "mode": "verbatim",
+      "originalSha256": "df8f337373735278791791009a7931cb41e89eca716984c31be38b2f8ba4b676",
+      "sha256": "df8f337373735278791791009a7931cb41e89eca716984c31be38b2f8ba4b676"
+    },
+    "evidence/diagnostic-legacy/runtime/tool-observations.json": {
+      "bytes": 3387,
+      "mode": "verbatim",
+      "originalSha256": "bfd29e9ff493231567bc8d9b090690fb2f69c85f6a2696078ce7332d88a3df80",
+      "sha256": "bfd29e9ff493231567bc8d9b090690fb2f69c85f6a2696078ce7332d88a3df80"
+    },
+    "evidence/diagnostic-legacy/session-snapshots.json": {
+      "bytes": 1031,
+      "mode": "selected fields",
+      "originalSha256": null,
+      "sha256": "d7d15a8d440d5228fbc1aa99eaabdb1e469d9f6c82774566ef9b0d73d854891e"
+    },
+    "evidence/diagnostic-v1/cleanup.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "1bda1fc572d6ea8eec4b7977952c4c084c4fde1719e857eb657a95ebcf3c3cf3",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/diagnostic-v1/evidence-copy.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/diagnostic-v1/exit-code.txt": {
+      "bytes": 2,
+      "mode": "verbatim",
+      "originalSha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "evidence/diagnostic-v1/isolation.json": {
+      "bytes": 325,
+      "mode": "selected fields",
+      "originalSha256": "d6a575d82c52186de598817d9d6d6dadda01046d7476cb1d3301b69e03b15858",
+      "sha256": "55e0d80d0bfbe6f50456c236f1c25ba6419db104c005b1b7c31e73c455ddb99f"
+    },
+    "evidence/diagnostic-v1/runtime/peer-requests.jsonl": {
+      "bytes": 873,
+      "mode": "verbatim",
+      "originalSha256": "5eb62d1ac1dc1fdb88440909ac979ec98b6c5522d4b75db9575eaf70843b6bd9",
+      "sha256": "5eb62d1ac1dc1fdb88440909ac979ec98b6c5522d4b75db9575eaf70843b6bd9"
+    },
+    "evidence/diagnostic-v1/runtime/report.json": {
+      "bytes": 7167,
+      "mode": "verbatim",
+      "originalSha256": "dad523fdb44a8380077e46ea3c8c664d61f28706c3d7837fac3d5866f582c7bd",
+      "sha256": "dad523fdb44a8380077e46ea3c8c664d61f28706c3d7837fac3d5866f582c7bd"
+    },
+    "evidence/diagnostic-v1/runtime/tool-observations.json": {
+      "bytes": 3387,
+      "mode": "verbatim",
+      "originalSha256": "6deed75de641b6f9a79d76e70e77361dffd9e2ad537b29d4442a70875d588bb1",
+      "sha256": "6deed75de641b6f9a79d76e70e77361dffd9e2ad537b29d4442a70875d588bb1"
+    },
+    "evidence/diagnostic-v1/session-snapshots.json": {
+      "bytes": 1031,
+      "mode": "selected fields",
+      "originalSha256": null,
+      "sha256": "da4989614c1fcba64d5c8f46f30ee1d40d91250992d52c64b11f553c601d899e"
+    },
+    "evidence/images.json": {
+      "bytes": 842,
+      "mode": "selected fields",
+      "originalSha256": "e813dfe87cf823e03f978debbbd840fca85f35f0c6c180c1892c858d2c45e196",
+      "sha256": "6506afc7aed1a7fa570c1105eca5dacf911d404a6975f4ed5e715b6a44d27833"
+    },
+    "evidence/parent-files.json": {
+      "bytes": 4256,
+      "mode": "verbatim",
+      "originalSha256": "dd859c0697ca4c5509ced171673591f5fdc17d5361939e21c373325e578aeaab",
+      "sha256": "dd859c0697ca4c5509ced171673591f5fdc17d5361939e21c373325e578aeaab"
+    },
+    "evidence/parent-v1/cleanup.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "144f0a9bc9a691f8aa5e9cde80a2e252496277cc83f54e3e9c57f0b4e2aeb6ce",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/parent-v1/evidence-copy.json": {
+      "bytes": 36,
+      "mode": "selected fields",
+      "originalSha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41",
+      "sha256": "e6a10e00d2c33708d71cc4e9d9250d129e14cd0f1488869e828680c4c9b24b41"
+    },
+    "evidence/parent-v1/exit-code.txt": {
+      "bytes": 2,
+      "mode": "verbatim",
+      "originalSha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "evidence/parent-v1/isolation.json": {
+      "bytes": 325,
+      "mode": "selected fields",
+      "originalSha256": "79757ebfc4843d6220bb7af493971861d857e315070566fbea72511ebc3c701f",
+      "sha256": "2114134f86715a8448ce8fe3654f33c69dce6fcc8c3e5f982fee148fec5f3aa5"
+    },
+    "evidence/parent-v1/runtime/peer-requests.jsonl": {
+      "bytes": 494,
+      "mode": "verbatim",
+      "originalSha256": "fc4521b22817c380fc2757d3edd0534f7540777460d3d24ad4172674bdafd0ea",
+      "sha256": "fc4521b22817c380fc2757d3edd0534f7540777460d3d24ad4172674bdafd0ea"
+    },
+    "evidence/parent-v1/runtime/report.json": {
+      "bytes": 4888,
+      "mode": "verbatim",
+      "originalSha256": "6cbcfce302482dc16d47b7e26ae26b8642a17dd97870043f00175b4a19d7d3e0",
+      "sha256": "6cbcfce302482dc16d47b7e26ae26b8642a17dd97870043f00175b4a19d7d3e0"
+    },
+    "evidence/parent-v1/runtime/tool-observations.json": {
+      "bytes": 2098,
+      "mode": "verbatim",
+      "originalSha256": "619bc21cc3a26a4b15f0e64703136b576b87876b75195edb4abfffd37e08455b",
+      "sha256": "619bc21cc3a26a4b15f0e64703136b576b87876b75195edb4abfffd37e08455b"
+    },
+    "evidence/parent-v1/session-snapshots.json": {
+      "bytes": 687,
+      "mode": "selected fields",
+      "originalSha256": null,
+      "sha256": "071a8f5da98a45715134c87e28731fdaf9e2a08474d9f93259098a7a5306d5be"
+    },
+    "evidence/provenance.json": {
+      "bytes": 2313,
+      "mode": "verbatim",
+      "originalSha256": "1b97b2c19ed2d7e1d6c5a8bd8e2c8c29ed404a251a23ad44717cce56273459ba",
+      "sha256": "1b97b2c19ed2d7e1d6c5a8bd8e2c8c29ed404a251a23ad44717cce56273459ba"
+    },
+    "evidence/source-lineage.json": {
+      "bytes": 6155,
+      "mode": "selected fields",
+      "originalSha256": null,
+      "sha256": "798a1fd70964515a2bc8b24eb36e93dd019d0e65aa463c4bc6292b4494dc8794"
+    },
+    "evidence/source-verification-candidate.json": {
+      "bytes": 186,
+      "mode": "verbatim",
+      "originalSha256": "853cab61361c8c3f455f890a376ff4d8a714964d3f878256488267402587092c",
+      "sha256": "853cab61361c8c3f455f890a376ff4d8a714964d3f878256488267402587092c"
+    },
+    "evidence/source-verification-diagnostic.json": {
+      "bytes": 186,
+      "mode": "verbatim",
+      "originalSha256": "853cab61361c8c3f455f890a376ff4d8a714964d3f878256488267402587092c",
+      "sha256": "853cab61361c8c3f455f890a376ff4d8a714964d3f878256488267402587092c"
+    },
+    "evidence/source-verification-parent.json": {
+      "bytes": 124,
+      "mode": "verbatim",
+      "originalSha256": "e42b9205c1b7105e241cee4ebc1268001aa68ca1f04b8d574c4abd38c6c58b30",
+      "sha256": "e42b9205c1b7105e241cee4ebc1268001aa68ca1f04b8d574c4abd38c6c58b30"
+    },
+    "harness/run.mjs": {
+      "bytes": 17645,
+      "mode": "verbatim",
+      "originalSha256": "98e821749c146ab55908b44bf276b6e48f97af5b3644bfa8ffef4c2be2e3f6d1",
+      "sha256": "98e821749c146ab55908b44bf276b6e48f97af5b3644bfa8ffef4c2be2e3f6d1"
+    },
+    "run-proof.py": {
+      "bytes": 3519,
+      "mode": "verbatim",
+      "originalSha256": "a3ad6158305451ef1261fa63bf985c3c689c3ea69065d6b21ce830cff9a0a274",
+      "sha256": "a3ad6158305451ef1261fa63bf985c3c689c3ea69065d6b21ce830cff9a0a274"
+    },
+    "verify-evidence.py": {
+      "bytes": 4876,
+      "mode": "new handoff documentation or artifact verifier",
+      "sha256": "bcad3e3819ecd449a499000c2114f44585f922e51f5f11a85399a64b03df72cc"
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "Allowlisted synthetic lifecycle proof; no runtime state, raw logs, or unrelated environment inventory"
+}

@@ -1,0 +1,61 @@
+{
+  "commit": "e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7",
+  "files": {
+    "extensions/a2a/src/channel.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/extensions/a2a/src/channel.ts",
+      "sha256": "3d9f9cce63f8b0e34490bd92fdb54f431233c17657fc957c8a5684201918d304"
+    },
+    "extensions/a2a/src/task-actions.test.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/extensions/a2a/src/task-actions.test.ts",
+      "sha256": "d4631f27c0f7b1348522779e5946d7534d92671f769c569c794ade1a63a398ba"
+    },
+    "extensions/a2a/src/task-actions.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/extensions/a2a/src/task-actions.ts",
+      "sha256": "c0e0ce74b1a2df81837203809bbbb1ee74dcb53d231a37aa445257a265fcee82"
+    },
+    "extensions/a2a/src/task-receipts.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/extensions/a2a/src/task-receipts.ts",
+      "sha256": "6d9773dac9fb09a5e34f65295be248a562d2c3110d0356d9d8cd782ad354eb64"
+    },
+    "src/auto-reply/reply/agent-runner-utils.test.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/auto-reply/reply/agent-runner-utils.test.ts",
+      "sha256": "42429ba09bbc3c491131bfa80a6ed0f1f36a631d5cb9841c518c35a82fe80734"
+    },
+    "src/auto-reply/reply/agent-runner-utils.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/auto-reply/reply/agent-runner-utils.ts",
+      "sha256": "13e8f0ed95ce0e7b26210e54cfdd2716dfa2f0379900432bf1e9b3b3327f0ae9"
+    },
+    "src/channels/message/types.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/channels/message/types.ts",
+      "sha256": "79ab4a7a84ebc02211339eb4aae1a55cec5579546eb18c59921ff77ac66af699"
+    },
+    "src/channels/plugins/a2a-task-read.test.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/channels/plugins/a2a-task-read.test.ts",
+      "sha256": "4939c961904280aa691c6760efe4b7db199dbedf83ef32b4e87c094f6e5c1709"
+    },
+    "src/channels/plugins/types.core.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/channels/plugins/types.core.ts",
+      "sha256": "afdc7c13f26ef99c0de17ae651ac98f421259c585044353027bd9d6bce6349a3"
+    },
+    "src/gateway/message-action-turn-capability.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/gateway/message-action-turn-capability.ts",
+      "sha256": "1dfdf262e648bda362c171fd3e05336418fe1b72bd1e5b0a44de180523e45e85"
+    },
+    "src/gateway/server-methods/message-action-context.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/gateway/server-methods/message-action-context.ts",
+      "sha256": "83ba6ed58e657b3cb8bee8a678e71b4eb101c68becbe5c589c5a484b8ba7f328"
+    },
+    "src/gateway/server-methods/message-action-receipt-source.test.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/gateway/server-methods/message-action-receipt-source.test.ts",
+      "sha256": "85017019794f4988cebce7cc52d663dbab198c74abebafc34747efd420a4c702"
+    },
+    "src/gateway/server-methods/send.test-helpers.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/gateway/server-methods/send.test-helpers.ts",
+      "sha256": "bb2a84496de5ac754c5c78e8b83410c8d0786b81bc8b19d66150773ee30430e5"
+    },
+    "src/infra/outbound/message-action-contracts.ts": {
+      "url": "https://raw.githubusercontent.com/dankarization/openclaw/e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7/src/infra/outbound/message-action-contracts.ts",
+      "sha256": "928935758b454cc178420a8bcac12129d519105a281f3aadad3891ed691a795f"
+    }
+  }
+}

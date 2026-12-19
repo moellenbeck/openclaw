@@ -1,0 +1,107 @@
+{
+  "candidateCommit": "62678c1d413ef7ed08130bb47eeba966509eaab2",
+  "parentCommit": "e5d573bb76dee3cd9129c1d62262d2e1a5f5d1f7",
+  "archiveSha256": "f272cd8d0a9af3b37baa38747067789eca747daa472a6e59f02abef4fb6695e6",
+  "fullManifestHashes": {
+    "source-sha256.json": "821adb57fc5de16072465883a5b64270fcb864564788faa5f7feeb6be2745db4",
+    "parent-source-sha256.json": "e4014db137ed5305a226e0e9aea9c6db36b9697dd3b9913d236d568c27cd4b4c",
+    "diagnostic-source-sha256.json": "7de762c59e6753d393afd2ce37a8e16ce841076a94ef3b8dcf46f377e2c9d4ac"
+  },
+  "regularFileCount": 69848,
+  "parentChangedFiles": [
+    "extensions/a2a/src/task-actions.test.ts",
+    "extensions/a2a/src/task-receipts.ts",
+    "extensions/a2a/src/channel.ts",
+    "extensions/a2a/src/task-actions.ts",
+    "src/gateway/message-action-turn-capability.ts",
+    "src/infra/outbound/message-action-contracts.ts",
+    "src/auto-reply/reply/agent-runner-utils.test.ts",
+    "src/auto-reply/reply/agent-runner-utils.ts",
+    "src/gateway/server-methods/message-action-context.ts",
+    "src/gateway/server-methods/send.test-helpers.ts",
+    "src/gateway/server-methods/message-action-receipt-source.test.ts",
+    "src/channels/plugins/a2a-task-read.test.ts",
+    "src/channels/plugins/types.core.ts",
+    "src/channels/message/types.ts"
+  ],
+  "diagnosticChangedFiles": [
+    "src/gateway/server-methods/send.ts"
+  ],
+  "selectedSourceHashes": {
+    "extensions/a2a/src/channel.ts": {
+      "candidate": "88c060c0e19fb32e300d28b4a6adde79c686874a020a75a10d1ffd7e82c94516",
+      "parent": "3d9f9cce63f8b0e34490bd92fdb54f431233c17657fc957c8a5684201918d304",
+      "diagnostic": "88c060c0e19fb32e300d28b4a6adde79c686874a020a75a10d1ffd7e82c94516"
+    },
+    "extensions/a2a/src/task-actions.test.ts": {
+      "candidate": "789d6af641cd7f1bd4c10b9b844b35c490cfdc0d416113d44682b3ddb1a7a64a",
+      "parent": "d4631f27c0f7b1348522779e5946d7534d92671f769c569c794ade1a63a398ba",
+      "diagnostic": "789d6af641cd7f1bd4c10b9b844b35c490cfdc0d416113d44682b3ddb1a7a64a"
+    },
+    "extensions/a2a/src/task-actions.ts": {
+      "candidate": "fac6c9963bac32d50edc678109155959771418c38f890183a19befff84ce8a89",
+      "parent": "c0e0ce74b1a2df81837203809bbbb1ee74dcb53d231a37aa445257a265fcee82",
+      "diagnostic": "fac6c9963bac32d50edc678109155959771418c38f890183a19befff84ce8a89"
+    },
+    "extensions/a2a/src/task-receipts.ts": {
+      "candidate": "5a108baf071b4cfab09ea5e3d5e13e9f95f37648738390a7957f29fa2c36b895",
+      "parent": "6d9773dac9fb09a5e34f65295be248a562d2c3110d0356d9d8cd782ad354eb64",
+      "diagnostic": "5a108baf071b4cfab09ea5e3d5e13e9f95f37648738390a7957f29fa2c36b895"
+    },
+    "src/auto-reply/reply/agent-runner-utils.test.ts": {
+      "candidate": "9c55c0288c3e0e14e652cb5743b966d23b54e1f31f33b32914e21043b90f556b",
+      "parent": "42429ba09bbc3c491131bfa80a6ed0f1f36a631d5cb9841c518c35a82fe80734",
+      "diagnostic": "9c55c0288c3e0e14e652cb5743b966d23b54e1f31f33b32914e21043b90f556b"
+    },
+    "src/auto-reply/reply/agent-runner-utils.ts": {
+      "candidate": "332bb07047dc3ef960f20846a9f3b6afbdaf3aeacf75d8dd4bcd7e6053407837",
+      "parent": "13e8f0ed95ce0e7b26210e54cfdd2716dfa2f0379900432bf1e9b3b3327f0ae9",
+      "diagnostic": "332bb07047dc3ef960f20846a9f3b6afbdaf3aeacf75d8dd4bcd7e6053407837"
+    },
+    "src/channels/message/types.ts": {
+      "candidate": "35e52bb55d876f367314c11c26d6fcc7ec3cf23b6dfbde220238d489da8e3a02",
+      "parent": "79ab4a7a84ebc02211339eb4aae1a55cec5579546eb18c59921ff77ac66af699",
+      "diagnostic": "35e52bb55d876f367314c11c26d6fcc7ec3cf23b6dfbde220238d489da8e3a02"
+    },
+    "src/channels/plugins/a2a-task-read.test.ts": {
+      "candidate": "b3fed34475d21c72e0dd5032f555dc3e9c569d562027cd6513abbdc3c2c9c144",
+      "parent": "4939c961904280aa691c6760efe4b7db199dbedf83ef32b4e87c094f6e5c1709",
+      "diagnostic": "b3fed34475d21c72e0dd5032f555dc3e9c569d562027cd6513abbdc3c2c9c144"
+    },
+    "src/channels/plugins/types.core.ts": {
+      "candidate": "a3be6c711e345b338964770cc7f68b76914bc9b1eb4c6ff54e968b4090a28ba3",
+      "parent": "afdc7c13f26ef99c0de17ae651ac98f421259c585044353027bd9d6bce6349a3",
+      "diagnostic": "a3be6c711e345b338964770cc7f68b76914bc9b1eb4c6ff54e968b4090a28ba3"
+    },
+    "src/gateway/message-action-turn-capability.ts": {
+      "candidate": "1069ac1fa1735c2a18312f45c67bd831725c13735b99be97933acf203010019a",
+      "parent": "1dfdf262e648bda362c171fd3e05336418fe1b72bd1e5b0a44de180523e45e85",
+      "diagnostic": "1069ac1fa1735c2a18312f45c67bd831725c13735b99be97933acf203010019a"
+    },
+    "src/gateway/server-methods/message-action-context.ts": {
+      "candidate": "6efc2b148b60b6f05ff6ff5666368f1a61d178dc5346fc078847049fd31e871f",
+      "parent": "83ba6ed58e657b3cb8bee8a678e71b4eb101c68becbe5c589c5a484b8ba7f328",
+      "diagnostic": "6efc2b148b60b6f05ff6ff5666368f1a61d178dc5346fc078847049fd31e871f"
+    },
+    "src/gateway/server-methods/message-action-receipt-source.test.ts": {
+      "candidate": "e1768ec659653e8ee17d7fa5e49ddb4b42eb2e182a4e2d94e9104eee04684bf1",
+      "parent": "85017019794f4988cebce7cc52d663dbab198c74abebafc34747efd420a4c702",
+      "diagnostic": "e1768ec659653e8ee17d7fa5e49ddb4b42eb2e182a4e2d94e9104eee04684bf1"
+    },
+    "src/gateway/server-methods/send.test-helpers.ts": {
+      "candidate": "56b47d489890d3199c57ff59536e475495e8e00f4beeec4173050d6507e3730c",
+      "parent": "bb2a84496de5ac754c5c78e8b83410c8d0786b81bc8b19d66150773ee30430e5",
+      "diagnostic": "56b47d489890d3199c57ff59536e475495e8e00f4beeec4173050d6507e3730c"
+    },
+    "src/gateway/server-methods/send.ts": {
+      "candidate": "8a73611a8bdbe66c1591a551096694454e8c7e2530b3f997fb99dca16dfda150",
+      "parent": "8a73611a8bdbe66c1591a551096694454e8c7e2530b3f997fb99dca16dfda150",
+      "diagnostic": "7e4bdbf751aeeda0b5f8c4b92b1295cf11d7e8682df6c4bf5345feeb61436d83"
+    },
+    "src/infra/outbound/message-action-contracts.ts": {
+      "candidate": "d278673595a8869089d5910538ffac7ceb58597caf9e8e6dcade3daf2967852c",
+      "parent": "928935758b454cc178420a8bcac12129d519105a281f3aadad3891ed691a795f",
+      "diagnostic": "d278673595a8869089d5910538ffac7ceb58597caf9e8e6dcade3daf2967852c"
+    }
+  }
+}
