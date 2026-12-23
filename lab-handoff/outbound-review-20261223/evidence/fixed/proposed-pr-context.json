@@ -1,0 +1,11 @@
+{
+  "command": [
+    "env",
+    "GITHUB_EVENT_PATH=/tmp/review-policy/proposed-event.json",
+    "node",
+    "/tmp/review-policy/scripts/github/real-behavior-proof-check.mjs"
+  ],
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "seconds": 0.066
+}

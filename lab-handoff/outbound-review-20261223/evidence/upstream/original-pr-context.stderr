@@ -1,0 +1,1 @@
+::error title=PR context required::External PRs must include authored Evidence sections. Add a concise problem statement and the most useful validation evidence to the PR body. Focused tests, CI results, screenshots, recordings, terminal output, live observations, redacted logs, and artifact links all count.

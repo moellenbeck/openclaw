@@ -1,0 +1,13 @@
+{
+  "head": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "parent": "62678c1d413ef7ed08130bb47eeba966509eaab2",
+  "retainedImage": "sha256:6f79cbe66c4d37ad8df0d6ed1f1bd7ba986c0f68256faeb117027185340e9b0f",
+  "files": {
+    "upstream/src/gateway/server-methods/send.ts": "9ee451ebbbcaecdf47a2be21e3a2f13555db724a17f05a38be861480744a8769",
+    "upstream/src/channels/plugins/a2a-task-read.test.ts": "014762b22cc89cf98714ad5c71d9539b8ba1a57a873cd5e2e4c569302cedce4a",
+    "fixed/src/gateway/server-methods/send.ts": "9ee451ebbbcaecdf47a2be21e3a2f13555db724a17f05a38be861480744a8769",
+    "fixed/src/channels/plugins/a2a-task-read.test.ts": "bcf6bfc38a226dfd825dea5c179036c6fea44a45889518de9d6174bac9018ce4"
+  },
+  "upstreamFullManifestSha256": "dc9772f8301cb9bb8f08dc55740e8ef0133f77d8d3a77af258026e793f01559b",
+  "fixedFullManifestSha256": "62d5ad2745bdc73bf026cbd688f7006ca0be203c7edde454b79e4ca2cc6afa19"
+}

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.5 /work
+
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > binds a direct Gateway read to the redeemed lifecycle across a same-ID reset 4371ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > uses a v1 HTTP peer and rejects task-ID reassignment before read I/O 190ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > uses a legacy HTTP peer and rejects task-ID reassignment before read I/O 131ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID "peer-task" when the caller closes after peer acceptance 60ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID "" when the caller closes after peer acceptance 57ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID " " when the caller closes after peer acceptance 59ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID "unknown" when the caller closes after peer acceptance 59ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID "  UNKNOWN " when the caller closes after peer acceptance 51ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID "skipped" when the caller closes after peer acceptance 51ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > settles an accepted send with task ID "suppressed" when the caller closes after peer acceptance 49ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > does not expose a native send handler that bypasses core delivery 3ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > refuses required delivery before peer I/O 14ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > does not mint a receipt for a dry run or a receiptless sender 56ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > delivers a complete but unattested sender tuple without granting or retaining read authority 110ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > honors message_sending cancellation before A2A I/O and does not grant a receipt 18ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > sends only the hook-rewritten text and grants the originating session a receipt 54ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > allows the originating cross-channel session, not a guessed task ID in another session 57ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > denies another source or configured peer through host admission: {"sessionKey":"<redacted len=31>"} 53ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > denies another source or configured peer through host admission: {"sessionId":"<redacted len=19>"} 46ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > denies another source or configured peer through host admission: {"agentId":"another-agent"} 52ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > denies another source or configured peer through host admission: {"accountId":"another-account"} 44ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > denies another source or configured peer through host admission: {"params":{"to":"other"}} 47ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > refuses a read after the admitting plugin is revoked while provider I/O is pending 54ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > keeps a timed-out read on the original task without sending another message 54ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > rejects an unknown peer or task before any I/O without falling back to send 51ms
+ ✓  channels  src/channels/plugins/a2a-task-read.test.ts > A2A task reads through real host action admission > permits explicit host-attested operator reconciliation without a sender receipt 4ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  10:34:43
+   Duration  128.42s (transform 91%, tests 5%, import 2%, worker 1%, setup 1%)
+

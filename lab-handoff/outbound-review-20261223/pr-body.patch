@@ -1,0 +1,11 @@
+--- current-pr-body.md
++++ proposed-pr-body.md
+@@ -25,7 +25,7 @@
+   `extensions/a2a/message-tool-api.ts` carries the artifact type and is registered in the
+   message-tool artifact contract inventory.
+ 
+-## Review follow-up and verification
++## Evidence
+ 
+ ### Current revision `ab40f9f87bb4`
+ 

@@ -1,0 +1,9 @@
+{
+  "sourceCommit": "0a9532bce15469f32b6719c20a4db1e9b3f4645f",
+  "sourceParent": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "sourceCommitUrl": "https://github.com/moellenbeck/openclaw/commit/0a9532bce15469f32b6719c20a4db1e9b3f4645f",
+  "sourceFilesChanged": [
+    "src/channels/plugins/a2a-task-read.test.ts"
+  ],
+  "testFileSha256": "bcf6bfc38a226dfd825dea5c179036c6fea44a45889518de9d6174bac9018ce4"
+}

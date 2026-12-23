@@ -1,0 +1,167 @@
+{
+  "test-fix.patch": {
+    "source": "test-fix.patch",
+    "originalSha256": "e37bed75d0fbf9d7dea8fb446a93ae7da1e6079f013ab2b7db707b8aea921137",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/a2a-task-read.json": {
+    "source": "evidence/upstream/a2a-task-read.json",
+    "originalSha256": "b9e7ceb3f1abefdd87f3b47101b95498ee9ae57d2e09c88947eafc0a19e6cc9f",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/a2a-task-read.stdout": {
+    "source": "evidence/upstream/a2a-task-read.stdout",
+    "originalSha256": "7563d16cbd436b3fb0b8f0a95ec23029ea78ba43f7415096b500034527d29335",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/upstream/source-before.json": {
+    "source": "evidence/upstream/source-before.json",
+    "originalSha256": "3d127ff90ff509bce1a14a4cdbeb9bdba96f7ee452fec17aa4b49297b07e06e3",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/source-before.stdout": {
+    "source": "evidence/upstream/source-before.stdout",
+    "originalSha256": "248c9cba9123923e0498c658f7ba33a8ee6ff13862c28cd0feeacfd23d756b62",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/upstream/source-after.json": {
+    "source": "evidence/upstream/source-after.json",
+    "originalSha256": "1db2595f717e23bae312e5e970a3e06d51cc961d0a86d824be8a8e91f398570a",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/source-after.stdout": {
+    "source": "evidence/upstream/source-after.stdout",
+    "originalSha256": "248c9cba9123923e0498c658f7ba33a8ee6ff13862c28cd0feeacfd23d756b62",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/upstream/toolchain.json": {
+    "source": "evidence/upstream/toolchain.json",
+    "originalSha256": "33c3925feedd569cf598d4a90d3982ca0df89eac95d8005cdd14f13ad53e0728",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/toolchain.stdout": {
+    "source": "evidence/upstream/toolchain.stdout",
+    "originalSha256": "f54cb0d1e324f5b6558ea8f390649ec4d1884dd18dc84cb5c5a98267f00aa0be",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/upstream/original-pr-context.json": {
+    "source": "evidence/upstream/original-pr-context.json",
+    "originalSha256": "3b2f3221df5672d972e35fcabb34ffbb4216aa0e41c1f68282e3193d164da082",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/original-pr-context.stdout": {
+    "source": "evidence/upstream/original-pr-context.stdout",
+    "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/upstream/proposed-pr-context.json": {
+    "source": "evidence/upstream/proposed-pr-context.json",
+    "originalSha256": "5469c5f8e08c6c63f64af35d61d3cd3085ad9f90ac7cbecd3c35a4fb9a22b57c",
+    "transformation": "verbatim"
+  },
+  "evidence/upstream/proposed-pr-context.stdout": {
+    "source": "evidence/upstream/proposed-pr-context.stdout",
+    "originalSha256": "9f45f20ed0bae6134877fb5c1133ba38e3f0025a9bec73174a39e284f347f367",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/upstream/original-pr-context.stderr": {
+    "source": "evidence/upstream/original-pr-context.stderr",
+    "originalSha256": "d3fb89861e0f1a8421fa8150f3fcf4ea3268e678583a3e486dd53f0e10724b48",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/a2a-task-read.json": {
+    "source": "evidence/fixed/a2a-task-read.json",
+    "originalSha256": "4e80c56e0f1e298d84594aee57fd7ff55d285f9c1c6ab28f0c262f8a2702b7f3",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/a2a-task-read.stdout": {
+    "source": "evidence/fixed/a2a-task-read.stdout",
+    "originalSha256": "f6147342a268d449da15c7b7cda425d50b295a2292b9e1dde9de9cc6b1769186",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/source-before.json": {
+    "source": "evidence/fixed/source-before.json",
+    "originalSha256": "a056499ea40f77aad1b86a7ff9deceadf86113be418fc97d6dd7cfa4c02c2063",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/source-before.stdout": {
+    "source": "evidence/fixed/source-before.stdout",
+    "originalSha256": "248c9cba9123923e0498c658f7ba33a8ee6ff13862c28cd0feeacfd23d756b62",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/source-after.json": {
+    "source": "evidence/fixed/source-after.json",
+    "originalSha256": "714f30c17fe1e4694f9dd0d490ecb5548aba43decf720a010b633ddf0499d061",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/source-after.stdout": {
+    "source": "evidence/fixed/source-after.stdout",
+    "originalSha256": "248c9cba9123923e0498c658f7ba33a8ee6ff13862c28cd0feeacfd23d756b62",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/toolchain.json": {
+    "source": "evidence/fixed/toolchain.json",
+    "originalSha256": "2b720b840a490ec8b014d6316f4ecbd8adb160cdf3d898d51ba267c6ea2ee353",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/toolchain.stdout": {
+    "source": "evidence/fixed/toolchain.stdout",
+    "originalSha256": "f54cb0d1e324f5b6558ea8f390649ec4d1884dd18dc84cb5c5a98267f00aa0be",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/original-pr-context.json": {
+    "source": "evidence/fixed/original-pr-context.json",
+    "originalSha256": "b462e155c9a9ff596f801a131638eb14eed9edc63b21997be3ff97370b965eb1",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/original-pr-context.stdout": {
+    "source": "evidence/fixed/original-pr-context.stdout",
+    "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/proposed-pr-context.json": {
+    "source": "evidence/fixed/proposed-pr-context.json",
+    "originalSha256": "8e556ba46d0783720fbd920625013a5ef394940ebc1b2dd33f99fdef22f4ac44",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/proposed-pr-context.stdout": {
+    "source": "evidence/fixed/proposed-pr-context.stdout",
+    "originalSha256": "9f45f20ed0bae6134877fb5c1133ba38e3f0025a9bec73174a39e284f347f367",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/original-pr-context.stderr": {
+    "source": "evidence/fixed/original-pr-context.stderr",
+    "originalSha256": "d3fb89861e0f1a8421fa8150f3fcf4ea3268e678583a3e486dd53f0e10724b48",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/format.json": {
+    "source": "evidence/fixed/format.json",
+    "originalSha256": "7de42b3d5fac7db924919b6a7a504dd4f71b480926f9f39401a8e9a87e5d1a43",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/format.stdout": {
+    "source": "evidence/fixed/format.stdout",
+    "originalSha256": "b58f65035f7b28e4dac31f47c337bbdab0acfa0981330caf02a3dd867998b30d",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/fixed/lint.json": {
+    "source": "evidence/fixed/lint.json",
+    "originalSha256": "3c8846b5fe60359cfd4da488dee05daef0a86e38806d6fd7f95ff0ae8fa0c93b",
+    "transformation": "verbatim"
+  },
+  "evidence/fixed/lint.stdout": {
+    "source": "evidence/fixed/lint.stdout",
+    "originalSha256": "be2ba8df9d46fdaa9ae6613e02fecb0377e6d63b795a940abc2f8c1ab6cf10da",
+    "transformation": "ANSI color removal"
+  },
+  "evidence/intermediate/lint.json": {
+    "source": "evidence/improved/lint.json",
+    "originalSha256": "8feac1de56de2db5f804b09fecbd3ccaa6089db941e082becc3f143024109097",
+    "transformation": "verbatim"
+  },
+  "evidence/intermediate/lint.stdout": {
+    "source": "evidence/improved/lint.stdout",
+    "originalSha256": "cc5b958b2ee5da82e7b2ad6f423d717059bdd5805ec94367efbb62b6f77ae298",
+    "transformation": "ANSI color removal"
+  }
+}

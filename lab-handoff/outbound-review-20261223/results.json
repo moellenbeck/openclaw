@@ -1,0 +1,176 @@
+{
+  "head": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "runs": {
+    "upstream": {
+      "testsPassed": 26,
+      "sourceFilesVerified": 69848,
+      "steps": {
+        "source-before": {
+          "command": [
+            "node",
+            "/tmp/verify-review-source.mjs"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 19.176
+        },
+        "toolchain": {
+          "command": [
+            "sh",
+            "-c",
+            "node --version && pnpm --version && uname -sm"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 0.187
+        },
+        "original-pr-context": {
+          "command": [
+            "env",
+            "GITHUB_EVENT_PATH=/tmp/review-policy/original-event.json",
+            "node",
+            "/tmp/review-policy/scripts/github/real-behavior-proof-check.mjs"
+          ],
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "seconds": 0.077
+        },
+        "proposed-pr-context": {
+          "command": [
+            "env",
+            "GITHUB_EVENT_PATH=/tmp/review-policy/proposed-event.json",
+            "node",
+            "/tmp/review-policy/scripts/github/real-behavior-proof-check.mjs"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 0.06
+        },
+        "a2a-task-read": {
+          "command": [
+            "node",
+            "scripts/run-vitest.mjs",
+            "src/channels/plugins/a2a-task-read.test.ts",
+            "--maxWorkers=1"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 137.291
+        },
+        "source-after": {
+          "command": [
+            "node",
+            "/tmp/verify-review-source.mjs"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 15.11
+        }
+      }
+    },
+    "fixed": {
+      "testsPassed": 26,
+      "sourceFilesVerified": 69848,
+      "steps": {
+        "source-before": {
+          "command": [
+            "node",
+            "/tmp/verify-review-source.mjs"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 12.705
+        },
+        "toolchain": {
+          "command": [
+            "sh",
+            "-c",
+            "node --version && pnpm --version && uname -sm"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 0.129
+        },
+        "original-pr-context": {
+          "command": [
+            "env",
+            "GITHUB_EVENT_PATH=/tmp/review-policy/original-event.json",
+            "node",
+            "/tmp/review-policy/scripts/github/real-behavior-proof-check.mjs"
+          ],
+          "exitCode": 1,
+          "expectedExitCode": 1,
+          "seconds": 0.081
+        },
+        "proposed-pr-context": {
+          "command": [
+            "env",
+            "GITHUB_EVENT_PATH=/tmp/review-policy/proposed-event.json",
+            "node",
+            "/tmp/review-policy/scripts/github/real-behavior-proof-check.mjs"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 0.066
+        },
+        "a2a-task-read": {
+          "command": [
+            "node",
+            "scripts/run-vitest.mjs",
+            "src/channels/plugins/a2a-task-read.test.ts",
+            "--maxWorkers=1"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 91.625
+        },
+        "source-after": {
+          "command": [
+            "node",
+            "/tmp/verify-review-source.mjs"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 11.469
+        },
+        "format": {
+          "command": [
+            "node",
+            "scripts/run-format.mts",
+            "--check",
+            "src/channels/plugins/a2a-task-read.test.ts",
+            "src/gateway/server-methods/send.ts"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 3.332
+        },
+        "lint": {
+          "command": [
+            "node",
+            "scripts/run-oxlint.mjs",
+            "--openclaw-focused-config",
+            "--type-aware",
+            "--tsconfig",
+            "config/tsconfig/oxlint.json",
+            "--report-unused-disable-directives-severity",
+            "error",
+            "--threads=1",
+            "src/channels/plugins/a2a-task-read.test.ts",
+            "src/gateway/server-methods/send.ts"
+          ],
+          "exitCode": 0,
+          "expectedExitCode": 0,
+          "seconds": 17.322
+        }
+      }
+    }
+  },
+  "retainedIntermediateLintFailure": "typescript/no-misused-promises",
+  "limits": [
+    "No new packaged Gateway/reset proof",
+    "No hosted CI status changed",
+    "Retained Linux arm64 dependencies and SDK declarations",
+    "No full standalone TypeScript build"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "command": [
+    "sh",
+    "-c",
+    "node --version && pnpm --version && uname -sm"
+  ],
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "seconds": 0.129
+}

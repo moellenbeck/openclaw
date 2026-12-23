@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "scripts/run-vitest.mjs",
+    "src/channels/plugins/a2a-task-read.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "seconds": 91.625
+}

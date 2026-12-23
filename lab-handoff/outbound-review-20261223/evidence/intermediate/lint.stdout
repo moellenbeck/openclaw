@@ -1,0 +1,13 @@
+[plugin-sdk boundary dts] emitted 15400 files
+
+  x typescript(no-misused-promises): Promise returned in function argument where a void return was expected.
+     ,-[src/channels/plugins/a2a-task-read.test.ts:254:50]
+ 253 |       let contextId = "";
+ 254 |       const peer = createServer(async (req, res) => {
+     :                                                  ^|^
+     :                                                   `-- This callback has type `(req: IncomingMessage, res: ServerResponse<IncomingMessage> & { req: IncomingMessage; }) => Promise<void>`.
+ 255 |         const chunks: Buffer[] = [];
+     `----
+
+Found 0 warnings and 1 error.
+Finished in 34.3s on 2 files with 292 rules using 1 threads.

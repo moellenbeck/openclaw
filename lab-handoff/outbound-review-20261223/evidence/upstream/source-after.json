@@ -1,0 +1,9 @@
+{
+  "command": [
+    "node",
+    "/tmp/verify-review-source.mjs"
+  ],
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "seconds": 15.11
+}

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "node",
+    "scripts/run-oxlint.mjs",
+    "--openclaw-focused-config",
+    "--type-aware",
+    "--tsconfig",
+    "config/tsconfig/oxlint.json",
+    "--report-unused-disable-directives-severity",
+    "error",
+    "--threads=1",
+    "src/channels/plugins/a2a-task-read.test.ts",
+    "src/gateway/server-methods/send.ts"
+  ],
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "seconds": 17.322
+}
