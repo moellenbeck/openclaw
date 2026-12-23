@@ -1,0 +1,9 @@
+{
+  "image": "sha256:56aa601dd5d68dadfff482502696cafee45616eb09413eaaadca4bf4c2f483c9",
+  "network": "none",
+  "mounts": [],
+  "ports": [],
+  "user": "node",
+  "privileged": false,
+  "cleanupExitCode": 0
+}

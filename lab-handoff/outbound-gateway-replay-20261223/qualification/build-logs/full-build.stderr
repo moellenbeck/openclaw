@@ -1,0 +1,193 @@
+$ node --import ./scripts/tsx.mjs scripts/build-all.mts
+[build-all] native-protocol
+[build-all] native-protocol done in 128ms
+[build-all] runtime:scripts:check
+[build-all] runtime:scripts:check done in 3.36s
+[build-all] protocol-validators
+[build-all] protocol-validators done in 49ms
+[build-all] plugins:assets:build
+[clawrouter] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/clawrouter
+[crabbox] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/crabbox
+[deep-research] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/deep-research
+[knowledge] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/knowledge
+[mcp-relay] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/mcp-relay
+[memory-core] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/memory-core
+[nostr] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr
+[whatsapp] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp
+[workboard] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/workboard
+[x] build: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/x
+[build-all] plugins:assets:build done in 19s
+[build-all] tsdown-ai
+
+ WARN  TypeScript 7.0 does not yet have a stable API and is experimental. Some options will be unavailable.
+
+[build-all] tsdown-ai done in 24.5s
+[build-all] tsdown-packages
+
+ WARN  TypeScript 7.0 does not yet have a stable API and is experimental. Some options will be unavailable.
+
+[build-all] tsdown-packages done in 48.9s
+[build-all] tsdown
+[tsdown-build] still running pid=1293; no output for 30s
+[tsdown-build] still running pid=1293; no output for 30s
+node_modules/.pnpm/web-tree-sitter@0.27.2/node_modules/web-tree-sitter/web-tree-sitter.js (2365:30) [EVAL] Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+      ╭─[ node_modules/.pnpm/web-tree-sitter@0.27.2/node_modules/web-tree-sitter/web-tree-sitter.js:2365:31 ]
+      │
+ 2365 │           ASM_CONSTS[start] = eval(func);
+      │                               ──┬─
+      │                                 ╰─── Use of direct `eval` here.
+      │
+      │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+──────╯
+
+node_modules/.pnpm/web-tree-sitter@0.27.2/node_modules/web-tree-sitter/web-tree-sitter.js (2388:32) [EVAL] Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+      ╭─[ node_modules/.pnpm/web-tree-sitter@0.27.2/node_modules/web-tree-sitter/web-tree-sitter.js:2388:33 ]
+      │
+ 2388 │           moduleExports[name] = eval(func);
+      │                                 ──┬─
+      │                                   ╰─── Use of direct `eval` here.
+      │
+      │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+──────╯
+
+extensions/browser/src/browser/page-function-runtime.ts (12:31) [EVAL] Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+    ╭─[ extensions/browser/src/browser/page-function-runtime.ts:12:32 ]
+    │
+ 12 │     const candidate: unknown = eval(`"use strict";\n(${options.fnSource})`);
+    │                                ──┬─
+    │                                  ╰─── Use of direct `eval` here.
+    │
+    │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+────╯
+
+node_modules/.pnpm/playwright-core@1.66.0_patch_hash=fdeec25fd120cf31abf3401c951b6c37e9cde3c03abd745381a3afd5abaf5631/node_modules/playwright-core/lib/coreBundle.js (70081:28) [EVAL] Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+       ╭─[ node_modules/.pnpm/playwright-core@1.66.0_patch_hash=fdeec25fd120cf31abf3401c951b6c37e9cde3c03abd745381a3afd5abaf5631/node_modules/playwright-core/lib/coreBundle.js:70081:29 ]
+       │
+ 70081 │               const value = eval(`(${expr})`);
+       │                             ──┬─
+       │                               ╰─── Use of direct `eval` here.
+       │
+       │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+───────╯
+
+node_modules/.pnpm/playwright-core@1.66.0_patch_hash=fdeec25fd120cf31abf3401c951b6c37e9cde3c03abd745381a3afd5abaf5631/node_modules/playwright-core/lib/coreBundle.js (70088:28) [EVAL] Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+       ╭─[ node_modules/.pnpm/playwright-core@1.66.0_patch_hash=fdeec25fd120cf31abf3401c951b6c37e9cde3c03abd745381a3afd5abaf5631/node_modules/playwright-core/lib/coreBundle.js:70088:29 ]
+       │
+ 70088 │               const value = eval(`(${expr})`);
+       │                             ──┬─
+       │                               ╰─── Use of direct `eval` here.
+       │
+       │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+───────╯
+
+[tsdown-build] still running pid=1293; no output for 53s
+[tsdown-build] still running pid=1293; no output for 60s
+[tsdown-build] still running pid=1293; no output for 60s
+extensions/browser/src/browser/page-function-runtime.ts (12:31) [EVAL] Use of direct `eval` function is strongly discouraged as it poses security risks and may cause issues with minification.
+    ╭─[ extensions/browser/src/browser/page-function-runtime.ts:12:32 ]
+    │
+ 12 │     const candidate: unknown = eval(`"use strict";\n(${options.fnSource})`);
+    │                                ──┬─
+    │                                  ╰─── Use of direct `eval` here.
+    │
+    │ Help: Consider using indirect eval. For more information, check the documentation: https://rolldown.rs/guide/troubleshooting#avoiding-direct-eval
+────╯
+
+[tsdown-build] still running pid=1293; no output for 34s
+[tsdown-build] still running pid=1293; no output for 30s
+[build-all] tsdown done in 6m 4.1s
+[build-all] external-plugins:local-dist
+[plugin-npm-runtime-build] build assets diffs: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts curated
+[plugin-npm-runtime-build] build assets diffs-language-pack: node --import tsx ../../scripts/build-diffs-viewer-runtime.mts full
+[plugin-npm-runtime-build] build assets discord: node --import ../../scripts/tsx.mjs ../../scripts/build-discord-activity-sdk.mts
+[build-all] external-plugins:local-dist done in 22.1s
+[build-all] write-unified-entry-dts
+[tsdown-unified] openclaw-dts: cache miss (record-unavailable)
+
+ WARN  TypeScript 7.0 does not yet have a stable API and is experimental. Some options will be unavailable.
+
+[tsdown-build] still running pid=1569; no output for 59s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 60s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 60s
+[tsdown-build] still running pid=1569; no output for 30s
+[tsdown-build] still running pid=1569; no output for 30s
+[build-all] write-unified-entry-dts done in 7m 41.1s
+[build-all] check-cli-bootstrap-imports
+[build-all] check-cli-bootstrap-imports done in 8.96s
+[build-all] plugins:assets:copy
+[browser] copy: node scripts/copy-chrome-extension.mjs
+[clawrouter] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/clawrouter --copy
+[crabbox] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/crabbox --copy
+[deep-research] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/deep-research --copy
+[knowledge] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/knowledge --copy
+[mcp-relay] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/mcp-relay --copy
+[memory-core] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/memory-core --copy
+[nostr] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/nostr --copy
+[whatsapp] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/whatsapp --copy
+[workboard] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/workboard --copy
+[x] copy: cd ../.. && node --import ./scripts/tsx.mjs scripts/build-plugin-control-ui.mts extensions/x --copy
+[build-all] plugins:assets:copy done in 2.06s
+[build-all] runtime-postbuild
+[plugin-control-plane-loads] verified 59 built modules with native require and checked doctor closures
+runtime-postbuild: 14 phases completed in 5323ms (slowest: built plugin control-plane loads 1716ms)
+[build-all] runtime-postbuild done in 6.17s
+[build-all] build-stamp
+[build-all] ui:build
+[build-all] build-stamp done in 39ms
+[build-all] runtime-postbuild-stamp
+[build-all] runtime-postbuild-stamp done in 9ms
+`output.codeSplitting.groups[1].name` is a function. Set `output.codeSplitting.groups[1].debugName` so the bundler timing report can identify this group.
+[plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "/home/node/source/packages/media-core/src/mime.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin rolldown:vite-resolve] Module "node:path" has been externalized for browser compatibility, imported by "/home/node/source/packages/media-core/src/file-name.ts". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 1024 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[INEFFECTIVE_DYNAMIC_IMPORT] src/app/server-prefs-reconcile.ts is dynamically imported by src/app/app-shell-gateway.ts but also statically imported by src/app/bootstrap.ts, src/app/server-prefs-drain.ts, src/app/server-prefs-write-batch.ts, src/pages/config/config-page-preferences.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/sidebar-attention.tsx is dynamically imported by src/app/navigation-surface-view.tsx, src/pages/custodian/custodian-page.tsx but also statically imported by src/components/app-sidebar-owner.tsx, src/components/app-sidebar-render.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/components/sidebar-snapshot-data.ts is dynamically imported by src/pages/chat/session-snapshot-database.ts, src/pages/chat/session-snapshot-prewarm.ts but also statically imported by src/components/sidebar-snapshot-model.ts, src/components/sidebar-snapshot.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/chat/session-snapshot-store.ts is dynamically imported by src/pages/chat/chat-snapshot-prewarm.ts, src/pages/chat/route-loader-short-cache.ts, src/pages/chat/session-snapshot-prewarm.ts but also statically imported by src/components/sidebar-snapshot.ts, src/pages/chat/chat-page-state.ts, src/pages/chat/chat-pane-runtime-view.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/lib/chat/outbox-store-projection.ts is dynamically imported by src/app/app-host.tsx but also statically imported by src/lib/chat/outbox-attention.ts, src/pages/chat/chat-outbox-drain.ts, src/pages/chat/chat-outbox-owner.ts, src/pages/chat/chat-outbox-resume.ts, src/pages/chat/chat-outbox-scopes.ts, ..., dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/lib/chat/composer-draft-store.runtime.ts is dynamically imported by src/lib/chat/outbox-store-projection.ts, src/pages/chat/chat-outbox-recovery.tsx, src/pages/chat/components/chat-async-question-draft.ts, src/pages/chat/durable-composer-persistence.ts, src/pages/new-session/draft-persistence.ts but also statically imported by src/lib/chat/composer-draft-retirement.runtime.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/chat/components/chat-divider.tsx is dynamically imported by src/pages/chat/components/chat-transcript-rows.ts but also statically imported by src/pages/chat/components/chat-notice-view.tsx, src/pages/chat/components/chat-system-events.tsx, src/pages/custodian/custodian-surface.tsx, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/chat/chat-send-queue-state.ts is dynamically imported by src/pages/chat/initial-turn-handoff-admission.ts but also statically imported by src/pages/chat/chat-outbox-readiness.ts, src/pages/chat/chat-send-actions.ts, src/pages/chat/chat-send-delivery.runtime.ts, src/pages/chat/chat-send-delivery.ts, src/pages/chat/chat-send-queue-runtime.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/chat/chat-send-actions.ts is dynamically imported by src/pages/chat/initial-turn-handoff-admission.ts but also statically imported by src/pages/chat/chat-live-events.runtime.ts, src/pages/chat/chat-pane-context.ts, src/pages/chat/chat-pane-lifecycle.ts, src/pages/chat/chat-pane-render.ts, src/pages/chat/chat-pane-retained-presentation.ts, ..., dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/pages/chat/chat-model-recovery.runtime.ts is dynamically imported by src/pages/chat/chat-session.ts but also statically imported by src/pages/chat/chat-send-delivery.runtime.ts, dynamic import will not move module into another chunk.
+
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 24.9s of this 29.1s build (86%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin control-ui-precompressed-assets writeBundle (44%, 12.7s, 1 call)
+  - plugin control-ui-isolated-desktop-runtime resolveDynamicImport (7%, 2.1s, 733 calls)
+  - plugin vite:asset-import-meta-url transform (4%, 1.3s, 4 calls)
+  - plugin vite:worker load (4%, 1.2s, 1 call)
+  - plugin vite:build-import-analysis generateBundle (4%, 1.1s, 1 call)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+5 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin solid transform (6120 calls)
+  - plugin control-ui-locale-modules load (45 calls)
+  - plugin vite:asset load (22 calls)
+  … and 2 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+[build-all] ui:build done in 34.1s
+[build-all] write-build-info
+[build-all] write-build-info done in 111ms
+[build-all] write-cli-startup-metadata
+[build-all] write-cli-startup-metadata done in 4.17s
+[build-all] phase timings: total 16m 39.2s; slowest write-unified-entry-dts 7m 41.1s; tsdown 6m 4.1s; tsdown-packages 48.9s; ui:build 34.1s; tsdown-ai 24.5s; external-plugins:local-dist 22.1s; plugins:assets:build 19s; check-cli-bootstrap-imports 8.96s; runtime-postbuild 6.17s; write-cli-startup-metadata 4.17s; runtime:scripts:check 3.36s; plugins:assets:copy 2.06s; native-protocol 128ms; write-build-info 111ms; protocol-validators 49ms; build-stamp 39ms; runtime-postbuild-stamp 9ms

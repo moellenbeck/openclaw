@@ -1,0 +1,20 @@
+{
+  "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-e13fc9dc-85cd-4591-92c1-d3fbd4d710a4",
+  "before": {
+    "sessionId": "563cef28-c968-4361-90c4-fea58cbb5c63",
+    "lifecycleRevision": null
+  },
+  "reset": {
+    "sessionId": "563cef28-c968-4361-90c4-fea58cbb5c63",
+    "lifecycleRevision": "af281695-0194-4ff0-8427-fed3d9b665ce"
+  },
+  "afterNewTurn": {
+    "sessionId": "563cef28-c968-4361-90c4-fea58cbb5c63",
+    "lifecycleRevision": "af281695-0194-4ff0-8427-fed3d9b665ce"
+  },
+  "originalOutputSha256": {
+    "sessions-before-reset.stdout": "3f16a776b5b855b689d841d248bfccd407c0f6c4c9548055f401e0f2ff4651a2",
+    "actual-sessions-reset.stdout": "5b0027d1b01629335bfcf43fb5b34d9f8e1cb38b15b993e6a4ba02638f22b7e7",
+    "sessions-after-reset-turn.stdout": "8ee9ace55993bc1b2682a53b3a0bc6e2782fae1e8de42ee27f04112acb57bbf9"
+  }
+}

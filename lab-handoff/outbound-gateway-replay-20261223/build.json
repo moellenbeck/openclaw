@@ -1,0 +1,29 @@
+{
+  "head": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "image": "sha256:3a47ae7904e0e15ac4cef2e232da895ebee7fdde7865557229541e48340c66a5",
+  "baseImage": "sha256:6f79cbe66c4d37ad8df0d6ed1f1bd7ba986c0f68256faeb117027185340e9b0f",
+  "build": {
+    "command": [
+      "env",
+      "GIT_COMMIT=ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+      "pnpm",
+      "build"
+    ],
+    "exitCode": 0,
+    "seconds": 306.266
+  },
+  "sourceBefore": {
+    "commit": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "archiveSha256": "f272cd8d0a9af3b37baa38747067789eca747daa472a6e59f02abef4fb6695e6",
+    "checked": 69848,
+    "mismatches": []
+  },
+  "sourceAfter": {
+    "commit": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "archiveSha256": "f272cd8d0a9af3b37baa38747067789eca747daa472a6e59f02abef4fb6695e6",
+    "checked": 69848,
+    "mismatches": []
+  },
+  "toolchain": "v24.22.1\n12.15.0\nLinux aarch64\n",
+  "sourceManifestSha256": "dc9772f8301cb9bb8f08dc55740e8ef0133f77d8d3a77af258026e793f01559b"
+}

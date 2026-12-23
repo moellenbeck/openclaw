@@ -1,0 +1,15 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "--workdir",
+    "/work",
+    "6c011283e81de49051843945f3138cf15848cd6609855b3c56d5e6f4318aff6d",
+    "env",
+    "GIT_COMMIT=ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "pnpm",
+    "build"
+  ],
+  "exitCode": 0,
+  "seconds": 1004.159
+}

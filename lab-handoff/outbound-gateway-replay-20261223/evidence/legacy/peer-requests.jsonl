@@ -1,0 +1,14 @@
+{"id":"dc35229a-a311-4cc3-8eeb-5ead99093593","method":"SendMessage","version":"1.0","taskId":null,"at":"2026-12-23T12:21:21.712Z"}
+{"id":"7563fdb7-262d-4947-8aac-18d4bd2a4406","method":"message/send","version":"0.3","taskId":null,"at":"2026-12-23T12:21:21.717Z"}
+{"id":"bc4017dc-99fe-4062-a8b4-098a6b2fd932","method":"GetTask","version":"1.0","taskId":"synthetic-remote-task-1","at":"2026-12-23T12:21:22.225Z"}
+{"id":"bc4017dc-99fe-4062-a8b4-098a6b2fd932","method":"tasks/get","version":"0.3","taskId":"synthetic-remote-task-1","at":"2026-12-23T12:21:22.227Z"}
+{"id":"6dba2ca0-4db6-4ec5-b4b9-7e2cab46b37a","method":"SendMessage","version":"1.0","taskId":null,"at":"2026-12-23T12:21:24.285Z"}
+{"id":"3c49a8ef-f8dc-414a-b2f4-b7eb0611c3be","method":"message/send","version":"0.3","taskId":null,"at":"2026-12-23T12:21:24.287Z"}
+{"id":"b4e72d22-282c-40f8-8669-f80dfb858273","method":"GetTask","version":"1.0","taskId":"synthetic-remote-task-1","at":"2026-12-23T12:21:29.966Z"}
+{"id":"b4e72d22-282c-40f8-8669-f80dfb858273","method":"tasks/get","version":"0.3","taskId":"synthetic-remote-task-1","at":"2026-12-23T12:21:29.968Z"}
+{"id":"901afb67-ed41-4550-8c06-e65749f68d91","method":"GetTask","version":"1.0","taskId":"synthetic-remote-task-2","at":"2026-12-23T12:21:30.234Z"}
+{"id":"901afb67-ed41-4550-8c06-e65749f68d91","method":"tasks/get","version":"0.3","taskId":"synthetic-remote-task-2","at":"2026-12-23T12:21:30.235Z"}
+{"id":"8f6f4f96-1f47-4364-9d3d-43e58c93b9de","method":"SendMessage","version":"1.0","taskId":null,"at":"2026-12-23T12:21:30.867Z"}
+{"id":"194886aa-17d9-477f-a22d-54c47b14b20a","method":"message/send","version":"0.3","taskId":null,"at":"2026-12-23T12:21:30.870Z"}
+{"id":"3d1241e4-fab4-41a2-8354-e439ad4ffdac","method":"GetTask","version":"1.0","taskId":"synthetic-remote-task-3","at":"2026-12-23T12:21:31.322Z"}
+{"id":"3d1241e4-fab4-41a2-8354-e439ad4ffdac","method":"tasks/get","version":"0.3","taskId":"synthetic-remote-task-3","at":"2026-12-23T12:21:31.324Z"}

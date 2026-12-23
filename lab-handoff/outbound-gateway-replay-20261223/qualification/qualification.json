@@ -1,0 +1,90 @@
+{
+  "cleanCheckoutBeforeAndAfter": true,
+  "localQualificationCommit": "6a36e55ea397294146051ce2e849c348f3e15019",
+  "localCommitIsNotAPublicGitReference": true,
+  "publishedRecipeBytesMatchExecutedRecipe": true,
+  "sourceCommit": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "sourceFilesVerified": 69848,
+  "freshInstall": {
+    "resolved": 1469,
+    "reused": 0,
+    "downloaded": 1469,
+    "added": 1469,
+    "seconds": 49.31
+  },
+  "fullBuildSeconds": 1004.159,
+  "runs": {
+    "v1": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 45.436,
+      "peerMethods": {
+        "SendMessage": 3,
+        "GetTask": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    },
+    "legacy": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 46.825,
+      "peerMethods": {
+        "SendMessage": 3,
+        "message/send": 3,
+        "GetTask": 4,
+        "tasks/get": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    }
+  },
+  "protectedLabContainersUnchanged": 8,
+  "missingFixtureCleanup": {
+    "nonzeroExit": 1,
+    "cleanupExitCode": 0,
+    "ownedContainerRemoved": true,
+    "targetRuntimeStarted": false
+  },
+  "existingOutputRefusal": {
+    "nonzeroExit": 1,
+    "existingDirectoryRefused": true,
+    "orchestratorSha256": "8c2b6b93c7bac6465cac7ee782ebb336d8dd36984d9345ae66f8db4fd3cd2179"
+  },
+  "interruptionCleanup": {
+    "signal": "SIGTERM",
+    "orchestratorForwardedInterruption": true,
+    "runtimeWasRunning": true,
+    "nonzeroExit": -2,
+    "cleanupExitCode": 0,
+    "ownedContainerRemoved": true,
+    "fixture": "synthetic timer process; no OpenClaw Gateway execution",
+    "orchestratorSha256": "8c2b6b93c7bac6465cac7ee782ebb336d8dd36984d9345ae66f8db4fd3cd2179",
+    "runnerSha256": "4f3b41097b18ae31f0721ac3da38382f3820278b2ed3c2d1d0b9d7ffdad1152b"
+  },
+  "independentMaintainerExecution": false,
+  "hostedCiAttestation": false,
+  "qualificationEnvironment": {
+    "hostPlatform": "macOS-26.6.2-arm64-arm-64bit",
+    "hostPython": "3.9.6",
+    "docker": {
+      "ServerVersion": "29.10.2",
+      "OSType": "linux",
+      "Architecture": "aarch64",
+      "NCPU": 10,
+      "MemTotal": 16745758720
+    }
+  }
+}

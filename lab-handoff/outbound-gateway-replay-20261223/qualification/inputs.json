@@ -1,0 +1,12 @@
+{
+  "source": {
+    "commit": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "url": "https://codeload.github.com/dankarization/openclaw/tar.gz/ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "sha256": "fb9014c629f5b46c25f6df0dd0c7d74e88e0e84afd93444f41bdcb6e1a4dfd55"
+  },
+  "nodeImage": "docker.io/library/node:24.22.1-trixie@sha256:e8bc2eedd0e82fb45a4d9a68aff03d1fbe478fc5794a67d7dc06b72a2caaa2ec",
+  "platform": "linux/arm64",
+  "nodeVersion": "v24.22.1",
+  "pnpmVersion": "12.15.0",
+  "sourceFiles": 69848
+}

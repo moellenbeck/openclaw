@@ -1,0 +1,34 @@
+{
+  "head": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "image": "sha256:56aa601dd5d68dadfff482502696cafee45616eb09413eaaadca4bf4c2f483c9",
+  "baseImage": "docker.io/library/node:24.22.1-trixie@sha256:e8bc2eedd0e82fb45a4d9a68aff03d1fbe478fc5794a67d7dc06b72a2caaa2ec",
+  "build": {
+    "command": [
+      "docker",
+      "exec",
+      "--workdir",
+      "/work",
+      "6c011283e81de49051843945f3138cf15848cd6609855b3c56d5e6f4318aff6d",
+      "env",
+      "GIT_COMMIT=ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+      "pnpm",
+      "build"
+    ],
+    "exitCode": 0,
+    "seconds": 1004.159
+  },
+  "sourceBefore": {
+    "commit": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "archiveSha256": "fb9014c629f5b46c25f6df0dd0c7d74e88e0e84afd93444f41bdcb6e1a4dfd55",
+    "checked": 69848,
+    "mismatches": []
+  },
+  "sourceAfter": {
+    "commit": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+    "archiveSha256": "fb9014c629f5b46c25f6df0dd0c7d74e88e0e84afd93444f41bdcb6e1a4dfd55",
+    "checked": 69848,
+    "mismatches": []
+  },
+  "toolchain": "v24.22.1\n12.15.0\nLinux aarch64\n",
+  "sourceManifestSha256": "842f645ad32624b1648217190bf1b46daa667585719c9dcad4a4a440b042868e"
+}

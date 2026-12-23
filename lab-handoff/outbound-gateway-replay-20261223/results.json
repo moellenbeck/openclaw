@@ -1,0 +1,45 @@
+{
+  "head": "ab40f9f87bb426aadad9a548b8b57ed2aa4af781",
+  "image": "sha256:3a47ae7904e0e15ac4cef2e232da895ebee7fdde7865557229541e48340c66a5",
+  "fullBuildPassed": true,
+  "sourceFilesVerified": 69848,
+  "runs": {
+    "v1": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 44.902,
+      "peerMethods": {
+        "SendMessage": 3,
+        "GetTask": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    },
+    "legacy": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 36.968,
+      "peerMethods": {
+        "SendMessage": 3,
+        "message/send": 3,
+        "GetTask": 4,
+        "tasks/get": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    }
+  },
+  "protectedLabContainersUnchanged": 8
+}

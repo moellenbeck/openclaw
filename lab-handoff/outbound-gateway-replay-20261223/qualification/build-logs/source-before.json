@@ -1,0 +1,13 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "--workdir",
+    "/work",
+    "6c011283e81de49051843945f3138cf15848cd6609855b3c56d5e6f4318aff6d",
+    "node",
+    "/tmp/verify-source.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 10.731
+}

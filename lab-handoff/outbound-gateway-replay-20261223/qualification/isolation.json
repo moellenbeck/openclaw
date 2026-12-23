@@ -1,0 +1,8 @@
+{
+  "user": "node",
+  "mounts": [],
+  "ports": [],
+  "networksDuringBuild": [],
+  "freshDependencies": true,
+  "publicBaseImage": "docker.io/library/node:24.22.1-trixie@sha256:e8bc2eedd0e82fb45a4d9a68aff03d1fbe478fc5794a67d7dc06b72a2caaa2ec"
+}

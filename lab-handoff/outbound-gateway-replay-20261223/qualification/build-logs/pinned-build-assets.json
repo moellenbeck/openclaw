@@ -1,0 +1,17 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "--workdir",
+    "/work",
+    "6c011283e81de49051843945f3138cf15848cd6609855b3c56d5e6f4318aff6d",
+    "node",
+    "--import",
+    "./scripts/tsx.mjs",
+    "--input-type=module",
+    "-e",
+    "import { prepareWorkerDarwinNativeAssets } from './scripts/lib/fs-safe-worker-native-assets.mts'; import { resolveFsSafePackageManifest } from './scripts/lib/fs-safe-windows-helper-asset.mts'; const assets = await prepareWorkerDarwinNativeAssets(process.cwd(), resolveFsSafePackageManifest(process.cwd())); console.log(JSON.stringify(assets.map(({fileName, sha256}) => ({fileName, sha256}))));"
+  ],
+  "exitCode": 0,
+  "seconds": 1.39
+}

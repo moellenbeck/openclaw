@@ -1,0 +1,74 @@
+{
+  "build-logs/cold-install.stdout": {
+    "originalSha256": "4774375ea4cffb566122ea6309260f279158555d08091f34f76292f9b11540f0",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/cold-install.stderr": {
+    "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/cold-install.json": {
+    "originalSha256": "36c304b896d0b7944f942abdc9a14ec300b5a82c3be90c2060df09428beac074",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/full-build.stdout": {
+    "originalSha256": "4d81a4c3ca375715814d1d29e56b62e3734b3a19b076a08ac3d49780d5d18e72",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/full-build.stderr": {
+    "originalSha256": "14bc5f47d075eabd0685330ddcae1b9e396a928e1776fd5659da5f0acc3e44bd",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/full-build.json": {
+    "originalSha256": "b44835abbecbabce1cb091ff01d00a6e68582441406c7a7831c2abd2a75ea954",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/source-before.stdout": {
+    "originalSha256": "b1230ad24f6033f7b44dcac98a2c40b81c843496487151cca5b4fba4a9de7bcb",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/source-before.stderr": {
+    "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/source-before.json": {
+    "originalSha256": "14e9375f9564338b1f469bdf5fa7385cdda1f053ee8e84c31338028aac119631",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/source-after.stdout": {
+    "originalSha256": "b1230ad24f6033f7b44dcac98a2c40b81c843496487151cca5b4fba4a9de7bcb",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/source-after.stderr": {
+    "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/source-after.json": {
+    "originalSha256": "25bcbd8b008baeb676acb576d59295ebaeb78f3e98f283fe86bbe160ffce3b40",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/toolchain.stdout": {
+    "originalSha256": "f54cb0d1e324f5b6558ea8f390649ec4d1884dd18dc84cb5c5a98267f00aa0be",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/toolchain.stderr": {
+    "originalSha256": "9536a7ebf7c2a7989a68fef67583abb32ebb6c3a46e2d6ef0240388ce03c481c",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/toolchain.json": {
+    "originalSha256": "ccc1cf330cd44dca39a21e88141aec979bedf8eb97e665379b7463ab2e6f2d1e",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/pinned-build-assets.stdout": {
+    "originalSha256": "afdb2b138d33ff94de2df0ca7fe630ac39b669cd97a26f4c0c5c36d926a9b170",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/pinned-build-assets.stderr": {
+    "originalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  },
+  "build-logs/pinned-build-assets.json": {
+    "originalSha256": "e56ae384114e5a392c05dce4df8449205cd43d5b08c5489ddb57d39f85ec9ea8",
+    "transformation": "ANSI color and trailing horizontal whitespace removal"
+  }
+}

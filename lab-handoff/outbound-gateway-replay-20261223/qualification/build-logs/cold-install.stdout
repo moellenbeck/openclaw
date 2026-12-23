@@ -1,0 +1,300 @@
+Scope: all 214 workspace projects
+. pnpm:devPreinstall$ node scripts/check-install-dependency-ownership.mjs
+. pnpm:devPreinstall: Done
+. preinstall$ node scripts/preinstall-package-manager-warning.mjs
+. preinstall: Done
+? Verifying lockfile against supply-chain policies (1740 entries)...
+Packages are copied from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/node/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Downloading @tloncorp/tlon-skill-linux-arm64@0.9.2: 0.00 B/37.53 MB
+Progress: resolved 1469, reused 0, downloaded 224, added 224
+Downloading @microsoft/mxc-sdk@0.9.0: 0.00 B/37.36 MB
+Downloading node-pty@1.2.0-beta.15: 0.00 B/7.15 MB
+Downloading @lancedb/lancedb-linux-arm64-gnu@0.41.0: 0.00 B/127.32 MB
+Downloading @microsoft/copilot-sdk-linux-arm64@2.0.10: 0.00 B/104.66 MB
+Downloading @oxlint/binding-linux-arm64-gnu@1.89.0: 0.00 B/6.02 MB
+Downloading @oxlint/binding-linux-arm64-gnu@1.89.0: 1.90 MB/6.02 MB
+Downloading @openai/codex@0.179.0-linux-arm64: 0.00 B/164.36 MB
+Downloading @trycua/cua-driver-linux-arm64-gnu@0.37.0: 0.00 B/16.43 MB
+Progress: resolved 1469, reused 0, downloaded 640, added 622
+Downloading @rolldown/binding-linux-arm64-gnu@1.2.18: 0.00 B/8.34 MB
+Downloading @anthropic-ai/claude-agent-sdk-linux-arm64@0.3.312: 0.00 B/133.29 MB
+Progress: resolved 1469, reused 0, downloaded 812, added 800
+Downloading @tsrs/linux-arm64-gnu@0.18.0-ts7.1.0-dev.20260929: 0.00 B/18.01 MB
+Downloading onnxruntime-node@1.31.1: 0.00 B/115.39 MB
+Downloading @oxlint-tsgolint/linux-arm64@7.0.2005: 0.00 B/7.24 MB
+Progress: resolved 1469, reused 0, downloaded 896, added 887
+Progress: resolved 1469, reused 0, downloaded 928, added 928
+Progress: resolved 1469, reused 0, downloaded 1042, added 1024
+Progress: resolved 1469, reused 0, downloaded 1097, added 1088
+Downloading @typescript/typescript-linux-arm64@7.1.0-dev.20261028.1: 0.00 B/9.41 MB
+Downloading jscpd-linux-arm64-gnu@5.4.3: 0.00 B/9.98 MB
+Progress: resolved 1469, reused 0, downloaded 1165, added 1152
+Progress: resolved 1469, reused 0, downloaded 1168, added 1152
+✓ Lockfile passes supply-chain policies (1740 entries in 17.5s)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1469, reused 0, downloaded 1204, added 1184
+Progress: resolved 1469, reused 0, downloaded 1216, added 1209
+Progress: resolved 1469, reused 0, downloaded 1248, added 1247
+Progress: resolved 1469, reused 0, downloaded 1344, added 1324
+Progress: resolved 1469, reused 0, downloaded 1446, added 1440
+Progress: resolved 1469, reused 0, downloaded 1461, added 1440
+Downloading @openai/codex@0.179.0-linux-arm64: 99.30 MB/164.36 MB
+Downloading @openai/codex@0.179.0-linux-arm64: 121.96 MB/164.36 MB
+Downloading @openai/codex@0.179.0-linux-arm64: 146.63 MB/164.36 MB
+Downloading @lancedb/lancedb-linux-arm64-gnu@0.41.0: 66.69 MB/127.32 MB
+Downloading @lancedb/lancedb-linux-arm64-gnu@0.41.0: 88.35 MB/127.32 MB
+Downloading @lancedb/lancedb-linux-arm64-gnu@0.41.0: 111.35 MB/127.32 MB
+Downloading @anthropic-ai/claude-agent-sdk-linux-arm64@0.3.312: 63.07 MB/133.29 MB
+Downloading @anthropic-ai/claude-agent-sdk-linux-arm64@0.3.312: 89.42 MB/133.29 MB
+Downloading @anthropic-ai/claude-agent-sdk-linux-arm64@0.3.312: 108.36 MB/133.29 MB
+Downloading @anthropic-ai/claude-agent-sdk-linux-arm64@0.3.312: 130.23 MB/133.29 MB
+Downloading onnxruntime-node@1.31.1: 76.02 MB/115.39 MB
+Downloading onnxruntime-node@1.31.1: 108.79 MB/115.39 MB
+Progress: resolved 1469, reused 0, downloaded 1469, added 1458
+Progress: resolved 1469, reused 0, downloaded 1469, added 1462
+Progress: resolved 1469, reused 0, downloaded 1469, added 1466
+Packages: +1469
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 1469, reused 0, downloaded 1469, added 1469, done
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall$ node download-lib.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+.../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Downloading lib matrix-sdk-crypto.linux-arm64-gnu.node from https://github.com/matrix-org/matrix-rust-sdk-crypto-nodejs/releases/download/v0.6.6/matrix-sdk-crypto.linux-arm64-gnu.node
+.../node_modules/@tloncorp/tlon-skill postinstall$ node scripts/postinstall.js
+.../node_modules/node-pty install: > Checking prebuilds...
+.../node_modules/node-pty install: Done
+.../node_modules/node-pty postinstall$ node scripts/post-install.js
+.../node_modules/baileys preinstall$ node ./engine-requirements.js
+.../node_modules/@tloncorp/tlon-skill postinstall: [tlon-skill] Binary ready: /home/node/source/node_modules/.pnpm/@tloncorp+tlon-skill-linux-arm64@0.9.2/node_modules/@tloncorp/tlon-skill-linux-arm64/tlon
+.../node_modules/@tloncorp/tlon-skill postinstall: Done
+.../node_modules/node-pty postinstall: > Cleaning release folder...
+.../node_modules/node-pty postinstall: > Moving conpty.dll...
+.../node_modules/node-pty postinstall:   SKIPPED (not Windows)
+.../node_modules/node-pty postinstall: Done
+.../node_modules/baileys preinstall: Done
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: 0 b/s - 88.2% [18.8 MB/21.3 MB]
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Download Completed
+.../@matrix-org/matrix-sdk-crypto-nodejs postinstall: Done
+Agent skills awaiting approval: @copilotkit/aimock, @solidjs/web, acpx, chrome-devtools-mcp, solid-js.
+Run "pnpm approve" to review them.
+. postinstall$ node scripts/postinstall-bundled-plugins.mjs
+. postinstall: Done
+. prepare$ node scripts/prepare-git-hooks.mjs
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/predicates.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/approval-result-validators.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/audit-run-validators.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/migration-api.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-diagnostics.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-credentials.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-plugin-skills.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-presence.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-skill-library.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-system-event.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-web-search.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-exec-approval.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/schema-worker-gateway-tool.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-placement-validators.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/session-result-validators.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/system-run-execution-context.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/terminal-validators.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-agents.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-conversations.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-integrations.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-operations.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-sessions.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-users-channel-identity.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workers.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/validators-workspaces.d.ts
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.js
+. prepare: [gateway:validators] updated packages/gateway-protocol/src/compiled/protocol.generated/worker-response-validators.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/activity.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/approvals.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/session-input.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/transcript.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/history-state.d.ts
+. prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.js
+. prepare: [ui:validators] updated packages/gateway-protocol/src/compiled/sender-identity.d.ts
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.js
+. prepare: [ui:validators] updated ui/src/lib/protocol-validators.generated/board.d.ts
+. prepare: [native-protocol] swift: generated
+. prepare: [native-protocol] kotlin: generated
+. prepare: Done
+
+dependencies:
++ @agentclientprotocol/sdk 2.1.0
++ @anthropic-ai/sdk 0.137.0
++ @babel/generator 8.1.3
++ @babel/parser 8.1.3
++ @babel/traverse 8.1.3
++ @clack/core 1.6.0
++ @clack/prompts 1.9.0
++ @earendil-works/pi-tui 1.4.0
++ @google/genai 3.9.0
++ @grammyjs/transformer-throttler 1.2.1
++ @homebridge/ciao 1.3.12
++ @lydell/node-pty 1.2.0-beta.18
++ @modelcontextprotocol/client 2.4.0
++ @modelcontextprotocol/core 2.4.0
++ @modelcontextprotocol/node 2.1.2
++ @modelcontextprotocol/sdk 1.32.2
++ @modelcontextprotocol/server 2.4.0
++ @mozilla/readability 0.6.0
++ @openclaw/ai <- packages/ai
++ @openclaw/fs-safe 0.28.2
++ @openclaw/proc-safe 0.7.0
++ @openclaw/proxyline 0.4.3
++ @opentelemetry/semantic-conventions 1.44.0
++ @resvg/resvg-js 2.6.2
++ @silvia-odwyer/photon-node 0.3.4
++ @trycua/cua-driver 0.37.0
++ @types/pg 8.23.1
++ acorn 8.19.0
++ agentprofiles 0.2.0
++ chalk 6.0.1
++ chrome-devtools-mcp 1.12.0
++ clawpdf 0.3.4
++ commander 15.1.0
++ croner 10.0.1
++ diff 9.0.0
++ dotenv 18.0.10
++ esbuild 0.28.2
++ execa 10.2.1
++ express 5.3.0
++ fast-uri 4.2.4
++ file-type 22.3.0
++ grammy 1.48.0
++ hosted-git-info 10.1.1
++ htmlparser2 12.0.0
++ iconv-lite 0.7.3
++ ignore 7.0.17
++ import-meta-resolve 4.2.0
++ jiti 2.7.0
++ json5 2.2.3
++ jszip 3.10.2
++ kysely 0.29.9
++ linkedom 0.18.15
++ minimatch 10.2.6
++ node-edge-tts 1.2.12
++ npm 12.2.1
++ openai 7.68.0
++ p-limit 7.3.3
++ p-map 7.1.1
++ parse5 8.0.1
++ partial-json 0.1.7
++ pg 8.23.1
++ playwright-core 1.66.0
++ proxy-from-env 2.1.0
++ rastermill 0.4.2
++ semver 7.8.6
++ tslog 5.5.0
++ typebox 1.4.5
++ undici 8.14.1
++ web-push 3.6.7
++ web-tree-sitter 0.27.2
++ ws 8.23.0
++ yaml 2.9.1
++ zod 4.6.7
++ zod-to-json-schema 3.25.2
+
+optionalDependencies:
++ sqlite-vec 0.1.9
+
+devDependencies:
++ @babel/types 8.1.3
++ @copilotkit/aimock 1.48.1
++ @mdx-js/mdx 3.1.1
++ @mistralai/mistralai 3.5.0
++ @openclaw/crabline 0.2.4
++ @openclaw/fs-safe-captured-0.27.1 <- @openclaw/fs-safe 0.27.1
++ @openclaw/session-url-contract <- packages/session-url-contract
++ @opentelemetry/sdk-node 0.223.2
++ @pnpm/parse-overrides 1001.0.4
++ @shikijs/core 4.6.0
++ @shikijs/engine-javascript 4.6.0
++ @shikijs/engine-oniguruma 4.6.0
++ @sindresorhus/slugify 3.0.1
++ @types/express 5.0.6
++ @types/hosted-git-info 3.0.5
++ @types/jsdom 30.0.0
++ @types/markdown-it 14.2.0
++ @types/mdast 4.0.4
++ @types/node 26.6.11
++ @types/semver 7.8.0
++ @types/web-push 3.6.4
++ @types/ws 8.18.2
++ @vitest/browser-playwright 5.0.5
++ @vitest/coverage-v8 5.0.5
++ acpx 0.26.0
++ ajv 8.20.0
++ apache-arrow 21.2.0
++ baileys 7.0.0-rc14
++ entities 9.0.0
++ highlight.js 11.12.0
++ ipaddr.js 2.5.0
++ jscpd 5.4.3
++ jsdom 30.1.3
++ libdeflate 0.1.0
++ markdown-it 15.0.3
++ markdown-it-anchor 10.1.0
++ marked 18.3.0
++ minipass 7.1.3
++ nostr-tools 2.26.1
++ oxfmt 0.74.0
++ oxlint 1.89.0
++ oxlint-tsgolint 7.0.2005
++ pako 3.0.3
++ playwright 1.66.0
++ postcss 8.5.33
++ postcss-selector-parser 7.2.1
++ qrcode 1.5.4
++ shiki 4.6.0
++ signal-utils 0.21.1
++ sigstore 5.0.1
++ string-width 8.3.0
++ stylelint 17.16.0
++ stylelint-config-recommended 18.0.0
++ tar 8.0.5
++ tinyglobby 0.2.17
++ tree-sitter-bash 0.25.1
++ tsdown 0.23.4
++ tsrs 0.18.0-ts7.1.0-dev.20260929
++ tsx 4.23.15
++ typescript 7.1.0-dev.20261028.1
++ unrun 0.3.1
++ vite 8.3.7
++ vitest 5.0.5
+
+Done in 49.1s using pnpm v12.15.0
