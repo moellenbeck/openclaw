@@ -1,0 +1,10 @@
+{
+  "command": [
+    "env",
+    "A2A_FEATURE=streaming",
+    "node",
+    "/tmp/a2a-feature-proof.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 29.679
+}

@@ -1,0 +1,11 @@
+{"name":"fresh-state-initialized","at":"2026-12-27T09:39:44.159Z"}
+{"name":"gateway-ready","at":"2026-12-27T09:40:07.130Z","pid":2719}
+{"name":"seed-completed","at":"2026-12-27T09:40:27.613Z","taskId":"3da3e804-ae02-469d-bdf0-7b08888b8aba"}
+{"name":"native-model-request-held","at":"2026-12-27T09:40:32.238Z","call":2}
+{"name":"rotation-written-via-normal-config-file","at":"2026-12-27T09:40:32.390Z"}
+{"name":"reload-observed-with-admitted-work","at":"2026-12-27T09:40:35.905Z","decision":"deferred","heldDisconnected":false}
+{"name":"admitted-batch-completed","at":"2026-12-27T09:40:36.339Z","taskId":"33f5b9f5-ea25-40d7-940a-0e08e70e6d05","modelCalls":2}
+{"name":"reload-applied","at":"2026-12-27T09:40:36.951Z","channelRestartObserved":true}
+{"name":"new-auth-old-auth-peer-isolation-replay-verified","at":"2026-12-27T09:40:36.981Z","modelCalls":2}
+{"name":"fresh-run-after-reload-completed","at":"2026-12-27T09:40:38.195Z","modelCalls":3}
+{"success":true,"report":"/home/node/a2a-reactivation-proof/report.json"}

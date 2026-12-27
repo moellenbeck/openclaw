@@ -1,0 +1,59 @@
+[test] starting test/vitest/vitest.plugins.config.ts
+[vitest] test runtime: Node 24.22.1
+[vitest-workers] local cache hit after 4412ms
+[vitest-workers] reused local compiler outputs
+[vitest-workers] prepared d069c3b9c9f8 in 4474ms (17426 inputs, 8947 outputs)
+[test] starting test/vitest/vitest.extensions.config.ts
+[vitest] test runtime: Node 24.22.1
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] extensions/a2a/src/channel.test.ts: retiring openclaw.sessionStateNotices
+
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.sessionStateNotices
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.exec-approvals
+[sqlite-test-lifecycle] extensions/a2a/src/gateway.test.ts: retiring openclaw.stateDomainPublication.workspace-state
+
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/protocol.test.ts: retiring openclaw.agentDatabaseBorrowers
+
+[vitest-workers] verifying completed generation before cleanup
+[vitest-workers] retained completed compiler outputs for reuse
+[test] passed 2 Vitest shards in 38.19s

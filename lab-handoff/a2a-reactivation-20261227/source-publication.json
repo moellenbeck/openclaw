@@ -1,0 +1,32 @@
+[
+  {
+    "variant": "recovery",
+    "sha": "11aee2a0da9dccf3429358ac4c995114267a46a6",
+    "status": "ahead",
+    "ahead": 22059,
+    "behind": 0,
+    "mergeBase": "c49e8189c7c3f37b1ffab19931a670a339180d53",
+    "original": "c49e8189c7c3f37b1ffab19931a670a339180d53",
+    "verifiedFastForward": true
+  },
+  {
+    "variant": "streaming",
+    "sha": "b956afb2ab04cfb9ad5d6892f2f8af195f9d0de8",
+    "status": "ahead",
+    "ahead": 22060,
+    "behind": 0,
+    "mergeBase": "1a38621ed0f051fcfff51ff2ed5e3885160c613c",
+    "original": "1a38621ed0f051fcfff51ff2ed5e3885160c613c",
+    "verifiedFastForward": true
+  },
+  {
+    "variant": "cancellation",
+    "sha": "b179824e5afcc32c7b1f1d0c23835f8fc2dae0e9",
+    "status": "ahead",
+    "ahead": 22060,
+    "behind": 0,
+    "mergeBase": "a3ebd8f73a961daad496e35e32641f9ed8ca2f16",
+    "original": "a3ebd8f73a961daad496e35e32641f9ed8ca2f16",
+    "verifiedFastForward": true
+  }
+]

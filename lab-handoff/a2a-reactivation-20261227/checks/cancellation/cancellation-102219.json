@@ -1,0 +1,17 @@
+{
+  "command": [
+    "env",
+    "OPENCLAW_VITEST_RUNTIME=node",
+    "node",
+    "scripts/run-vitest.mjs",
+    "extensions/a2a/src/http.test.ts",
+    "extensions/a2a/src/inbound.test.ts",
+    "extensions/a2a/src/task-store.test.ts",
+    "src/auto-reply/reply/reply-source-binding.test.ts",
+    "src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts",
+    "src/plugins/runtime/runtime-channel.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 1,
+  "seconds": 204.321
+}

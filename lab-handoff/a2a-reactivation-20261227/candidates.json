@@ -1,0 +1,35 @@
+{
+  "recovery": {
+    "branch": "codex/a2a-recovery-integration-20261227",
+    "commit": "11aee2a0da9dccf3429358ac4c995114267a46a6",
+    "tree": "8ee3404ac20ca170ada55acd1d5f1b82c4b73cd6",
+    "parents": [
+      "ff374cfdd1d915c0a99197972b968334998d9235",
+      "2a4db244e616540c3ee89c7478e48a1b0bc8c9fd"
+    ],
+    "changedFiles": 25,
+    "testedBase": "2a4db244e616540c3ee89c7478e48a1b0bc8c9fd"
+  },
+  "streaming": {
+    "branch": "codex/a2a-streaming-integration-20261227",
+    "commit": "b956afb2ab04cfb9ad5d6892f2f8af195f9d0de8",
+    "tree": "b1ee71a5c2eb4338d27f04b57a072834ad66dc61",
+    "parents": [
+      "1a38621ed0f051fcfff51ff2ed5e3885160c613c",
+      "11aee2a0da9dccf3429358ac4c995114267a46a6"
+    ],
+    "changedFiles": 39,
+    "testedBase": "2a4db244e616540c3ee89c7478e48a1b0bc8c9fd"
+  },
+  "cancellation": {
+    "branch": "codex/a2a-cancellation-integration-20261227",
+    "commit": "b179824e5afcc32c7b1f1d0c23835f8fc2dae0e9",
+    "tree": "8711b82d6e735f5ed7bbad60d6a18452bfd9c894",
+    "parents": [
+      "a3ebd8f73a961daad496e35e32641f9ed8ca2f16",
+      "11aee2a0da9dccf3429358ac4c995114267a46a6"
+    ],
+    "changedFiles": 37,
+    "testedBase": "2a4db244e616540c3ee89c7478e48a1b0bc8c9fd"
+  }
+}

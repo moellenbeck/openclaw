@@ -1,0 +1,42 @@
+{
+  "variant": "cancellation",
+  "startedAt": "2026-12-27T09:58:04.629Z",
+  "stages": [
+    {
+      "name": "fresh-state-initialized",
+      "at": "2026-12-27T09:58:32.249Z"
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-27T09:58:41.695Z",
+      "pid": 2928
+    },
+    {
+      "name": "native-model-request-held",
+      "at": "2026-12-27T09:58:47.413Z",
+      "call": 1
+    },
+    {
+      "name": "exact-source-cancel-model-closure-neighbor-and-replay",
+      "at": "2026-12-27T09:58:48.399Z",
+      "taskId": "05030dfe-eb13-4193-832e-08c9ac6549e2",
+      "neighborId": "42aadec9-d851-4828-953c-b4e102063a9f",
+      "modelCalls": 2
+    }
+  ],
+  "modelCalls": 2,
+  "success": true,
+  "gatewayExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2026-12-27T09:58:49.404Z",
+  "reloadLog": [
+    "[gateway] startup phase: cli.main.gateway-run-reload-environment starting total=4002.0ms",
+    "[gateway] startup phase: cli.main.gateway-run-reload-environment 0.4ms total=4002.4ms start=4002.0ms rssMb=551.8 heapUsedMb=200.4 workers=2 workerHeapSamples=2/2 workerHeapMb=104.3 workerHeapSource=cached",
+    "2026-12-27T09:58:41.007+00:00 [gateway] http server listening (4 plugins: a2a, memory-core, openai, skill-workshop; 4.2s)",
+    "2026-12-27T09:58:41.007+00:00 [gateway] log file: /home/node/a2a-feature-proof/state/logs/openclaw-2026-12-27.log",
+    "2026-12-27T09:58:41.645+00:00 [a2a] [default] starting account (reason: startup)",
+    "2026-12-27T09:58:47.604+00:00 [turn/execution] visible channel turn dispatched with no queued reply payloads: channel=a2a messageId=unknown sessionKey=agent:main:a2a:default:direct:alpha:proof-shared-context cause=skipped:reply_operation_aborted"
+  ]
+}

@@ -1,0 +1,62 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/node/source[39m
+
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > requests original recorded custody only at the actual marked restart admission 2245ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > limits restart discovery to the default store being admitted 18ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > retains restart work across readable but write-pending preparation (prepared) 1489ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > retains restart work across readable but write-pending preparation (managed) 1310ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > retains restart work across readable but write-pending preparation (crash) 2040ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > retains restart work across readable but write-pending preparation (slow-crash) 3671ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > retains restart work across readable but write-pending preparation (failed) 256ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > bounds orphan recovery to the predecessor and settles abandoned runs (crash) 2447ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > bounds orphan recovery to the predecessor and settles abandoned runs (markers) 5429ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > bounds orphan recovery to the predecessor and settles abandoned runs (failed-preparation) 4796ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > bounds orphan recovery to the predecessor and settles abandoned runs (clean-or-unknown) 3372ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not mark a archived hidden message wait 456ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not mark a incognito hidden message wait 362ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > selects only an unambiguous live execution alongside an older wait (concurrent: false) 3310ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > selects only an unambiguous live execution alongside an older wait (concurrent: true) 3514ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (before) 4462ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (during) 5333ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (independent) 3790ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (independent-during) 3332ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (child) 2863ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (staged-child) 3030ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (finished-child) 2595ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (staged-nonchild) 2419ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (retired-child) 2242ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (reset-child) 3288ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (new-arrival) 2730ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (retired) 2665ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (replaced) 2403ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > does not resume a reset backend while preserving other work (unrelated-nonwriter) 2725ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > recovers an unstarted WebChat turn only from its queue (prior writer: false) 2981ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > recovers an unstarted WebChat turn only from its queue (prior writer: true) 2978ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > clears a staged turn's restart marker without replacing the previous result 2943ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > selects retained restart work at the restart marker snapshot 3506ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > selects retained user work at the restart marker snapshot 499ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > selects retained completed work at the restart marker snapshot 437ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > keeps completed reply roots unmarked while accepted inputs remain durable 3284ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > marks ordinary conversations without inheriting cron or external execution ownership 4922ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > records a visible refusal for consumed and queued inputs when their owner cannot resume 6114ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > fails a captured browser-copilot send instead of running without its live binding 3560ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > refuses recent source-less legacy cycles once and settles crash inputs 4373ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a run interrupted under scope token-a only at startup scope token-a 4523ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a turn interrupted under scope token-a only at startup scope token-a 3456ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a run interrupted under scope token-a only at startup scope token-b 4130ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a turn interrupted under scope token-a only at startup scope token-b 4377ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a run interrupted under scope undefined only at startup scope token-b 6035ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a run interrupted under scope token-a only at startup scope undefined 3113ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a run interrupted under scope undefined only at startup scope undefined 3060ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.test.ts > resumes a turn interrupted under scope undefined only at startup scope undefined 3060ms
+ ✓  gateway-database-workers  src/gateway/session-lifecycle-state.worker.test.ts > commits lifecycle in one request while preserving a queued goal update 3610ms
+ ✓  gateway-database-workers  src/gateway/session-lifecycle-state.worker.test.ts > does not finish a replacement session while the terminal write is pending 2524ms
+ ✓  gateway-database-workers  src/gateway/session-lifecycle-state.worker.test.ts > retains missed shutdown markers in terminal writes without marking resets or other owners 2692ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.a2a.test.ts > settles A2A lifecycle and queued inputs without admitting new work (crash) 6634ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.a2a.test.ts > settles A2A lifecycle and queued inputs without admitting new work (graceful-marker) 3300ms
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m   Start at [22m 09:27:19
+[2m   Duration [22m 203.90s[2m (tests 81%, transform 13%, import 4%, worker 1%)[22m
+

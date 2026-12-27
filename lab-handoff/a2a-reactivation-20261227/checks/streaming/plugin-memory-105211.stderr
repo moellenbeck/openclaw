@@ -1,0 +1,2 @@
+$ node --import ./scripts/tsx.mjs scripts/profile-extension-memory.mts -- --extension a2a --skip-combined --concurrency 1
+[extension-memory] unqualified screening: source identity unavailable or tracked source dirty; canonical build identity unavailable

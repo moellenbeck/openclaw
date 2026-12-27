@@ -1,0 +1,165 @@
+[test] starting test/vitest/vitest.auto-reply.config.ts
+[vitest] test runtime: Node 24.22.1
+[vitest-workers] local cache hit after 7338ms
+[vitest-workers] reused local compiler outputs
+[vitest-workers] prepared d8a9a2d2b2fd in 7459ms (17426 inputs, 8947 outputs)
+[vitest] still running with no output for 30000ms.
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateReadWorkers
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.sessionStateNotices
+[sqlite-test-lifecycle] src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts: retiring openclaw.sessionPlacementAdmissionState
+
+[test] starting test/vitest/vitest.plugins.config.ts
+[vitest] test runtime: Node 24.22.1
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m plugins [49m[39m src/plugins/runtime/runtime-channel.test.ts[2m > [22minbound dispatch[2m > [22mretains the queued consumer until its cancellation borrow is returned (success)
+[41m[1m FAIL [22m[49m [30m[45m plugins [49m[39m src/plugins/runtime/runtime-channel.test.ts[2m > [22minbound dispatch[2m > [22mretains the queued consumer until its cancellation borrow is returned (refused)
+[41m[1m FAIL [22m[49m [30m[45m plugins [49m[39m src/plugins/runtime/runtime-channel.test.ts[2m > [22minbound dispatch[2m > [22mretains the queued consumer until its cancellation borrow is returned (failed)
+[31m[1mAssertionError[22m: expected [Function] to throw an error[39m
+
+[32m- Expected:[39m
+null
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/plugins/runtime/runtime-channel.test.ts:[2m372:41[22m[39m
+    [90m370|[39m         }
+    [90m371|[39m         [34mexpect[39m(owner[33m.[39mhasRetainedConsumers)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m372|[39m         [34mexpect[39m(() [33m=>[39m [34mcancel[39m[33m![39m(() [33m=>[39m {}))[33m.[39m[34mtoThrow[39m([32m"consumer is closed"[39m)[33m;[39m
+    [90m   |[39m                                         [31m^[39m
+    [90m373|[39m         [34mexpect[39m(nativeCancel)[33m.[39m[34mtoHaveBeenCalledOnce[39m()[33m;[39m
+    [90m374|[39m       } [35mfinally[39m {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: Plugin owned-channel consumer is closed[39m
+[90m [2m❯[22m Object.run src/plugins/plugin-instance.ts:[2m373:15[22m[39m
+[90m [2m❯[22m Object.retain src/plugins/runtime/runtime-channel.ts:[2m225:16[22m[39m
+[90m [2m❯[22m src/plugins/runtime/runtime-channel.ts:[2m183:37[22m[39m
+[90m [2m❯[22m src/plugins/runtime/runtime-channel.test.ts:[2m372:22[22m[39m
+[90m [2m❯[22m Proxy.assertThrows node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m2877:5[22m[39m
+[90m [2m❯[22m Proxy.methodWrapper node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m1737:25[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m1707:12[22m[39m
+[90m [2m❯[22m Proxy.overwritingMethodWrapper node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m1796:33[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m2004:114[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m1659:14[22m[39m
+
+[31mThis error originated in "[1msrc/plugins/runtime/runtime-channel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mretains the queued consumer until its cancellation borrow is returned (success)[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: Plugin owned-channel consumer is closed[39m
+[90m [2m❯[22m Object.run src/plugins/plugin-instance.ts:[2m373:15[22m[39m
+[90m [2m❯[22m Object.retain src/plugins/runtime/runtime-channel.ts:[2m225:16[22m[39m
+[90m [2m❯[22m src/plugins/runtime/runtime-channel.ts:[2m183:37[22m[39m
+[90m [2m❯[22m src/plugins/runtime/runtime-channel.test.ts:[2m372:22[22m[39m
+[90m [2m❯[22m Proxy.assertThrows node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m2877:5[22m[39m
+[90m [2m❯[22m Proxy.methodWrapper node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m1737:25[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m1707:12[22m[39m
+[90m [2m❯[22m Proxy.overwritingMethodWrapper node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m1796:33[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m2004:114[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m1659:14[22m[39m
+
+[31mThis error originated in "[1msrc/plugins/runtime/runtime-channel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mretains the queued consumer until its cancellation borrow is returned (refused)[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+
+[31m⎯⎯⎯⎯[39m[1m[41m Unhandled Rejection [49m[22m[31m⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: Plugin owned-channel consumer is closed[39m
+[90m [2m❯[22m Object.run src/plugins/plugin-instance.ts:[2m373:15[22m[39m
+[90m [2m❯[22m Object.retain src/plugins/runtime/runtime-channel.ts:[2m225:16[22m[39m
+[90m [2m❯[22m src/plugins/runtime/runtime-channel.ts:[2m183:37[22m[39m
+[90m [2m❯[22m src/plugins/runtime/runtime-channel.test.ts:[2m372:22[22m[39m
+[90m [2m❯[22m Proxy.assertThrows node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m2877:5[22m[39m
+[90m [2m❯[22m Proxy.methodWrapper node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m1737:25[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m1707:12[22m[39m
+[90m [2m❯[22m Proxy.overwritingMethodWrapper node_modules/.pnpm/chai@6.3.0/node_modules/chai/index.js:[2m1796:33[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m2004:114[22m[39m
+[90m [2m❯[22m Proxy.<anonymous> node_modules/.pnpm/vitest@5.1.2_patch_hash=940c5f800b7a10692ce4d96a6762db9cc9651b37817ed9aa26e8a8f488f9ba6_cd9bb508a95aaaf667a94075eff142a8/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:[2m1659:14[22m[39m
+
+[31mThis error originated in "[1msrc/plugins/runtime/runtime-channel.test.ts[22m" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.[39m
+[31mThe last test to run before this error was "[1mretains the queued consumer until its cancellation borrow is returned (failed)[22m". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.[39m
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+[vitest] UNHANDLED ERRORS (3): src/plugins/runtime/runtime-channel.test.ts — Error: Plugin owned-channel consumer is closed
+[test] starting test/vitest/vitest.extension-database-workers.config.ts
+[vitest] test runtime: Node 24.22.1
+[test] starting test/vitest/vitest.extensions.config.ts
+[vitest] test runtime: Node 24.22.1
+[90mstderr[2m | extensions/a2a/src/http.test.ts[2m > [22m[2mA2A HTTP authentication with unresolved token references[2m > [22m[2mrejects the literal placeholder as a bearer and never dispatches a task
+[22m[39mConfig (/tmp/oc-vt-gaPstA/a2a-http-unresolved-JjlNf4/state/openclaw.json): missing env var "OPENCLAW_A2A_HTTP_TEST_UNSET" at channels.a2a.peers.lost.token - feature using this value will be unavailable
+
+(node:385) [DEP_SESSION_PERSISTENCE] DeprecationWarning: Plugin SDK: getRuntimeConfig is deprecated; use readRuntimeConfig after awaiting captureRuntimeConfigAsyncReader()() instead. Synchronous calls retain their return values and commit before returning. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.exec-approvals
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.workspace-state
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.sessionStateNotices
+
+[90mstderr[2m | extensions/a2a/src/task-store.test.ts[2m > [22m[2mA2A terminal recovery[2m > [22m[2mdoes not let stale pending cleanup replace a reused message ID (completed: false)
+[22m[39mA2A pending task cleanup failed: Error: cleanup unavailable
+
+[90mstderr[2m | extensions/a2a/src/task-store.test.ts[2m > [22m[2mA2A terminal recovery[2m > [22m[2mdoes not let stale pending cleanup replace a reused message ID (completed: true)
+[22m[39mA2A pending task cleanup failed: Error: cleanup unavailable
+
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+
+[vitest-workers] verifying completed generation before cleanup
+[vitest-workers] retained completed compiler outputs for reuse
+[test] failed 4 Vitest shards in 347.28s
+[test] FAILED (exit 1)

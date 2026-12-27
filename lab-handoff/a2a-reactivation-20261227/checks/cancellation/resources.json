@@ -1,0 +1,12 @@
+{
+  "NanoCpus": 4000000000,
+  "Memory": 11811160064,
+  "MemorySwap": 12884901888,
+  "NetworkMode": "none",
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ]
+}

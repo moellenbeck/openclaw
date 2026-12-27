@@ -1,0 +1,59 @@
+[extension-memory] a2a: ok 101.8 MB
+[extension-memory] report: /tmp/openclaw-extension-memory-2583-1798365132227-484da000-9c9c-4356-86e9-30f9299ab025.json
+{
+  "baselineMb": 44.8359375,
+  "combinedMb": null,
+  "counts": {
+    "totalEntries": 1,
+    "ok": 1,
+    "fail": 0,
+    "timeout": 0
+  },
+  "topByDeltaMb": [
+    {
+      "dir": "a2a",
+      "file": "/home/node/source/dist/extensions/a2a/index.js",
+      "relativeFile": "dist/extensions/a2a/index.js",
+      "cpuDeltaFromBaseline": {
+        "userCpuUs": 213733,
+        "systemCpuUs": 102801,
+        "totalCpuUs": 316534
+      },
+      "status": "ok",
+      "code": 0,
+      "signal": null,
+      "error": null,
+      "maxRssMb": 101.83984375,
+      "resources": {
+        "pid": 2612,
+        "maxRssKb": 104284,
+        "userCpuUs": 236510,
+        "systemCpuUs": 111713,
+        "totalCpuUs": 348223,
+        "runtime": {
+          "node": "v24.22.1",
+          "v8": "13.6.233.17-node.58",
+          "abi": "137",
+          "platform": "linux",
+          "arch": "arm64"
+        }
+      },
+      "completion": "imports",
+      "cleanup": {
+        "childClosed": true,
+        "processGroup": "verified"
+      },
+      "stderrPreview": "__OPENCLAW_IMPORT_COMPLETE__=a2c6c13b-deed-4dbe-8afb-3100e77bc06f\n__OPENCLAW_IMPORT_RESOURCES__={\"pid\":2612,\"maxRssKb\":104284,\"userCpuUs\":236510,\"systemCpuUs\":111713,\"runtime\":{\"node\":\"v24.22.1\",\"v8\":\"13.6.233.17-node.58\",\"abi\":\"137\",\"platform\":\"linux\",\"arch\":\"arm64\"}}",
+      "deltaFromBaselineMb": 57.00390625
+    }
+  ],
+  "qualification": {
+    "qualified": false,
+    "gaps": [
+      "source identity unavailable or tracked source dirty",
+      "canonical build identity unavailable"
+    ],
+    "scope": "cold-import-snapshot",
+    "temporaryHomeRemoved": true
+  }
+}

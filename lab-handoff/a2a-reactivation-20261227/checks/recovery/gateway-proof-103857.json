@@ -1,0 +1,11 @@
+{
+  "command": [
+    "env",
+    "A2A_AUTHORITY_PROOF_VARIANT=candidate",
+    "A2A_AUTHORITY_PROOF_ROOT=/home/node/a2a-reactivation-proof",
+    "node",
+    "/tmp/a2a-gateway-proof.mjs"
+  ],
+  "exitCode": 0,
+  "seconds": 101.525
+}

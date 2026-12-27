@@ -1,0 +1,14 @@
+{
+  "command": [
+    "pnpm",
+    "test:extensions:memory",
+    "--",
+    "--extension",
+    "a2a",
+    "--skip-combined",
+    "--concurrency",
+    "1"
+  ],
+  "exitCode": 0,
+  "seconds": 2.21
+}

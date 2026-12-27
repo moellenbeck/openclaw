@@ -1,0 +1,37 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/node/source[39m
+
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http-stream.test.ts[2m > [22mstreams native snapshots and reconnects to the same peer-owned task without redispatch[32m 128[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http-stream.test.ts[2m > [22mbounds stream admission before new work and rejects streaming batches[32m 164[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http-stream.test.ts[2m > [22mkeeps an admitted stream through peer removed until channel stop[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http-stream.test.ts[2m > [22mkeeps an admitted stream through channel disabled until channel stop[32m 59[2mms[22m[39m
+ ✓  extensions  extensions/a2a/src/http-stream.test.ts > keeps an admitted stream through token rotated until channel stop 59ms
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mkeeps runtime and cold-manifest validation aligned for supported settings[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects uppercase peer name in every validation surface[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects invalid peer punctuation in every validation surface[32m 1[2mms[22m[39m
+ ✓  extensions  extensions/a2a/src/channel.test.ts > A2A channel configuration > rejects empty peer token in every validation surface 2ms
+ ✓  extensions  extensions/a2a/src/channel.test.ts > A2A channel configuration > rejects missing peer token in every validation surface 1ms
+ ✓  extensions  extensions/a2a/src/channel.test.ts > A2A channel configuration > rejects empty outbound token in every validation surface 1ms
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects non-HTTP advertised URL in every validation surface[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects non-HTTP peer URL in every validation surface[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects reply timeout below minimum in every validation surface[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects reply timeout above maximum in every validation surface[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects negative rate limit in every validation surface[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mrejects unsupported multiple accounts in every validation surface[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel configuration[2m > [22mexposes only the configured default account and peer-derived sender allowlist[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel message adapter[2m > [22mchecks authority after transport preparation through the preferred registered send[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel message adapter[2m > [22mchecks authority after transport preparation through the legacy registered send[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/channel.test.ts[2m > [22mA2A channel message adapter[2m > [22mkeeps authority current through preferred and legacy registered sends[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/gateway.test.ts[2m > [22mA2A gateway account lifecycle[2m > [22mregisters exact plugin-owned routes and removes them when the account stops[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/gateway.test.ts[2m > [22mA2A gateway account lifecycle[2m > [22mrestores terminal state before admitting any HTTP routes[32m 59[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/gateway.test.ts[2m > [22mA2A gateway account lifecycle[2m > [22mrolls back already registered routes when a later route belongs to another plugin[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/gateway.test.ts[2m > [22mA2A gateway account lifecycle[2m > [22mfails closed without configured peers instead of exposing discovery routes[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/protocol.test.ts[2m > [22mA2A protocol message parts[2m > [22mextracts structured data alongside text[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/protocol.test.ts[2m > [22mA2A protocol message parts[2m > [22mcaps extracted UTF-8 text at 64 KiB without a leading BOM or split code point[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/protocol.test.ts[2m > [22mA2A JSON-RPC request contracts[2m > [22mdoes not resolve inherited Object methods[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m28 passed[39m[22m[90m (28)[39m
+[2m   Start at [22m 09:37:31
+[2m   Duration [22m 16.78s[2m (transform 65%, import 25%, tests 5%, worker 4%, setup 1%)[22m
+

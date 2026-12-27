@@ -1,0 +1,16 @@
+{
+  "command": [
+    "env",
+    "OPENCLAW_VITEST_RUNTIME=node",
+    "OPENCLAW_NODE_TEST_PLAN_CONTINUE_ON_FAILURE=1",
+    "node",
+    "scripts/run-vitest.mjs",
+    "extensions/a2a/src/http-stream.test.ts",
+    "extensions/a2a/src/gateway.test.ts",
+    "extensions/a2a/src/channel.test.ts",
+    "extensions/a2a/src/protocol.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 0,
+  "seconds": 21.575
+}

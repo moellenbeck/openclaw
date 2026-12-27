@@ -1,0 +1,18 @@
+{
+  "command": [
+    "env",
+    "OPENCLAW_LINT_TOOL=oxlint",
+    "OPENCLAW_TYPECHECKER=tsgo",
+    "GOMEMLIMIT=6GiB",
+    "GOGC=70",
+    "node",
+    "scripts/run-tsgo.mjs",
+    "--project",
+    "tsconfig.a2a-integration.json",
+    "--noEmit",
+    "--pretty",
+    "false"
+  ],
+  "exitCode": 2,
+  "seconds": 60.88
+}

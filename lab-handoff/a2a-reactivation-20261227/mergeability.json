@@ -1,0 +1,20 @@
+{
+  "recovery": {
+    "candidate": "11aee2a0da9dccf3429358ac4c995114267a46a6",
+    "laterMain": "1cebfebeb61c5997ba70d5739a6856934fd68ce7",
+    "exitCode": 0,
+    "mergedTree": "562b45db7e53d2b11f5fae906946ea11858e14f2"
+  },
+  "streaming": {
+    "candidate": "b956afb2ab04cfb9ad5d6892f2f8af195f9d0de8",
+    "laterMain": "1cebfebeb61c5997ba70d5739a6856934fd68ce7",
+    "exitCode": 0,
+    "mergedTree": "27f17d63731732708b390e67066e6bbae0c8c156"
+  },
+  "cancellation": {
+    "candidate": "b179824e5afcc32c7b1f1d0c23835f8fc2dae0e9",
+    "laterMain": "1cebfebeb61c5997ba70d5739a6856934fd68ce7",
+    "exitCode": 0,
+    "mergedTree": "7a8213a336ffbd6518508934aa0af9f8fb012afd"
+  }
+}

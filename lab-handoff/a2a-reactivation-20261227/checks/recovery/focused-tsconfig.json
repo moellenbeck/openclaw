@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "."
+  },
+  "include": [
+    "extensions/a2a/src/channel.ts",
+    "extensions/a2a/src/gateway.test-support.ts",
+    "extensions/a2a/src/http.test.ts",
+    "extensions/a2a/src/inbound.test.ts",
+    "extensions/a2a/src/inbound.ts",
+    "extensions/a2a/src/peer-authorization.test.ts",
+    "extensions/a2a/src/peer-authorization.ts",
+    "extensions/a2a/src/task-store.persistence.test.ts",
+    "extensions/a2a/src/task-store.test-support.ts",
+    "extensions/a2a/src/task-store.test.ts",
+    "extensions/a2a/src/task-store.ts",
+    "src/config/sessions/session-run-lifecycle-projection.ts",
+    "src/gateway/session-lifecycle-state.worker.test.ts",
+    "src/gateway/session-restart-resume-discovery.ts",
+    "src/gateway/session-restart-resume.a2a.test.ts",
+    "src/gateway/session-restart-resume.test.ts",
+    "src/gateway/session-restart-resume.ts",
+    "src/**/*.d.ts",
+    "test/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "dist-runtime",
+    "**/dist/**",
+    "**/*.test-compat.d.ts"
+  ]
+}

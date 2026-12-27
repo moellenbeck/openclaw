@@ -1,0 +1,16 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "--workdir",
+    "/work",
+    "002c0fb64a6cea8d450de446c16e424a6bfe2fdfbbdd715cac11b6c3fc97bf93",
+    "tar",
+    "-xf",
+    "/tmp/main-source.tar",
+    "-C",
+    "/work"
+  ],
+  "exitCode": 0,
+  "seconds": 18.596
+}

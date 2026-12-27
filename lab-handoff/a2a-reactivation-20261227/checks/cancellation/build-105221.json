@@ -1,0 +1,11 @@
+{
+  "command": [
+    "env",
+    "GOMEMLIMIT=6GiB",
+    "GOGC=70",
+    "pnpm",
+    "build"
+  ],
+  "exitCode": 0,
+  "seconds": 298.78
+}

@@ -1,0 +1,6 @@
+{
+  "image": "sha256:f83428df4f0fdaad497338c29bf36b7cbd5ca7690fabcffcf24d80fe96fa1ffa",
+  "tag": "a2a-integration:main-2a4db244e616-20261227",
+  "main": "2a4db244e616540c3ee89c7478e48a1b0bc8c9fd",
+  "networkAfterInstall": []
+}

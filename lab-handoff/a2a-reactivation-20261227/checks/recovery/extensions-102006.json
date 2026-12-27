@@ -1,0 +1,14 @@
+{
+  "command": [
+    "node",
+    "scripts/run-vitest.mjs",
+    "extensions/a2a/src/task-store.test.ts",
+    "extensions/a2a/src/task-store.persistence.test.ts",
+    "extensions/a2a/src/peer-authorization.test.ts",
+    "extensions/a2a/src/inbound.test.ts",
+    "extensions/a2a/src/http.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 0,
+  "seconds": 390.703
+}

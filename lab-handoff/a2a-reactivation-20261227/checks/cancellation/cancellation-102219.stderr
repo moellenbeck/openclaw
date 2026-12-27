@@ -1,0 +1,58 @@
+[test] starting test/vitest/vitest.auto-reply.config.ts
+[vitest] test runtime: Node 24.22.1
+[vitest-workers] local cache miss after 12772ms
+[vitest-workers] cache miss reason: record-unavailable
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+[vitest-workers] prepared 38573555a74f in 111496ms (17426 inputs, 8947 outputs)
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateReadWorkers
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.sessionStateNotices
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] src/auto-reply/reply/reply-source-binding.test.ts: retiring openclaw.pluginStateNamespaceOwner
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[45m auto-reply [49m[39m src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts[2m [ src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts ][22m
+[31m[1mError[22m: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] [0mIdentifier `diagnosticMocks` has already been declared
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts:48:3 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m48 │[0m [38;5;249m [0m[38;5;249m [0mdiagnosticMocks[38;5;249m,[0m
+ [38;5;240m   │[0m   ───────┬───────  
+ [38;5;240m   │[0m          ╰───────── `diagnosticMocks` has already been declared here
+ [38;5;240m   │[0m 
+ [38;5;246m50 │[0m [38;5;249m [0m[38;5;249m [0mdiagnosticMocks[38;5;249m,[0m
+ [38;5;240m   │[0m   ───────┬───────  
+ [38;5;240m   │[0m          ╰───────── It can not be redeclared here
+[38;5;246m────╯[0m
+[39m
+  Plugin: [35mvite:oxc[39m
+  File: [36m/home/node/source/src/auto-reply/reply/dispatch-from-config.owner-settlement.test.ts[39m
+[90m [2m❯[22m transformWithOxc node_modules/.pnpm/vite@8.3.7_@types+node@26.6.11_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:[2m7669:19[22m[39m
+[90m [2m❯[22m TransformPluginContext.transform node_modules/.pnpm/vite@8.3.7_@types+node@26.6.11_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:[2m7743:26[22m[39m
+[90m [2m❯[22m EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.7_@types+node@26.6.11_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:[2m8632:51[22m[39m
+[90m [2m❯[22m loadAndTransform node_modules/.pnpm/vite@8.3.7_@types+node@26.6.11_esbuild@0.28.2_jiti@2.7.0_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:[2m20108:26[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+[vitest-workers] verifying completed generation before cleanup
+[vitest-workers] retained completed compiler outputs for reuse
+[test] failed 1 Vitest shard in 200.92s
+[test] FAILED (exit 1)

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "env",
+    "OPENCLAW_VITEST_RUNTIME=node",
+    "OPENCLAW_NODE_TEST_PLAN_CONTINUE_ON_FAILURE=1",
+    "node",
+    "scripts/run-vitest.mjs",
+    "src/gateway/session-restart-resume.a2a.test.ts",
+    "src/gateway/session-restart-resume.test.ts",
+    "src/gateway/session-lifecycle-state.worker.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 0,
+  "seconds": 208.438
+}

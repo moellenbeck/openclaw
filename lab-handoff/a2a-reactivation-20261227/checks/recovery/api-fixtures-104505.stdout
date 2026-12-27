@@ -1,0 +1,76 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/node/source[39m
+
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.a2a.test.ts > settles A2A lifecycle and queued inputs without admitting new work (crash) 1968ms
+ ✓  gateway-database-workers  src/gateway/session-restart-resume.a2a.test.ts > settles A2A lifecycle and queued inputs without admitting new work (graceful-marker) 1649ms
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m   Start at [22m 09:45:06
+[2m   Duration [22m 14.46s[2m (transform 57%, tests 26%, import 13%, worker 3%, setup 1%)[22m
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/node/source[39m
+
+ ✓  extensions  extensions/a2a/src/http.test.ts > applies token rotation at request admission (rotation during request body) 77ms
+ ✓  extensions  extensions/a2a/src/http.test.ts > applies token rotation at request admission (rotation during durable admission) 67ms
+ ✓  extensions  extensions/a2a/src/http.test.ts > applies token rotation at request admission (rotation during blocking result) 60ms
+ ✓  extensions  extensions/a2a/src/http.test.ts > applies token rotation at request admission (rotation during batch result) 62ms
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mserves the same retained terminal task only to its owner after an account restarts[32m 126[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mkeeps an interrupted task queryable and does not dispatch its replay after a crash[32m 125[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mawaits one durable admission before responding or dispatching (shutdown: false)[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mawaits one durable admission before responding or dispatching (shutdown: true)[32m 71[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mreports a refused admission before dispatch and allows retry with the same message ID[32m 81[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A message replay[2m > [22mreturns the existing task for a peer message ID before and after completion[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mserves both public discovery paths with the canonical bounded v1.0 card[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mderives the advertised interface origin from the request Host[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mtrusted proxy accepts forwarded HTTPS v…[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22muntrusted peer cannot upgrade to HTTPS[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mexplicit advertised URL takes precedenc…[32m 72[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mdirect TLS ignores forwarded HTTP downg…[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mlist-valued forwarded proto does not up…[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP agent discovery[2m > [22mapplies trusted proxy removal to the next request[32m 60[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A config hot reload[2m > [22muses the published config for the next message and agent card[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mrejects a missing bearer[32m 60[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mlimits each peer independently and admits requests when the sliding window expires[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mallows unlimited requests when the per-peer rate limit is zero[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mflushes rejection before closing (partial upload: false)[32m 107[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mflushes rejection before closing (partial upload: true)[32m 77[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mrejects oversized batches with one bounded error[32m 144[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mcharges schema-invalid requests to the peer rate limit[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mkeeps the overflow fallback bounded when its request ID cannot fit[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A HTTP authentication and request limits[2m > [22mpreserves batch response IDs when aggregate results exceed the response limit[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mmaps malformed JSON to its JSON-RPC error with HTTP 200[32m 54[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mmaps empty batch to its JSON-RPC error with HTTP 200[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects unknown method[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects missing message parts[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects invalid context id[32m 60[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects file-only message[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects missing task id[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects CreateTaskPushNotificationConfig with capability-specific error -32003[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects SetTaskPushNotificationConfig with capability-specific error -32003[32m 69[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects GetTaskPushNotificationConfig with capability-specific error -32003[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects ListTaskPushNotificationConfig with capability-specific error -32003[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects ListTaskPushNotificationConfigs with capability-specific error -32003[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects DeleteTaskPushNotificationConfig with capability-specific error -32003[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects SendStreamingMessage with capability-specific error -32004[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects SubscribeToTask with capability-specific error -32004[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects GetExtendedAgentCard with capability-specific error -32004[32m 68[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects UnknownTaskPushNotificationConfig with capability-specific error -32601[32m 81[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mexecutes batch notifications without returning notification response entries[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mresponds to notification-only requests with HTTP 200 and an empty body[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrejects task inspection from a different configured peer[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mrefuses cancellation instead of reporting a terminal state it cannot enforce[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A JSON-RPC protocol boundary[2m > [22mtransitions the task to FAILED when inbound dispatch throws[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A SendMessage task references[2m > [22mrejects unknown task references without new work[32m 65[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A SendMessage task references[2m > [22mrejects foreign task references without new work[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A SendMessage task references[2m > [22mrejects owned task references without new work[32m 72[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A SendMessage task references[2m > [22mrejects conflicting context task references without new work[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[46m extensions [49m[39m extensions/a2a/src/http.test.ts[2m > [22mA2A SendMessage task references[2m > [22maccepts a context-only follow-up as a new task[32m 63[2mms[22m[39m
+ ✓  extensions  extensions/a2a/src/http.test.ts > A2A HTTP authentication with unresolved token references > rejects the literal placeholder as a bearer and never dispatches a task 653ms
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m56 passed[39m[22m[90m (56)[39m
+[2m   Start at [22m 09:45:22
+[2m   Duration [22m 11.62s[2m (tests 40%, transform 38%, import 16%, worker 4%, setup 1%)[22m
+

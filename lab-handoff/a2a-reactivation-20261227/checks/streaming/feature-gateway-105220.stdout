@@ -1,0 +1,6 @@
+{"name":"fresh-state-initialized","at":"2026-12-27T09:52:36.124Z"}
+{"name":"gateway-ready","at":"2026-12-27T09:52:45.022Z","pid":2773}
+{"name":"native-model-request-held","at":"2026-12-27T09:52:49.114Z","call":1}
+{"name":"native-preview-before-producer-completion","at":"2026-12-27T09:52:49.143Z","taskId":"d7d53a69-b180-410d-a0b4-0a25bc6e2815","modelCalls":1}
+{"name":"reconnect-final-retained-and-replay","at":"2026-12-27T09:52:49.360Z","taskId":"d7d53a69-b180-410d-a0b4-0a25bc6e2815","modelCalls":1}
+{"success":true,"report":"/home/node/a2a-feature-proof/report.json"}

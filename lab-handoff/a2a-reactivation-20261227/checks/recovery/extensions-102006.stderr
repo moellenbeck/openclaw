@@ -1,0 +1,67 @@
+[test] starting test/vitest/vitest.extension-database-workers.config.ts
+[openclaw] Staging pinned Bun fork openclaw-v1.4.5-20261204-d55c6cad7d-webkit-3357f9d63e (one-time download)…
+[openclaw] Bun fork unavailable (could not stage the pinned fork: Command failed: /bin/bash /home/node/source/scripts/stage-openclaw-bun.sh /home/node/.cache/openclaw/bun/openclaw-v1.4.5-20261204-d55c6cad7d-webkit-3357f9d63e/linux-arm64/.stage-82dZgi linux arm64); using Node. Set OPENCLAW_VITEST_RUNTIME=node to silence.
+[vitest] test runtime: Node 24.22.1
+[vitest-workers] local cache miss after 6807ms
+[vitest-workers] cache miss reason: record-unavailable
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/infra/update-run-status-snapshot.ts is dynamically imported by src/state/openclaw-state-read.worker.ts but also statically imported by src/state/openclaw-state-read.worker.ts, dynamic import will not move module into another chunk.
+
+[vitest-workers] prepared 64e485d8860b in 191167ms (17426 inputs, 8947 outputs)
+[test] starting test/vitest/vitest.extensions.config.ts
+[openclaw] Staging pinned Bun fork openclaw-v1.4.5-20261204-d55c6cad7d-webkit-3357f9d63e (one-time download)…
+[vitest] test runtime: Node 24.22.1
+[90mstderr[2m | extensions/a2a/src/http.test.ts[2m > [22m[2mA2A HTTP authentication with unresolved token references[2m > [22m[2mrejects the literal placeholder as a bearer and never dispatches a task
+[22m[39mConfig (/tmp/oc-vt-IALI6p/a2a-http-unresolved-PzEqk8/state/openclaw.json): missing env var "OPENCLAW_A2A_HTTP_TEST_UNSET" at channels.a2a.peers.lost.token - feature using this value will be unavailable
+
+(node:234) [DEP_SESSION_PERSISTENCE] DeprecationWarning: Plugin SDK: getRuntimeConfig is deprecated; use readRuntimeConfig after awaiting captureRuntimeConfigAsyncReader()() instead. Synchronous calls retain their return values and commit before returning. Final compatibility day: 2026-12-31. Removal ships in the first January 2027 stable release; no SDK major is required.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.plugin-state
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.pluginStatePublication
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.pluginStateNamespaceOwner
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.devicePairingPublications
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.exec-approvals
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.github-publication
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.repository-workspace
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.sessionDiskBudgetWorkers
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.stateDomainPublication.workspace-state
+[sqlite-test-lifecycle] extensions/a2a/src/http.test.ts: retiring openclaw.sessionStateNotices
+
+[90mstderr[2m | extensions/a2a/src/task-store.test.ts[2m > [22m[2mA2A terminal recovery[2m > [22m[2mdoes not let stale pending cleanup replace a reused message ID (completed: false)
+[22m[39mA2A pending task cleanup failed: Error: cleanup unavailable
+
+[90mstderr[2m | extensions/a2a/src/task-store.test.ts[2m > [22m[2mA2A terminal recovery[2m > [22m[2mdoes not let stale pending cleanup replace a reused message ID (completed: true)
+[22m[39mA2A pending task cleanup failed: Error: cleanup unavailable
+
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.agentDatabaseBorrowers
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateDomainPublication.personal-model-credentials
+[sqlite-test-lifecycle] extensions/a2a/src/task-store.test.ts: retiring openclaw.stateDomainPublication.auth-profile-credentials
+
+[90mstderr[2m | unknown test
+[22m[39m[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.stateDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.agentDatabaseReaders
+[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.databaseProcessRole
+[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.sqliteWalCheckpointListeners
+[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.stateSnapshotOwners
+[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.agentDatabaseLifecycle
+[sqlite-test-lifecycle] extensions/a2a/src/peer-authorization.test.ts: retiring openclaw.agentDatabaseBorrowers
+
+[vitest-workers] verifying completed generation before cleanup
+[vitest-workers] retained completed compiler outputs for reuse
+[test] passed 2 Vitest shards in 388.28s

@@ -1,0 +1,11 @@
+{
+  "removed": [
+    "454af3e5567402bf2fba5214820cf0f14aec01e141746c3c613a1ca09a0a2ece",
+    "5c6157d565a282c1fa73f94679e5b05374e1097fcd606bbbe5a4a27f6e0ac1fb",
+    "fd63f8292a87a05323d85a20e3a23b67b86f8a343a7b5bfb5be575d026b6c773"
+  ],
+  "otherContainerIdsUnchangedDuringCleanup": true,
+  "remainingTaskContainers": [],
+  "volumesCreated": false,
+  "imagesAndPreviousEvidenceRetained": true
+}

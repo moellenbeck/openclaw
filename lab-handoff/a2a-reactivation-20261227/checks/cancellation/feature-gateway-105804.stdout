@@ -1,0 +1,5 @@
+{"name":"fresh-state-initialized","at":"2026-12-27T09:58:32.249Z"}
+{"name":"gateway-ready","at":"2026-12-27T09:58:41.695Z","pid":2928}
+{"name":"native-model-request-held","at":"2026-12-27T09:58:47.413Z","call":1}
+{"name":"exact-source-cancel-model-closure-neighbor-and-replay","at":"2026-12-27T09:58:48.399Z","taskId":"05030dfe-eb13-4193-832e-08c9ac6549e2","neighborId":"42aadec9-d851-4828-953c-b4e102063a9f","modelCalls":2}
+{"success":true,"report":"/home/node/a2a-feature-proof/report.json"}

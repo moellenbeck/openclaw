@@ -1,0 +1,132 @@
+{
+  "variant": "candidate",
+  "startedAt": "2026-12-27T09:38:58.159Z",
+  "stages": [
+    {
+      "name": "fresh-state-initialized",
+      "at": "2026-12-27T09:39:44.159Z"
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-27T09:40:07.130Z",
+      "pid": 2719
+    },
+    {
+      "name": "seed-completed",
+      "at": "2026-12-27T09:40:27.613Z",
+      "taskId": "3da3e804-ae02-469d-bdf0-7b08888b8aba"
+    },
+    {
+      "name": "native-model-request-held",
+      "at": "2026-12-27T09:40:32.238Z",
+      "call": 2
+    },
+    {
+      "name": "rotation-written-via-normal-config-file",
+      "at": "2026-12-27T09:40:32.390Z"
+    },
+    {
+      "name": "reload-observed-with-admitted-work",
+      "at": "2026-12-27T09:40:35.905Z",
+      "decision": "deferred",
+      "heldDisconnected": false
+    },
+    {
+      "name": "admitted-batch-completed",
+      "at": "2026-12-27T09:40:36.339Z",
+      "taskId": "33f5b9f5-ea25-40d7-940a-0e08e70e6d05",
+      "modelCalls": 2
+    },
+    {
+      "name": "reload-applied",
+      "at": "2026-12-27T09:40:36.951Z",
+      "channelRestartObserved": true
+    },
+    {
+      "name": "new-auth-old-auth-peer-isolation-replay-verified",
+      "at": "2026-12-27T09:40:36.981Z",
+      "modelCalls": 2
+    },
+    {
+      "name": "fresh-run-after-reload-completed",
+      "at": "2026-12-27T09:40:38.195Z",
+      "modelCalls": 3
+    }
+  ],
+  "modelCalls": 3,
+  "success": true,
+  "reloadWhileHeld": "deferred",
+  "heldDisconnectedBeforeRelease": false,
+  "batchResponse": {
+    "status": 200,
+    "body": [
+      {
+        "jsonrpc": "2.0",
+        "id": "held",
+        "result": {
+          "task": {
+            "id": "33f5b9f5-ea25-40d7-940a-0e08e70e6d05",
+            "contextId": "proof-held",
+            "status": {
+              "state": "TASK_STATE_COMPLETED",
+              "timestamp": "2026-12-27T09:40:36.317Z"
+            },
+            "artifacts": [
+              {
+                "artifactId": "75da3241-0943-4d22-bd23-ff302bc42b92",
+                "parts": [
+                  {
+                    "text": "SYNTHETIC_HELD_COMPLETED"
+                  }
+                ]
+              }
+            ],
+            "history": []
+          }
+        }
+      },
+      {
+        "jsonrpc": "2.0",
+        "id": "seed-read",
+        "result": {
+          "id": "3da3e804-ae02-469d-bdf0-7b08888b8aba",
+          "contextId": "proof-seed",
+          "status": {
+            "state": "TASK_STATE_COMPLETED",
+            "timestamp": "2026-12-27T09:40:27.502Z"
+          },
+          "artifacts": [
+            {
+              "artifactId": "15a92410-b10b-43c4-8625-7a0c3b01413d",
+              "parts": [
+                {
+                  "text": "SYNTHETIC_NORMAL_COMPLETED"
+                }
+              ]
+            }
+          ],
+          "history": []
+        }
+      }
+    ]
+  },
+  "gatewayExit": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2026-12-27T09:40:39.207Z",
+  "reloadLog": [
+    "[gateway] startup phase: cli.main.gateway-run-reload-environment starting total=10978.0ms",
+    "[gateway] startup phase: cli.main.gateway-run-reload-environment 1.0ms total=10979.0ms start=10978.0ms rssMb=556.2 heapUsedMb=203.1 workers=2 workerHeapSamples=2/2 workerHeapMb=104.1 workerHeapSource=cached",
+    "2026-12-27T09:40:04.469+00:00 [gateway] http server listening (4 plugins: a2a, memory-core, openai, skill-workshop; 8.0s)",
+    "2026-12-27T09:40:04.470+00:00 [gateway] log file: /home/node/a2a-reactivation-proof/state/logs/openclaw-2026-12-27.log",
+    "2026-12-27T09:40:06.214+00:00 [a2a] [default] starting account (reason: startup)",
+    "2026-12-27T09:40:15.504+00:00 [sqlite/transaction] slow SQLite transaction hold async=false callbackKind=application-transaction isMainThread=false mode=immediate pid=2719 threadId=16 transactionId=cc062fbc-0007-4e5f-96f4-0d69d6c8e95d database=/home/node/a2a-reactivation-proof/state/agents/main/agent/openclaw-agent.sqlite operation=session-entry.patch startedAt=2026-12-27T09:40:14.121Z elapsedMs=1282 phases={\"prepareMs\":2618,\"beginMs\":0,\"sqlMs\":665,\"hostAdmissionWaitMs\":615,\"databaseAdmissionWaitMs\":0,\"commitMs\":2,\"prepareCommitMs\":0,\"nativeCommitMs\":2} thresholdMs=1000",
+    "2026-12-27T09:40:35.813+00:00 [reload] config change detected; evaluating reload (channels.a2a.peers.alpha.token)",
+    "2026-12-27T09:40:35.873+00:00 [reload] config change requires channel reload (a2a) — deferring until 1 operation(s), 1 reply(ies), 1 embedded run(s), 2 gateway request(s), 1 admitted agent run(s), 1 admitted session turn(s) complete",
+    "2026-12-27T09:40:36.901+00:00 [gateway/channels] restarting a2a channel",
+    "2026-12-27T09:40:36.909+00:00 [a2a] [default] starting account (reason: config-reload)",
+    "2026-12-27T09:40:36.910+00:00 [reload] config hot reload applied (channels.a2a.peers.alpha.token)",
+    "2026-12-27T09:40:36.965+00:00 [reload] config source revision 1 accepted (file)"
+  ]
+}

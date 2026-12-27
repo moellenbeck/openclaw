@@ -1,0 +1,46 @@
+{
+  "main": "2a4db244e616540c3ee89c7478e48a1b0bc8c9fd",
+  "prs": [
+    {
+      "number": 194725,
+      "head": "c49e8189c7c3f37b1ffab19931a670a339180d53",
+      "branch": "codex/a2a-crash-recovery",
+      "repo": "acedatacloud-dev/openclaw",
+      "mergeBase": "afaaa8d287a3607e07c36bf73d096ced983155c3"
+    },
+    {
+      "number": 196903,
+      "head": "1a38621ed0f051fcfff51ff2ed5e3885160c613c",
+      "branch": "codex/a2a-native-streaming-20261111",
+      "repo": "acedatacloud-dev/openclaw",
+      "mergeBase": "afaaa8d287a3607e07c36bf73d096ced983155c3"
+    },
+    {
+      "number": 196906,
+      "head": "a3ebd8f73a961daad496e35e32641f9ed8ca2f16",
+      "branch": "codex/a2a-source-cancellation-final-20261111",
+      "repo": "acedatacloud-dev/openclaw",
+      "mergeBase": "afaaa8d287a3607e07c36bf73d096ced983155c3"
+    }
+  ],
+  "reactivation": [
+    {
+      "n": 194725,
+      "id": 8116418157,
+      "url": "https://github.com/openclaw/openclaw/pull/194725#issuecomment-8116418157",
+      "verified": true
+    },
+    {
+      "n": 196903,
+      "id": 8116418409,
+      "url": "https://github.com/openclaw/openclaw/pull/196903#issuecomment-8116418409",
+      "verified": true
+    },
+    {
+      "n": 196906,
+      "id": 8116418661,
+      "url": "https://github.com/openclaw/openclaw/pull/196906#issuecomment-8116418661",
+      "verified": true
+    }
+  ]
+}

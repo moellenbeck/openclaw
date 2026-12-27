@@ -1,0 +1,26 @@
+{
+  "recovery": {
+    "candidate": "11aee2a0da9dccf3429358ac4c995114267a46a6",
+    "laterMain": "40adfcac1f2cac595cf0b5386d9299ada0b22103",
+    "laterMainChangedFiles": 137,
+    "overlap": [],
+    "exitCode": 0,
+    "output": "b17bb3b67e419f70b299ec8acdccbdc5213b38f9\n"
+  },
+  "streaming": {
+    "candidate": "b956afb2ab04cfb9ad5d6892f2f8af195f9d0de8",
+    "laterMain": "40adfcac1f2cac595cf0b5386d9299ada0b22103",
+    "laterMainChangedFiles": 137,
+    "overlap": [],
+    "exitCode": 0,
+    "output": "93156a7a7f2a50f1bc327e6fa88625a6f401407c\n"
+  },
+  "cancellation": {
+    "candidate": "b179824e5afcc32c7b1f1d0c23835f8fc2dae0e9",
+    "laterMain": "40adfcac1f2cac595cf0b5386d9299ada0b22103",
+    "laterMainChangedFiles": 137,
+    "overlap": [],
+    "exitCode": 0,
+    "output": "547edffffef64ed3737a47371c83fdcf59a3e020\n"
+  }
+}

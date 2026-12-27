@@ -1,0 +1,38 @@
+{
+  "recovery": {
+    "commit": "11aee2a0da9dccf3429358ac4c995114267a46a6",
+    "checks": {
+      "types": "types-104548.json",
+      "format": "format-104458.json",
+      "final-build": "final-build-105701.json",
+      "lint": "lint-105056.json"
+    },
+    "gatewayReport": "checks/recovery/gateway-proof-state/report.json",
+    "gatewaySuccess": true,
+    "sourceMatches": true
+  },
+  "streaming": {
+    "commit": "b956afb2ab04cfb9ad5d6892f2f8af195f9d0de8",
+    "checks": {
+      "types": "types-104643.json",
+      "format": "format-104506.json",
+      "build": "build-104721.json",
+      "lint-syntax": "lint-syntax-105257.json"
+    },
+    "gatewayReport": "checks/streaming/feature-proof-state/report.json",
+    "gatewaySuccess": true,
+    "sourceMatches": true
+  },
+  "cancellation": {
+    "commit": "b179824e5afcc32c7b1f1d0c23835f8fc2dae0e9",
+    "checks": {
+      "types": "types-104456.json",
+      "format": "format-104432.json",
+      "build": "build-105221.json",
+      "lint-syntax": "lint-syntax-105118.json"
+    },
+    "gatewayReport": "checks/cancellation/feature-proof-state/report.json",
+    "gatewaySuccess": true,
+    "sourceMatches": true
+  }
+}

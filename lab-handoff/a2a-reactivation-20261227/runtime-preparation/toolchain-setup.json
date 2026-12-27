@@ -1,0 +1,14 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "--user",
+    "root",
+    "002c0fb64a6cea8d450de446c16e424a6bfe2fdfbbdd715cac11b6c3fc97bf93",
+    "sh",
+    "-c",
+    "ln -s /home/node/source /work && corepack enable"
+  ],
+  "exitCode": 0,
+  "seconds": 1.019
+}

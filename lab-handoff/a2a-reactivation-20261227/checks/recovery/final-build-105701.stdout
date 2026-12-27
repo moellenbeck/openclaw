@@ -1,0 +1,27 @@
+[tsdown-build] invocation 1/1 finished in 0.8s
+[tsdown-build] invocation 1/1 finished in 0.8s
+[tsdown-build] invocation 1/2 finished in 0.8s
+[tsdown-cache] tsdown-runtime-agent-core: reused
+[tsdown-cache] tsdown-runtime-gateway-protocol: reused
+[tsdown-cache] tsdown-runtime-gateway-client: reused
+[tsdown-cache] tsdown-runtime-net-policy: reused
+[tsdown-cache] tsdown-runtime-media-generation-core: reused
+[tsdown-cache] tsdown-runtime-media-understanding-common: reused
+[tsdown-cache] tsdown-runtime-markdown-core: reused
+[tsdown-cache] tsdown-runtime-normalization-core: reused
+[tsdown-cache] tsdown-runtime-retry: reused
+[tsdown-cache] tsdown-runtime-worker-runtime: reused
+[tsdown-cache] tsdown-runtime-sdk: reused
+[tsdown-cache] tsdown-runtime-media-core: reused
+[tsdown-cache] tsdown-runtime-acp-core: reused
+[tsdown-cache] tsdown-runtime-terminal-core: reused
+[tsdown-cache] tsdown-runtime-llm-core: reused
+[tsdown-cache] tsdown-runtime-model-catalog-core: reused
+[tsdown-build] invocation 2/2 finished in 86.4s
+[external-plugin-local-dist] built 105 plugins in 5441ms
+[tsdown-build] invocation 1/1 finished in 136.9s
+agents/identity-file.worker.js: 218 evaluated modules (budget 220)
+extensions/codex/catalog-page.worker.js: 74 evaluated modules (budget 100)
+CLI bootstrap import guard passed.
+Control UI build: reused content cache; refreshed release identity
+verified 613 finalized Control UI sidecars

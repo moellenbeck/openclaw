@@ -1,0 +1,29 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/node/source[39m
+
+ ✓  auto-reply  src/auto-reply/reply/reply-source-binding.test.ts > lets restart recovery claim its session before a fresh input reserves FIFO custody 191ms
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mkeeps a channel message waiting while a turn waits for access after a restart[33m 598[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mreports a saved follow-up that waits for access as a general access error once its turn has resumed[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mmarks who wrote an input, whether or not its place was reserved first[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mruns a group chat's messages in the order sent, before a waiting result[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mcarries the Gateway source through lifecycle/options spreads to the actual followup[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mcaptures physical source rather than native command target before preparation[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mmoves the native continuation itself, preserving custody and target backlog[32m 103[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mcaptures the initialized identity for Agent:Main:Main:Thread:$MixedCaseEvent[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mcaptures the initialized identity for agent:main:matrix:channel:!MixedCase:server:thread:$Event[32m 6[2mms[22m[39m
+ ✓  auto-reply  src/auto-reply/reply/reply-source-binding.test.ts > does not invent a mailbox for a sessionless source 4ms
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mcancels only the captured running source and waits for its producer to settle[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mcancels only the captured queued source and waits for its producer to settle[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mrefuses to cancel a source whose injected execution is not independently owned[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mrefuses to cancel a source whose collected execution is not independently owned[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mretains late-adopted native work and classifies its source cancellation settlement[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mretains late-adopted native work and classifies its producer failure settlement[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mhonors the requesting lifecycle stopping before source abort[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mpreserves lifecycle cancellation without reserving input[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[45m auto-reply [49m[39m src/auto-reply/reply/reply-source-binding.test.ts[2m > [22mkeeps newest interrupt priority after older policy refinement and through delivery[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 09:22:35
+[2m   Duration [22m 186.07s[2m (transform 87%, worker 9%, import 4%, setup 1%, tests 1%)[22m
+
