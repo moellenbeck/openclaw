@@ -47,17 +47,19 @@ export function createA2aGatewayFixture(
     unresolvedPeers: [],
     unresolvedOutboundPeers: [],
   };
-  vi.mocked(runtime.config.current).mockReturnValue({
-    ...options.cfg,
-    channels: { ...options.cfg?.channels, a2a: account.config },
-  });
-  const statusPatchSink = vi.fn();
+  vi.mocked(runtime.config.current).mockReturnValue(
+    options.cfg?.channels?.a2a
+      ? options.cfg
+      : {
+          ...options.cfg,
+          channels: { ...options.cfg?.channels, a2a: account.config },
+        },
+  );
   const ctx = createStartAccountContext({
     account,
     cfg: options.cfg,
     abortSignal: controller.signal,
-    statusPatchSink,
   });
   ctx.channelRuntime = runtime.channel;
-  return { registry, runtime, controller, account, statusPatchSink, ctx };
+  return { registry, controller, account, ctx, runtime };
 }

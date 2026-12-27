@@ -143,6 +143,8 @@ async function startHttpHarness(options?: {
     endpoint: string;
     body?: string;
     token?: string | null;
+    headers?: Record<string, string>;
+    socket?: { remoteAddress?: string; encrypted?: boolean };
   }) => {
     const request = createMockIncomingRequest(dispatch.body === undefined ? [] : [dispatch.body]);
     request.method = dispatch.method;
@@ -156,8 +158,14 @@ async function startHttpHarness(options?: {
             "content-length": String(Buffer.byteLength(dispatch.body)),
           }),
       ...(dispatch.token ? { authorization: `Bearer ${dispatch.token}` } : {}),
+      ...dispatch.headers,
     };
-    Object.defineProperty(request.socket, "remoteAddress", { value: "127.0.0.1" });
+    Object.defineProperty(request.socket, "remoteAddress", {
+      value: dispatch.socket?.remoteAddress ?? "127.0.0.1",
+    });
+    if (dispatch.socket?.encrypted) {
+      Object.defineProperty(request.socket, "encrypted", { value: true });
+    }
 
     const response = createMockServerResponse();
     const events = new EventEmitter();
@@ -187,7 +195,10 @@ async function startHttpHarness(options?: {
     taskStore,
     handler,
     onDispatch,
-    get: (endpoint: string) => dispatchRequest({ method: "GET", endpoint }),
+    get: (
+      endpoint: string,
+      dispatch?: Pick<Parameters<typeof dispatchRequest>[0], "headers" | "socket">,
+    ) => dispatchRequest({ method: "GET", endpoint, ...dispatch }),
     post: (body: unknown, token: string | null = "alpha-secret") =>
       dispatchRequest({
         method: "POST",
@@ -205,7 +216,7 @@ async function workingTask(harness: Awaited<ReturnType<typeof startHttpHarness>>
 }
 
 it.each(["request body", "durable admission", "blocking result", "batch result"] as const)(
-  "rechecks peer authorization after awaiting %s",
+  "applies token rotation at request admission (rotation during %s)",
   async (phase) => {
     const waitsForResult = phase === "blocking result" || phase === "batch result";
     const entered = createDeferred<void>();
@@ -238,7 +249,7 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
     if (completed) {
       await harness.taskStore.complete(completed.id, "prior private artifact");
     }
-    const request = sendRequest({ messageId: "revoked-during-await" });
+    const request = sendRequest({ messageId: "rotated-during-await" });
     const body = JSON.stringify(completed ? [taskRequest(completed.id), request] : request);
     await withServer(
       (req, res) => {
@@ -285,10 +296,16 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
           }
           release.resolve();
           const response = await received;
-          expect(response.status).toBe(401);
-          expect(response.text).not.toContain("private final answer");
-          expect(response.text).not.toContain("prior private artifact");
-          expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
+          expect(response.status).toBe(phase === "request body" ? 401 : 200);
+          if (phase === "request body") {
+            expect(response.text).not.toContain("private final answer");
+          } else {
+            expect(response.text).toContain("private final answer");
+          }
+          if (completed) {
+            expect(response.text).toContain("prior private artifact");
+          }
+          expect(harness.onDispatch).toHaveBeenCalledTimes(phase === "request body" ? 0 : 1);
           if (phase === "request body") {
             expect(originalTaskId).toBeUndefined();
           } else {
@@ -297,12 +314,21 @@ it.each(["request body", "durable admission", "blocking result", "batch result"]
               taskResult({
                 id: originalTaskId,
                 status: {
-                  state:
-                    phase === "durable admission" ? "TASK_STATE_REJECTED" : "TASK_STATE_COMPLETED",
+                  state: "TASK_STATE_COMPLETED",
                 },
               }),
             );
-            expect(harness.onDispatch).toHaveBeenCalledTimes(waitsForResult ? 1 : 0);
+            expect(harness.onDispatch).toHaveBeenCalledTimes(1);
+            await expectReply(
+              harness.post(taskRequest(originalTaskId!), "alpha-secret"),
+              {
+                error: expect.any(String),
+              },
+              401,
+            );
+            await expectReply(harness.post(taskRequest(originalTaskId!), "beta-secret"), {
+              error: { code: -32001 },
+            });
             if (completed) {
               await expectReply(harness.post(taskRequest(completed.id), "replacement-secret"), {
                 result: {
@@ -368,7 +394,6 @@ it("keeps an interrupted task queryable and does not dispatch its replay after a
   const { result } = (await (await first.post(request)).json()) as {
     result: { task: { id: string; contextId: string } };
   };
-  // Capture the durable state before graceful shutdown can settle unfinished work.
   const crashedRows = structuredClone(terminalStore.rows);
   const crashedPending = structuredClone(pendingStore.rows);
   await first.stop();
@@ -416,7 +441,6 @@ it.each([false, true])(
       const starting = start(taskId);
       if (++starts === 2) {
         void starting.then(replayStarted);
-        // Observe an already-settled duplicate start before releasing persistence.
         queueMicrotask(replayEntered.resolve);
       }
       return starting;
@@ -521,7 +545,6 @@ describe("A2A HTTP agent discovery", () => {
       const response = await harness.get(endpoint);
       const card: unknown = await response.json();
       expect(response.status).toBe(200);
-      // Exact shape also excludes retired 0.3 fields and stateTransitionHistory.
       expect(card).toEqual({
         name: "Writing assistant",
         description: expect.any(String),
@@ -543,7 +566,6 @@ describe("A2A HTTP agent discovery", () => {
           description: `OpenClaw agent ${id}.`,
         })),
       });
-      // Unauthenticated discovery must not publish any operator-authored description.
       expect(JSON.stringify(card)).not.toContain(hiddenDescription);
       expect(JSON.stringify(card)).not.toContain("x".repeat(50));
     }
@@ -557,6 +579,88 @@ describe("A2A HTTP agent discovery", () => {
     const card = (await response.json()) as { supportedInterfaces: Array<{ url: string }> };
 
     expect(card.supportedInterfaces[0]?.url).toBe(`${harness.baseUrl}/a2a/v1`);
+  });
+
+  it.each([
+    {
+      name: "trusted proxy accepts forwarded HTTPS via CIDR",
+      socket: { remoteAddress: "172.18.0.5" },
+      forwardedProto: "https",
+      expectedUrl: "https://gateway.example.test/a2a/v1",
+    },
+    {
+      name: "untrusted peer cannot upgrade to HTTPS",
+      socket: { remoteAddress: "203.0.113.10" },
+      forwardedProto: "https",
+      expectedUrl: "http://gateway.example.test/a2a/v1",
+    },
+    {
+      name: "explicit advertised URL takes precedence over forwarded HTTPS",
+      socket: { remoteAddress: "172.18.0.5" },
+      forwardedProto: "https",
+      a2aConfig: { advertisedUrl: "http://agents.example.test/" },
+      expectedUrl: "http://agents.example.test/a2a/v1",
+    },
+    {
+      name: "direct TLS ignores forwarded HTTP downgrade",
+      socket: { remoteAddress: "172.18.0.5", encrypted: true },
+      forwardedProto: "http",
+      expectedUrl: "https://gateway.example.test/a2a/v1",
+    },
+    {
+      name: "list-valued forwarded proto does not upgrade",
+      socket: { remoteAddress: "172.18.0.5" },
+      forwardedProto: "https, http",
+      expectedUrl: "http://gateway.example.test/a2a/v1",
+    },
+  ])("$name", async ({ socket, forwardedProto, a2aConfig, expectedUrl }) => {
+    const harness = await startHttpHarness({
+      config: { gateway: { trustedProxies: ["172.18.0.0/16"] } },
+      a2aConfig,
+    });
+    await expectReply(
+      harness.get("/.well-known/agent-card.json", {
+        headers: { "x-forwarded-proto": forwardedProto },
+        socket,
+      }),
+      { supportedInterfaces: [{ url: expectedUrl }] },
+    );
+  });
+
+  it("applies trusted proxy removal to the next request", async () => {
+    const harness = await startHttpHarness({
+      config: { gateway: { trustedProxies: ["127.0.0.1"] } },
+    });
+    await expectReply(
+      harness.get("/.well-known/agent-card.json", { headers: { "x-forwarded-proto": " HTTPS " } }),
+      { supportedInterfaces: [{ url: "https://gateway.example.test/a2a/v1" }] },
+    );
+
+    harness.runtime.config.current = () => ({});
+    await expectReply(
+      harness.get("/.well-known/agent-card.json", { headers: { "x-forwarded-proto": "https" } }),
+      { supportedInterfaces: [{ url: "http://gateway.example.test/a2a/v1" }] },
+    );
+  });
+});
+
+describe("A2A config hot reload", () => {
+  it("uses the published config for the next message and agent card", async () => {
+    const harness = await startHttpHarness({ config: { agents: { entries: { main: {} } } } });
+    await harness.post(sendRequest({ messageId: "m-before" }));
+    await expectReply(harness.get("/.well-known/agent-card.json"), { skills: [{ id: "main" }] });
+    const published: OpenClawConfig = {
+      ...harness.runtime.config.current({ clone: true }),
+      agents: { entries: { main: {}, helper: {} } },
+    };
+    harness.runtime.config.current = () => published;
+
+    await harness.post(sendRequest({ messageId: "m-after" }));
+    await vi.waitFor(() => expect(harness.onDispatch).toHaveBeenCalledTimes(2));
+    expect(harness.onDispatch.mock.calls[1]?.[0].config).toBe(published);
+    await expectReply(harness.get("/.well-known/agent-card.json"), {
+      skills: [{ id: "main" }, { id: "helper" }],
+    });
   });
 });
 
@@ -607,7 +711,6 @@ describe("A2A HTTP authentication and request limits", () => {
       await withServer(
         (req, res) => {
           void harness.handler(req, res);
-          // Observe after the body reader is installed; Bun's socket wrapper omits raw data events.
           if (partial) {
             req.once("data", () => requestReceived.resolve());
           }
@@ -617,7 +720,6 @@ describe("A2A HTTP authentication and request limits", () => {
             vi.useFakeTimers();
           }
           try {
-            // The oversized body is declared and sent in one write, reproducing the flush race.
             const resultPromise = postRawWebhook({
               url: `${baseUrl}/a2a/v1`,
               body: partial ? "{" : "x".repeat(1024 * 1024 + 1),
@@ -892,7 +994,6 @@ describe("A2A JSON-RPC protocol boundary", () => {
     const first = harness.post(taskRequest(id, "cancel-1", "CancelTask"));
     const replay = harness.post(taskRequest(id, "cancel-2", "tasks/cancel"));
     await vi.waitFor(() => expect(cancel).toHaveBeenCalledOnce());
-    // Producer callbacks settle before the cancellation receipt; neither may win early.
     await harness.taskStore.complete(id, undefined);
     await harness.taskStore.fail(id, "Agent run failed");
     await expectReply(harness.post(taskRequest(id)), {
@@ -918,7 +1019,7 @@ describe("A2A JSON-RPC protocol boundary", () => {
     expect(reopened.onDispatch).not.toHaveBeenCalled();
   });
 
-  it("retains confirmed cancellation when authority is revoked before disclosure", async () => {
+  it("returns admitted cancellation after peer token rotation", async () => {
     const entered = createDeferred<void>();
     const release = createDeferred<void>();
     const effect = vi.fn();
@@ -940,8 +1041,8 @@ describe("A2A JSON-RPC protocol boundary", () => {
     vi.mocked(harness.runtime.config.current).mockReturnValue(candidate);
     release.resolve();
     const response = await canceled;
-    expect(response.status).toBe(401);
-    expect(await response.text()).not.toContain(id);
+    await expectReply(response, { result: { id, status: { state: "TASK_STATE_CANCELED" } } });
+    await expectReply(harness.post(taskRequest(id)), { error: expect.any(String) }, 401);
     await expectReply(harness.post(taskRequest(id), "replacement-secret"), {
       result: { id, status: { state: "TASK_STATE_CANCELED" } },
     });
@@ -1053,14 +1154,13 @@ describe("A2A HTTP authentication with unresolved token references", () => {
           OPENCLAW_A2A_HTTP_TEST_UNSET: undefined,
           OPENCLAW_A2A_HTTP_TEST_SET: "kept-secret-value",
         },
-        // Each case needs a fresh load; the default read pins the first snapshot.
         () => getRuntimeConfig({ pin: false }),
       );
-      // The loader keeps the literal text: this is the value a caller could replay.
       expect(cfg.channels?.a2a?.peers?.lost?.token).toBe(PLACEHOLDER);
 
       const dispatched: string[] = [];
       const harness = await startHttpHarness({
+        config: cfg,
         a2aConfig: resolveA2aChannelAccount({ cfg }).config,
         onDispatch: async (message) => {
           dispatched.push(message.peerName);
@@ -1078,7 +1178,6 @@ describe("A2A HTTP authentication with unresolved token references", () => {
         harness.post(sendRequest({ returnImmediately: true }), "kept-secret-value"),
         taskResult({ status: { state: "TASK_STATE_WORKING" } }),
       );
-      // Only the resolved peer reached the agent; the forged request created no task.
       expect(dispatched).toEqual(["kept"]);
     });
   });

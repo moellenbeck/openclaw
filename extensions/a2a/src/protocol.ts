@@ -82,8 +82,6 @@ export const A2aTaskRequestParamsSchema = z.object({
 
 type A2aCanonicalMethod = "SendMessage" | "GetTask" | "CancelTask";
 
-// Hermes-generation A2A 0.3 peers use dotted RPC names; only these
-// explicitly supported interoperability aliases are accepted.
 const A2A_METHOD_ALIASES: Readonly<Record<string, A2aCanonicalMethod>> = {
   SendMessage: "SendMessage",
   GetTask: "GetTask",
@@ -144,7 +142,6 @@ export function extractA2aMessageText(parts: unknown[]): string | undefined {
   }
 
   const prefixBytes = A2A_MESSAGE_MAX_BYTES - Buffer.byteLength(A2A_TRUNCATION_MARKER);
-  // Preserve TextDecoder's leading-BOM removal for truncated messages.
   return truncateUtf8Prefix(text, prefixBytes).replace(/^\uFEFF/, "") + A2A_TRUNCATION_MARKER;
 }
 

@@ -1,10 +1,17 @@
 import { getEventListeners } from "node:events";
 import { describe, expect, it, vi } from "vitest";
 import { createDeferred } from "../../../test/helpers/promise.js";
+import {
+  registerReplyDispatcherSettledTask,
+  waitForReplyDispatcherSettlement,
+} from "../../auto-reply/dispatch-dispatcher.js";
 import type { GetReplyOptions } from "../../auto-reply/get-reply-options.types.js";
+import type { InternalGetReplyOptions } from "../../auto-reply/reply/get-reply.types.js";
+import { replyCallbackCustody } from "../../auto-reply/reply/reply-callback-custody.js";
 import { createReplyDispatcher } from "../../auto-reply/reply/reply-dispatcher.js";
 import { replaceSessionEntrySync } from "../../config/sessions/session-accessor.js";
 import { withOpenClawTestState } from "../../test-utils/openclaw-test-state.js";
+import { LegacyPluginSdkResourceHost } from "../legacy-sdk-resource-host.js";
 import { PluginInstance } from "../plugin-instance.js";
 import { createEmptyPluginRegistry } from "../registry-empty.js";
 import { createPluginRecord } from "../status.test-helpers.js";
@@ -50,6 +57,43 @@ it("warns about synchronous runtime timestamps while preserving the shipped resu
 });
 
 describe("inbound dispatch", () => {
+  it("keeps buffered SDK dispatch on its host and projects only public reply options", async () => {
+    const result = { queuedFinal: false, counts: { tool: 0, block: 0, final: 1 } };
+    const dispatch = vi.fn(async () => result);
+    const host = new LegacyPluginSdkResourceHost({
+      tryDispatchAcpReplyHook: async () => undefined,
+      dispatchReplyWithBufferedBlockDispatcher: dispatch,
+      dispatchReplyWithDispatcher: dispatch,
+    });
+    const channel = createRuntimeChannel();
+    const ordinary = vi.fn();
+    const forbidden = vi.fn();
+    const replyOptions = { onModelSelected: ordinary, onReplyOperationOwned: forbidden };
+    const params = {
+      ctx: { Body: "hello", CommandAuthorized: false },
+      cfg: {},
+      dispatcherOptions: { deliver: async () => {} },
+      replyOptions,
+    };
+    try {
+      await expect(
+        host.run(() => channel.reply.dispatchReplyWithBufferedBlockDispatcher(params)),
+      ).resolves.toBe(result);
+      expect(dispatch).toHaveBeenCalledExactlyOnceWith({
+        ...params,
+        replyOptions: { onModelSelected: ordinary },
+      });
+      expect(replyOptions.onReplyOperationOwned).toBe(forbidden);
+      await host.close();
+      await expect(
+        host.run(() => channel.reply.dispatchReplyWithBufferedBlockDispatcher(params)),
+      ).rejects.toThrow("closed");
+      expect(dispatch).toHaveBeenCalledOnce();
+    } finally {
+      await host.close();
+    }
+  });
+
   function createOwnedInboundFixture(observerOnly = false) {
     const registry = createEmptyPluginRegistry();
     const record = createPluginRecord({ id: "owned-channel" });
@@ -113,10 +157,71 @@ describe("inbound dispatch", () => {
     expect(replyOptions.onReplyOperationOwned).toBe(callback);
   });
 
+  it.each(["none", "withReplyDispatcher", "settleReplyDispatcher"] as const)(
+    "runs reply cleanup once after delivery when the plugin settles with %s",
+    async (settlement) => {
+      const order: string[] = [];
+      const dispatcher = createReplyDispatcher({
+        deliver: async () => {
+          await Promise.resolve();
+          order.push("delivered");
+        },
+      });
+      const { reply } = createRuntimeChannel({
+        dispatchReplyFromConfig: async () => {
+          registerReplyDispatcherSettledTask(dispatcher, () => {
+            order.push("cleanup");
+          });
+          dispatcher.sendFinalReply({ text: "answer" });
+          return { queuedFinal: true, counts: { tool: 0, block: 0, final: 1 } };
+        },
+      });
+      const run = () =>
+        reply.dispatchReplyFromConfig({
+          ctx: { Body: "test", CommandAuthorized: false },
+          cfg: {},
+          dispatcher,
+        });
+      if (settlement === "withReplyDispatcher") {
+        await reply.withReplyDispatcher({ dispatcher, run });
+      } else {
+        await run();
+        if (settlement === "settleReplyDispatcher") {
+          await reply.settleReplyDispatcher({ dispatcher });
+        }
+      }
+      await waitForReplyDispatcherSettlement(dispatcher);
+      expect(order).toEqual(["delivered", "cleanup"]);
+    },
+  );
+
+  it("reports a cleanup failure to a plugin that settles its own dispatcher", async () => {
+    const failure = new Error("recording failed");
+    const dispatcher = createReplyDispatcher({ deliver: async () => {} });
+    const { reply } = createRuntimeChannel({
+      dispatchReplyFromConfig: async () => {
+        registerReplyDispatcherSettledTask(dispatcher, () => {
+          throw failure;
+        });
+        return { queuedFinal: false, counts: { tool: 0, block: 0, final: 0 } };
+      },
+    });
+    await expect(
+      reply.withReplyDispatcher({
+        dispatcher,
+        run: () =>
+          reply.dispatchReplyFromConfig({
+            ctx: { Body: "test", CommandAuthorized: false },
+            cfg: {},
+            dispatcher,
+          }),
+      }),
+    ).rejects.toBe(failure);
+  });
+
   it("keeps immediate delivery live after source settlement until dispatch returns", async () => {
     const { owner, delivered, dispatch } = createOwnedInboundFixture();
     dispatchRoutedChannelTurn.mockImplementationOnce(async (turn) => {
-      // Immediate execution settles its source before the dispatcher sends its final.
       await turn.replyOptions?.turnAdoptionLifecycle?.onSettled?.();
       await turn.delivery.deliver?.({ text: "immediate answer" }, { kind: "final" });
       return { status: "handled" };
@@ -130,19 +235,45 @@ describe("inbound dispatch", () => {
     }
   });
 
-  it("does not add adoption ownership to plain source options", async () => {
-    const { owner, dispatch } = createOwnedInboundFixture();
-    const source = new AbortController();
+  it.each([false, true])(
+    "preserves source options without adoption ownership (prewrapped=%s)",
+    async (prewrapped) => {
+      const { owner, dispatch } = createOwnedInboundFixture();
+      const source = new AbortController();
+      try {
+        const options = { abortSignal: source.signal };
+        await dispatch(prewrapped ? owner.wrap(options) : options);
+        const turn = dispatchRoutedChannelTurn.mock.calls.at(-1)?.[0];
+        expect(turn?.replyOptions?.abortSignal).toBe(source.signal);
+        expect(
+          turn?.turnAdoptionLifecycle ?? turn?.replyOptions?.turnAdoptionLifecycle,
+        ).toBeUndefined();
+        expect(owner.hasRetainedConsumers).toBe(false);
+      } finally {
+        await owner.dispose();
+      }
+    },
+  );
+
+  it("keeps a callback-only queued turn alive until settlement", async () => {
+    const { owner, delivered, dispatch } = createOwnedInboundFixture();
+    let release: (() => void) | undefined;
+    dispatchRoutedChannelTurn.mockImplementationOnce(async (turn) => {
+      const options: InternalGetReplyOptions | undefined = turn.replyOptions;
+      release = options?.[replyCallbackCustody]?.retain();
+      return { status: "handled" };
+    });
     try {
-      await dispatch({ abortSignal: source.signal });
-      const turn = dispatchRoutedChannelTurn.mock.calls.at(-1)?.[0];
-      expect(turn?.replyOptions?.abortSignal).toBe(source.signal);
-      // Plain user turns detach this source signal when queued; a lifecycle would attach it.
-      expect(
-        turn?.turnAdoptionLifecycle ?? turn?.replyOptions?.turnAdoptionLifecycle,
-      ).toBeUndefined();
+      await dispatch({ onPreparedAgentRunStart: delivered });
+      const queued = dispatchRoutedChannelTurn.mock.calls.at(-1)?.[0];
+      const start = { runId: "queued-observer-run", transcriptStart: null };
+      queued?.replyOptions?.onPreparedAgentRunStart?.(start);
+      expect(delivered).toHaveBeenCalledExactlyOnceWith(start);
+      release?.();
+      release = undefined;
       expect(owner.hasRetainedConsumers).toBe(false);
     } finally {
+      release?.();
       await owner.dispose();
     }
   });
@@ -151,18 +282,23 @@ describe("inbound dispatch", () => {
     const { owner, delivered, dispatch } = createOwnedInboundFixture(observerOnly);
     let settle: (() => void | Promise<void>) | undefined;
     dispatchRoutedChannelTurn.mockImplementationOnce(async (turn) => {
+      const options: InternalGetReplyOptions | undefined = turn.replyOptions;
+      settle = options?.[replyCallbackCustody]?.retain();
       const lifecycle = turn.turnAdoptionLifecycle ?? turn.replyOptions?.turnAdoptionLifecycle;
       lifecycle?.onDeferred?.();
       return { status: "handled" };
     });
     try {
-      await dispatch();
+      const onYielded = vi.fn();
+      const source = Object.assign(delivered, { onYielded, ownsCompletion: () => true });
+      const replyOptions = observerOnly
+        ? { onModelSelected: delivered }
+        : { onQueuedFollowupReplyBatch: source };
+      await dispatch(replyOptions);
       const queued = dispatchRoutedChannelTurn.mock.calls.at(-1)?.[0];
       if (!queued) {
         throw new Error("Dispatch did not retain the queued source");
       }
-      settle = (queued.turnAdoptionLifecycle ?? queued.replyOptions?.turnAdoptionLifecycle)
-        ?.onSettled;
       const batch = {
         kind: "queued-followup" as const,
         runId: "queued-run",
@@ -174,9 +310,16 @@ describe("inbound dispatch", () => {
       const callback = observerOnly
         ? () => queued.replyOptions?.onModelSelected?.(model)
         : () => queued.replyOptions?.onQueuedFollowupReplyBatch?.(batch);
+      if (!observerOnly) {
+        const boundCallback = queued.replyOptions?.onQueuedFollowupReplyBatch;
+        expect(boundCallback?.ownsCompletion?.("owned-channel")).toBe(true);
+        boundCallback?.onYielded?.(batch.runId);
+        expect(onYielded).toHaveBeenCalledExactlyOnceWith(batch.runId);
+      }
       await callback();
       expect(owner.hasRetainedConsumers).toBe(true);
       expect(delivered).toHaveBeenCalledExactlyOnceWith(observerOnly ? model : batch);
+      expect(delivered.mock.contexts).toEqual([replyOptions]);
       await settle?.();
       expect(owner.hasRetainedConsumers).toBe(false);
       expect(callback).toThrow("consumer is closed");
@@ -201,9 +344,8 @@ describe("inbound dispatch", () => {
       let settle: (() => void | Promise<void>) | undefined;
       let pending: Promise<boolean> | undefined;
       dispatchRoutedChannelTurn.mockImplementationOnce(async (turn) => {
-        const lifecycle = turn.turnAdoptionLifecycle ?? turn.replyOptions?.turnAdoptionLifecycle;
-        lifecycle?.onDeferred?.();
-        settle = lifecycle?.onSettled;
+        const options: InternalGetReplyOptions | undefined = turn.replyOptions;
+        settle = options?.[replyCallbackCustody]?.retain();
         turn.replyOptions?.onReplySourceCancellation?.(nativeCancel);
         return { status: "handled" };
       });
@@ -227,7 +369,7 @@ describe("inbound dispatch", () => {
           await expect(pending).resolves.toBe(outcome === "success");
         }
         expect(owner.hasRetainedConsumers).toBe(false);
-        expect(() => cancel!(() => {})).toThrow("consumer is closed");
+        await expect(cancel!(() => {})).rejects.toThrow("consumer is closed");
         expect(nativeCancel).toHaveBeenCalledOnce();
       } finally {
         gate.resolve(false);

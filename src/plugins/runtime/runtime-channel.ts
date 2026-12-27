@@ -11,11 +11,13 @@ import {
 } from "../../auto-reply/chunk.js";
 import {
   hasControlCommand,
+  hasExecutableCommand,
   isControlCommandMessage,
   shouldComputeCommandAuthorized,
 } from "../../auto-reply/command-detection.js";
 import { shouldHandleTextCommands } from "../../auto-reply/commands-registry.js";
 import {
+  runReplyDispatcherSettledTasks,
   settleReplyDispatcher,
   withReplyDispatcher,
 } from "../../auto-reply/dispatch-dispatcher.js";
@@ -28,12 +30,14 @@ import {
   createInboundDebouncer,
   resolveInboundDebounceMs,
 } from "../../auto-reply/inbound-debounce.js";
+import type { InternalGetReplyOptions } from "../../auto-reply/reply/get-reply.types.js";
 import { finalizeInboundContext } from "../../auto-reply/reply/inbound-context.js";
 import {
   buildMentionRegexes,
   matchesMentionPatterns,
   matchesMentionWithExplicit,
 } from "../../auto-reply/reply/mentions.js";
+import { replyCallbackCustody } from "../../auto-reply/reply/reply-callback-custody.js";
 import { createReplyDispatcherWithTyping } from "../../auto-reply/reply/reply-dispatcher.js";
 import {
   createAckReactionHandle,
@@ -99,6 +103,7 @@ import {
 } from "../../plugin-sdk/session-store-runtime.js";
 import { buildAgentSessionKey, resolveAgentRoute } from "../../routing/resolve-route.js";
 import { createLazyRuntimeMethod, createLazyRuntimeModule } from "../../shared/lazy-runtime.js";
+import { dispatchReplyWithBufferedBlockDispatcher } from "../legacy-sdk-reply-dispatch.js";
 import { pluginInstanceInvocation } from "../plugin-instance-invocation.js";
 import {
   getPluginInstanceOwner,
@@ -110,14 +115,9 @@ import { createChannelRuntimeContextRegistry } from "./channel-runtime-contexts.
 import { getPluginRuntimeGenerationRegistry } from "./generation-state.js";
 import type { PluginRuntime } from "./types.js";
 
-// Text and registration helpers must not initialize the agent dispatch graph.
 const dispatchLowLevelChannelReplyFromConfig = createLazyRuntimeMethod(
   createLazyRuntimeModule(() => import("../../auto-reply/reply/dispatch-from-config.js")),
   (runtime) => runtime.dispatchLowLevelChannelReplyFromConfig,
-);
-const dispatchReplyWithBufferedBlockDispatcherCore = createLazyRuntimeMethod(
-  createLazyRuntimeModule(() => import("../../auto-reply/reply/provider-dispatcher.js")),
-  (runtime) => runtime.dispatchReplyWithBufferedBlockDispatcherCore,
 );
 const loadChannelTurnLifecycle = createLazyRuntimeModule(
   () => import("../../channels/turn/lifecycle.js"),
@@ -135,54 +135,25 @@ function bindChannelCallbacks<T extends object>(callbacks: T, consumer: PluginIn
     get: (target, key) =>
       consumer.run(() => {
         const value: unknown = Reflect.get(target, key, target);
+        if (key === "onQueuedFollowupReplyBatch" && typeof value === "function") {
+          const originalCallback = getPluginOriginalValue(value, instance);
+          return typeof originalCallback === "function"
+            ? consumer.wrap(
+                new Proxy(originalCallback, {
+                  apply: (_target, _receiver, args) => Reflect.apply(value, undefined, args),
+                  construct: (_target, args, newTarget) =>
+                    Reflect.construct(value, args, newTarget),
+                }),
+              )
+            : value;
+        }
         return value && typeof value === "object"
           ? (getPluginOriginalValue(value, instance) ?? value)
           : value;
       }),
   });
 }
-type ChannelDeliveryCustody = {
-  deferred: boolean;
-  dispatchDone: boolean;
-  settled: boolean;
-  pendingCancellations: number;
-};
-function releaseChannelDeliveryConsumer(
-  consumer: PluginInstanceConsumer | undefined,
-  custody: ChannelDeliveryCustody,
-): void {
-  if (
-    custody.pendingCancellations === 0 &&
-    (custody.deferred ? custody.settled : custody.dispatchDone)
-  ) {
-    consumer?.release();
-  }
-}
-function bindChannelAdoption(
-  source: TurnAdoptionLifecycle | undefined,
-  consumer: PluginInstanceConsumer,
-  custody: ChannelDeliveryCustody,
-): TurnAdoptionLifecycle {
-  return {
-    ...source,
-    onAdopted: source?.onAdopted ?? (() => {}),
-    onDeferred: () => {
-      const accepted = source?.onDeferred?.();
-      if (accepted !== false) {
-        custody.deferred = true;
-      }
-      return accepted;
-    },
-    onSettled: async () => {
-      try {
-        await source?.onSettled?.();
-      } finally {
-        custody.settled = true;
-        releaseChannelDeliveryConsumer(consumer, custody);
-      }
-    },
-  };
-}
+type ChannelDeliveryCustody = { retain: () => () => void };
 
 function bindChannelDelivery<
   T extends {
@@ -191,13 +162,16 @@ function bindChannelDelivery<
     turnAdoptionLifecycle?: TurnAdoptionLifecycle;
   },
 >(params: T, consumer?: PluginInstanceConsumer, custody?: ChannelDeliveryCustody): T {
-  let replyOptions = params.replyOptions;
+  let replyOptions: InternalGetReplyOptions | undefined = params.replyOptions;
   let adoption: TurnAdoptionLifecycle | undefined;
   const source = params.turnAdoptionLifecycle ?? replyOptions?.turnAdoptionLifecycle;
-  if (consumer && custody && (source || replyOptions?.onQueuedFollowupReplyBatch)) {
-    // Queued observers and source delivery outlive dispatch; settlement releases both.
-    adoption = bindChannelAdoption(source, consumer, custody);
-    replyOptions = { ...replyOptions, turnAdoptionLifecycle: adoption };
+  if (consumer && custody) {
+    adoption = source && bindChannelCallbacks(source, consumer);
+    replyOptions = {
+      ...(replyOptions ? bindChannelCallbacks(replyOptions, consumer) : {}),
+      [replyCallbackCustody]: custody,
+      ...(adoption ? { turnAdoptionLifecycle: adoption } : {}),
+    };
   }
   const onSourceCancellation = replyOptions?.onReplySourceCancellation;
   if (consumer && custody && onSourceCancellation) {
@@ -206,13 +180,11 @@ function bindChannelDelivery<
       onReplySourceCancellation: (cancel) =>
         onSourceCancellation(
           consumer.wrap(async (assertCurrent) => {
-            // Abort can return dispatch before native cleanup invokes its channel callbacks.
-            custody.pendingCancellations++;
+            const release = custody.retain();
             try {
               return await cancel(assertCurrent);
             } finally {
-              custody.pendingCancellations--;
-              releaseChannelDeliveryConsumer(consumer, custody);
+              release();
             }
           }),
         ),
@@ -222,7 +194,7 @@ function bindChannelDelivery<
     ? {
         ...params,
         delivery: consumer.wrap(params.delivery),
-        ...(adoption ? { turnAdoptionLifecycle: bindChannelCallbacks(adoption, consumer) } : {}),
+        ...(adoption ? { turnAdoptionLifecycle: adoption } : {}),
         ...(replyOptions ? { replyOptions: bindChannelCallbacks(replyOptions, consumer) } : {}),
       }
     : params;
@@ -242,17 +214,23 @@ async function withChannelDeliveryCustody<T, R>(
     undefined,
     generation?.plugins.includes(owner.record) ? generation : owner.registry,
   );
-  const custody: ChannelDeliveryCustody = {
-    deferred: false,
-    dispatchDone: false,
-    settled: false,
-    pendingCancellations: 0,
+  let references = 1;
+  const release = () => {
+    if (--references === 0) {
+      consumer?.release();
+    }
+  };
+  const custody: ChannelDeliveryCustody | undefined = consumer && {
+    retain: () =>
+      consumer.run(() => {
+        references++;
+        return release;
+      }),
   };
   try {
     return await dispatch(params, consumer, custody);
   } finally {
-    custody.dispatchDone = true;
-    releaseChannelDeliveryConsumer(consumer, custody);
+    release();
   }
 }
 const dispatchAssembledChannelTurn: PluginRuntime["channel"]["inbound"]["dispatchReply"] = (
@@ -289,10 +267,8 @@ const runChannelTurn = ((params: Parameters<typeof runChannelTurnCore>[0]) =>
         return original;
       }
       if (turn.turnAdoptionLifecycle) {
-        // Core assembly selects this top-level lifecycle, not the resolved turn's.
-        // Prepared dispatch closures keep their original exact lifecycle identity.
         preparedTurn.turnAdoptionLifecycle = bindChannelCallbacks(
-          bindChannelAdoption(turn.turnAdoptionLifecycle, consumer, custody),
+          turn.turnAdoptionLifecycle,
           consumer,
         );
       }
@@ -346,8 +322,6 @@ export function createRuntimeChannel(options?: {
     resolveStorePath: resolveSessionStorePathCore,
     readSessionUpdatedAt,
     readSessionUpdatedAtAsync: readSessionUpdatedAtInWorker,
-    // Plugin runtime property names are a shipped contract; the implementations
-    // route through the session accessor boundary.
     recordSessionMetaFromInbound: (params: Parameters<typeof recordInboundSessionMeta>[0]) =>
       recordInboundSessionMeta(params).then(copyMutableSessionEntry),
     recordInboundSession,
@@ -370,15 +344,19 @@ export function createRuntimeChannel(options?: {
       convertMarkdownTables,
     },
     reply: {
-      dispatchReplyWithBufferedBlockDispatcher: (params) =>
-        dispatchReplyWithBufferedBlockDispatcherCore(publicChannelTurn(params)),
+      dispatchReplyWithBufferedBlockDispatcher,
       createReplyDispatcherWithTyping,
       resolveEffectiveMessagesConfig,
       resolveHumanDelayConfig,
-      dispatchReplyFromConfig: (params) =>
-        (options?.dispatchReplyFromConfig ?? dispatchLowLevelChannelReplyFromConfig)(
-          publicChannelTurn(params),
-        ),
+      dispatchReplyFromConfig: async (params) => {
+        try {
+          return await (options?.dispatchReplyFromConfig ?? dispatchLowLevelChannelReplyFromConfig)(
+            publicChannelTurn(params),
+          );
+        } finally {
+          void runReplyDispatcherSettledTasks(params.dispatcher);
+        }
+      },
       withReplyDispatcher,
       settleReplyDispatcher,
       finalizeInboundContext,
@@ -438,6 +416,7 @@ export function createRuntimeChannel(options?: {
       resolveInboundDebounceMs,
     },
     commands: {
+      hasExecutableCommand,
       resolveCommandAuthorizedFromAuthorizers,
       isControlCommandMessage,
       shouldComputeCommandAuthorized,
