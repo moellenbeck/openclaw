@@ -5,6 +5,7 @@ import type { OpenClawConfig } from "openclaw/plugin-sdk/config-contracts";
 import { resetPluginRuntimeStateForTest } from "openclaw/plugin-sdk/plugin-test-runtime";
 import { createMockIncomingRequest, createMockServerResponse } from "openclaw/plugin-sdk/test-env";
 import { afterEach, expect, vi } from "vitest";
+import { a2aChannelPlugin } from "./channel.js";
 import { createA2aGatewayFixture } from "./gateway.test-support.js";
 import type { dispatchA2aInbound } from "./inbound.js";
 import type { A2aTaskStore } from "./task-store.js";
@@ -50,7 +51,6 @@ export const wireHeaders = {
   authorization: "Bearer alpha-secret",
 };
 
-// mock-isolation: Keep request timeouts driven by the test clock.
 vi.mock("node:timers", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:timers")>();
   return {
@@ -69,7 +69,6 @@ const { createdStores, dispatchers } = vi.hoisted(() => ({
     (message: Parameters<typeof dispatchA2aInbound>[0]) => Promise<void>
   >(),
 }));
-// mock-isolation: Observe the real store while exercising HTTP admission and persistence.
 vi.mock("./task-store.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./task-store.js")>();
   return {
@@ -82,7 +81,6 @@ vi.mock("./task-store.js", async (importOriginal) => {
     },
   };
 });
-// mock-isolation: Native agent execution is external I/O for the HTTP protocol owner.
 vi.mock("./inbound.js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./inbound.js")>()),
   dispatchA2aInbound: async (message: Parameters<typeof dispatchA2aInbound>[0]) =>
@@ -98,8 +96,6 @@ afterEach(async () => {
   resetPluginRuntimeStateForTest();
   vi.restoreAllMocks();
 });
-
-const { a2aChannelPlugin } = await import("./channel.js");
 
 export async function startHttpHarness(options?: {
   terminalStore?: ReturnType<typeof createTerminalStoreFixture>;
@@ -142,6 +138,8 @@ export async function startHttpHarness(options?: {
     endpoint: string;
     body?: string;
     token?: string | null;
+    headers?: Record<string, string>;
+    socket?: { remoteAddress?: string; encrypted?: boolean };
   }) => {
     const request = createMockIncomingRequest(dispatch.body === undefined ? [] : [dispatch.body]);
     request.method = dispatch.method;
@@ -155,8 +153,14 @@ export async function startHttpHarness(options?: {
             "content-length": String(Buffer.byteLength(dispatch.body)),
           }),
       ...(dispatch.token ? { authorization: `Bearer ${dispatch.token}` } : {}),
+      ...dispatch.headers,
     };
-    Object.defineProperty(request.socket, "remoteAddress", { value: "127.0.0.1" });
+    Object.defineProperty(request.socket, "remoteAddress", {
+      value: dispatch.socket?.remoteAddress ?? "127.0.0.1",
+    });
+    if (dispatch.socket?.encrypted) {
+      Object.defineProperty(request.socket, "encrypted", { value: true });
+    }
 
     const response = createMockServerResponse();
     const events = new EventEmitter();
@@ -178,8 +182,8 @@ export async function startHttpHarness(options?: {
 
   return {
     baseUrl,
-    runtime,
     signal: controller.signal,
+    runtime,
     stop: async () => {
       controller.abort();
       await lifecycle;
@@ -187,7 +191,10 @@ export async function startHttpHarness(options?: {
     taskStore,
     handler,
     onDispatch,
-    get: (endpoint: string) => dispatchRequest({ method: "GET", endpoint }),
+    get: (
+      endpoint: string,
+      dispatch?: Pick<Parameters<typeof dispatchRequest>[0], "headers" | "socket">,
+    ) => dispatchRequest({ method: "GET", endpoint, ...dispatch }),
     post: (body: unknown, token: string | null = "alpha-secret") =>
       dispatchRequest({
         method: "POST",

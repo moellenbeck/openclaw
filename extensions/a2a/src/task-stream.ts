@@ -6,14 +6,12 @@ import { isTerminalTask, type A2aTaskStore } from "./task-store.js";
 const MAX_FRAME_BYTES = 1024 * 1024;
 const STREAM_LIFETIME_MS = 120_000;
 
-/** Observes one accepted Task. Disconnects and slow readers never own its execution. */
 export function streamA2aTask(params: {
   response: ServerResponse;
   id: string | number | null;
   task: A2aTaskRecord;
   store: A2aTaskStore;
   signal: AbortSignal;
-  isCurrent: () => boolean;
   release: () => void;
 }): void {
   const { response, id, task, store, signal } = params;
@@ -39,7 +37,6 @@ export function streamA2aTask(params: {
     close();
     response.destroy();
   };
-  // This also bounds a socket stuck while flushing its terminal update.
   const deadline = setTimeout(abort, STREAM_LIFETIME_MS);
   deadline.unref();
   const frame = (result: unknown) => {
@@ -63,25 +60,12 @@ export function streamA2aTask(params: {
     if (closed) {
       return;
     }
-    // Account teardown can trail runtime-config publication. Recheck the captured
-    // peer credential before any fresh write, including a delayed drain snapshot.
-    try {
-      if (!params.isCurrent()) {
-        abort();
-        return;
-      }
-    } catch {
-      abort();
-      return;
-    }
     if (blocked) {
-      // Retain one latest-state marker, never a queue of provider chunks.
       dirty = true;
       return;
     }
     try {
       const terminal = isTerminalTask(task);
-      // An empty final must also retract a prior preview in subscribers' Task snapshots.
       if (snapshot || (terminal && task.artifacts.length === 0)) {
         write(frame({ task }));
       } else {
@@ -111,7 +95,6 @@ export function streamA2aTask(params: {
         end();
       }
     } catch {
-      // A refused frame does not replace the independently retained Task result.
       response.end(
         `data: ${JSON.stringify({
           jsonrpc: "2.0",
@@ -126,7 +109,6 @@ export function streamA2aTask(params: {
     blocked = false;
     if (dirty) {
       dirty = false;
-      // A full snapshot replaces any missed intermediate artifact updates.
       send(true);
     }
   }

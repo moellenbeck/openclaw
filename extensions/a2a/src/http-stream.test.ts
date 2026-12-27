@@ -139,7 +139,7 @@ it("bounds stream admission before new work and rejects streaming batches", asyn
 });
 
 it.each(["peer removed", "channel disabled", "token rotated"] as const)(
-  "revokes an existing stream after %s before the channel restart tail",
+  "keeps an admitted stream through %s until channel stop",
   async (change) => {
     const harness = await startHttpHarness({ onDispatch: async () => {} });
     await withServer(
@@ -166,23 +166,30 @@ it.each(["peer removed", "channel disabled", "token rotated"] as const)(
           } else {
             channel.peers!.alpha!.token = "replacement-secret";
           }
-          // The runtime owner has published; account teardown has not reached its abort yet.
           vi.mocked(harness.runtime.config.current).mockReturnValue(candidate);
           expect(harness.signal.aborted).toBe(false);
           const next = reader.read().then(
             (value) => (value.done ? "closed" : new TextDecoder().decode(value.value)),
             () => "closed",
           );
-          harness.taskStore.update(taskId, "must not reach the revoked stream");
-          expect(await next).toBe("closed");
+          harness.taskStore.update(taskId, "preview for the admitted subscription");
+          expect(await next).toContain("preview for the admitted subscription");
           expect(harness.taskStore.get(taskId, "alpha")?.status.state).toBe("TASK_STATE_WORKING");
           await expectReply(harness.post(taskRequest(taskId)), { error: expect.any(String) }, 401);
-          await harness.taskStore.complete(taskId, "independent final answer");
           if (change === "token rotated") {
             await expectReply(harness.post(taskRequest(taskId), "replacement-secret"), {
-              result: { id: taskId, status: { state: "TASK_STATE_COMPLETED" } },
+              result: { id: taskId, status: { state: "TASK_STATE_WORKING" } },
             });
           }
+          const closed = reader.read().then(
+            (value) => value.done,
+            () => true,
+          );
+          const settled = harness.taskStore.wait(harness.taskStore.get(taskId, "alpha")!, 120_000);
+          await harness.stop();
+          expect(await closed).toBe(true);
+          expect((await settled).status.state).toBe("TASK_STATE_FAILED");
+          expect(harness.taskStore.get(taskId, "alpha")).toBeUndefined();
         } finally {
           await reader.cancel().catch(() => {});
         }

@@ -10,7 +10,7 @@ import { streamA2aTask } from "./task-stream.js";
 
 afterEach(() => vi.useRealTimers());
 
-async function fixture(isCurrent = () => true) {
+async function fixture() {
   vi.useFakeTimers();
   const store = new A2aTaskStore(createTerminalStoreFixture(), createPendingStoreFixture());
   const task = store.create("slow-context", "peer", "original-message");
@@ -34,7 +34,6 @@ async function fixture(isCurrent = () => true) {
     task,
     store,
     signal: controller.signal,
-    isCurrent,
     release,
   });
   return { store, task, response, write, destroy, controller, release };
@@ -63,18 +62,17 @@ it("coalesces blocked writes into the latest original Task and retains its final
   await store.stop();
 });
 
-it.each(["disconnect", "deadline", "revocation"])(
+it.each(["disconnect", "deadline", "channel abort"])(
   "releases a %s subscription without cancelling execution",
   async (kind) => {
-    let current = true;
-    const { store, task, response, write, release } = await fixture(() => current);
+    const { store, task, response, write, release, controller } = await fixture();
     if (kind === "disconnect") {
       response.emit("close");
     } else if (kind === "deadline") {
       await vi.advanceTimersByTimeAsync(120_000);
     } else {
       store.update(task.id, "private preview waiting for drain");
-      current = false;
+      controller.abort();
       response.emit("drain");
     }
     expect(release).toHaveBeenCalledOnce();

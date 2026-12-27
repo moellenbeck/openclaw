@@ -109,8 +109,6 @@ export class A2aTaskStore {
       this.#terminalTasks.set(task.id, finishedAt);
     }
     this.#pruneTerminalTasks();
-    // Failed cleanup can outlive terminal retention and a later use of the same
-    // message ID. Retained results and the newest admission own replay identity.
     const pending = (await this.pendingStore.entries()).toSorted(
       (left, right) => right.createdAt - left.createdAt,
     );
@@ -177,8 +175,6 @@ export class A2aTaskStore {
       return undefined;
     }
     task.status = { state: "TASK_STATE_WORKING", timestamp: new Date().toISOString() };
-    // Admission must survive a crash before any agent turn or successful response.
-    // Keep an uncertain acknowledgement fenced until restart reconciles storage.
     const admission = (async () => {
       try {
         await this.pendingStore.register(task.id, {
@@ -222,7 +218,6 @@ export class A2aTaskStore {
       return task;
     }
     const terminal = { ...task };
-    // Previews never become a final answer merely because execution returned no text.
     terminal.artifacts = [];
     if (text?.trim()) {
       terminal.artifacts = [
@@ -239,7 +234,6 @@ export class A2aTaskStore {
     return this.#finishTask(task, terminal);
   }
 
-  /** Native, already-sanitized cumulative preview; final persistence remains completion-owned. */
   update(taskId: string, text: string | undefined): void {
     const task = this.#tasks.get(taskId);
     if (
@@ -250,7 +244,6 @@ export class A2aTaskStore {
     ) {
       return;
     }
-    // Bound transient previews independently of the final result's existing storage limits.
     const previous = task.artifacts[0]?.parts[0];
     if (
       Buffer.byteLength(text) > 512 * 1024 ||
@@ -280,9 +273,7 @@ export class A2aTaskStore {
     for (const observe of this.#observers.get(task.id) ?? []) {
       try {
         observe(task);
-      } catch {
-        // A transport observer cannot change the execution or durable terminal result.
-      }
+      } catch {}
     }
   }
 
@@ -357,12 +348,8 @@ export class A2aTaskStore {
       return existing;
     }
     const finishedAt = Date.now();
-    // The keyed owner breaks same-millisecond eviction ties by key. Keep those
-    // keys in finish order without changing the original completion time.
     this.#lastFinishKey = Math.max(finishedAt, this.#lastFinishKey + 1);
     const key = `${String(this.#lastFinishKey).padStart(16, "0")}:${task.id}`;
-    // Unknown acknowledgements may have committed; retain their rejection so
-    // dispatch/shutdown cannot overwrite a possibly durable answer.
     const write = (async () => {
       await this.#starts.get(task.id);
       let persisted = false;
@@ -382,8 +369,6 @@ export class A2aTaskStore {
         if (!isDefiniteStorageRefusal(error)) {
           throw error;
         }
-        // These errors prove the write was refused, not ambiguously committed.
-        // Even an oversized deduplication key must leave an observable outcome.
         terminal.status = {
           state: "TASK_STATE_FAILED",
           timestamp: new Date().toISOString(),
@@ -415,8 +400,6 @@ export class A2aTaskStore {
     try {
       await this.pendingStore.delete(taskId);
     } catch (error) {
-      // The terminal result already committed. Restart can retry this cleanup;
-      // losing the answer to a cleanup error would conceal that known outcome.
       logError(`A2A pending task cleanup failed: ${String(error)}`);
     }
   }
