@@ -58,6 +58,7 @@ import { createQaBusState } from "../../bus-state.js";
 import { createQaStateBackedTransportAdapter } from "../../qa-transport.js";
 import { readQaScenarioById } from "../../scenario-catalog.js";
 import { createTelegramQaTransportAdapter } from "./adapter.runtime.js";
+import { resolveTelegramQaScenarioIds } from "./scenario-selection.js";
 import type { TelegramUserbotUpdate } from "./userbot-driver.runtime.js";
 
 type AdapterContext = Parameters<typeof createTelegramQaTransportAdapter>[0];
@@ -345,6 +346,23 @@ it("maps, filters, edits, and resets native messages under lease health", async 
   expect(() => readMessages()).toThrow("Telegram userbot is closed.");
 });
 
+it("uses only the primary chat and tester for the release selection on a shared lease", async () => {
+  const scenarioIds = resolveTelegramQaScenarioIds({ providerMode: "mock-openai" });
+  mocks.acquireQaCredentialLease.mockResolvedValueOnce(lease(identityCredential));
+  await using adapter = await createAdapter({}, { scenarioIds });
+  expectOnce(mocks.userbotStart, mocks.restoreCredential);
+  const primary = mocks.userbotStart.mock.calls[0]![0];
+  expect(primary).toMatchObject({ role: "primary", chatId: credential.groupId });
+  expect(primary.observeChatIds).toBeUndefined();
+  const account = sutConfig(adapter);
+  expect(account?.allowFrom).toEqual([credential.testerUserId]);
+  expect(Object.keys(account?.groups ?? {})).toEqual([credential.groupId]);
+  await expect(prepareFlow(adapter, { requireParticipantIdentityFixture: true })).rejects.toThrow(
+    "requires distinct participants",
+  );
+  expect(identityCredential.participants).toHaveLength(1);
+});
+
 it("keeps DM, group, forum, and mixed leased participants distinct", async () => {
   mocks.acquireQaCredentialLease.mockResolvedValueOnce(lease(identityCredential));
   const sends = [100, 101].map((senderId) =>
@@ -357,7 +375,9 @@ it("keeps DM, group, forum, and mixed leased participants distinct", async () =>
   );
   const updates = observeParticipants(sends);
   const state = createQaBusState();
-  const adapter = await createAdapter(state);
+  const adapter = await createAdapter(state, {
+    scenarioIds: ["telegram-help-command", "telegram-participant-identity-inspection"],
+  });
   try {
     const scenario = readQaScenarioById("telegram-participant-identity-inspection");
     await expect(prepareFlow(adapter, scenario.execution.config)).resolves.toMatchObject({
@@ -391,7 +411,6 @@ it("keeps DM, group, forum, and mixed leased participants distinct", async () =>
       "101",
     ]);
     const update = nativeMessage();
-    // Deliver a late DM reply after two other native conversations have sent.
     const [primaryUpdate, secondUpdate] = updates;
     if (!primaryUpdate || !secondUpdate) {
       throw new Error("Expected both leased participant observers to start.");
@@ -563,6 +582,67 @@ it.each([
     expect(fs.existsSync(mocks.createStateRoot.mock.results.at(-1)?.value)).toBe(false);
   }
 });
+
+it.each(["primary", "participant"] as const)(
+  "reports the %s startup phase and cleans owned resources after early driver exit",
+  async (role) => {
+    const root = mocks.createStateRoot();
+    const participantRoot = path.join(root, "participant");
+    fs.mkdirSync(participantRoot);
+    const roots = [root, participantRoot];
+    mocks.createStateRoot.mockImplementation(() => roots.shift() ?? root);
+    mocks.acquireQaCredentialLease.mockResolvedValueOnce(lease(identityCredential));
+    const script = path.join(root, "failed-driver.py");
+    const diagnostic = JSON.stringify({
+      type: "startup",
+      phase: "selected-chat",
+      method: "loadChats",
+      outcome: "timeout",
+    });
+    fs.writeFileSync(
+      script,
+      [
+        "import sys",
+        "print('x' * 5000, file=sys.stderr)",
+        `print(${JSON.stringify(diagnostic)}, file=sys.stderr)`,
+        "print('Timed out waiting for loadChats', file=sys.stderr)",
+        "sys.exit(1)",
+      ].join("\n"),
+    );
+    const actual = await vi.importActual<typeof import("./userbot-driver.runtime.js")>(
+      "./userbot-driver.runtime.js",
+    );
+    let starts = 0;
+    mocks.userbotStart.mockImplementation(async (params) => {
+      starts += 1;
+      if (starts !== (role === "primary" ? 1 : 2)) {
+        return driver(mocks.userbotSend);
+      }
+      return await actual.TelegramUserbotDriver.start({ ...params, userDriverPath: script });
+    });
+    let failure: unknown;
+    try {
+      await createAdapter();
+    } catch (error) {
+      failure = error;
+    }
+    expect(failure).toBeInstanceOf(Error);
+    const message = String(failure);
+    expect(message).toContain(`Telegram userbot (role=${role}) exited before cleanup (1)`);
+    expect(message).toContain('"phase":"selected-chat"');
+    expect(message).toContain('"method":"loadChats","outcome":"timeout"');
+    expect(message).toContain("Timed out waiting for loadChats");
+    expect(message.length).toBeLessThan(4300);
+    expect(mocks.userbotSend).not.toHaveBeenCalled();
+    expect(mocks.userbotClose).toHaveBeenCalledTimes(role === "participant" ? 1 : 0);
+    expectOnce(mocks.proxyClose, mocks.heartbeatStop, mocks.leaseRelease);
+    expect(mocks.proxyClose.mock.invocationCallOrder[0]).toBeLessThan(
+      mocks.leaseRelease.mock.invocationCallOrder[0]!,
+    );
+    expect(fs.existsSync(root)).toBe(false);
+    expect(fs.existsSync(participantRoot)).toBe(false);
+  },
+);
 
 it("retains a quarantined lease after stopping the userbot and proxy", async () => {
   mocks.shouldRetainQaGatewayCredentialLease.mockResolvedValueOnce(true);

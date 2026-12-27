@@ -12,6 +12,8 @@ import {
   defineChannelMessageAdapter,
   waitUntilAbort,
 } from "openclaw/plugin-sdk/channel-outbound";
+import type { OpenClawConfig } from "openclaw/plugin-sdk/config-contracts";
+import { isTrustedProxyAddress } from "openclaw/plugin-sdk/core";
 import { channelReadyPatch, channelStoppedPatch } from "openclaw/plugin-sdk/gateway-runtime";
 import { sendJsonNoStore as writeJsonResponse } from "openclaw/plugin-sdk/http-response-runtime";
 import type { PluginRuntime } from "openclaw/plugin-sdk/runtime-store";
@@ -52,7 +54,6 @@ import type { ResolvedA2aChannelAccount } from "./types.js";
 
 const MAX_REQUEST_BODY_BYTES = 1024 * 1024;
 const MAX_RESPONSE_BODY_BYTES = 1024 * 1024;
-// This cap stays enforced when an operator disables the per-peer rate limit.
 const MAX_BATCH_REQUESTS = 30;
 const DEFAULT_REPLY_TIMEOUT_MS = 120_000;
 const DEFAULT_RATE_LIMIT_PER_MINUTE = 30;
@@ -81,8 +82,6 @@ function writeRpcResponse(
   const bounded = Array.isArray(value)
     ? value.map((entry) => createRpcError(entry.id, -32000, errorMessage))
     : createRpcError(value.id, -32000, errorMessage);
-  // Request IDs can consume nearly the entire inbound budget. Drop correlation
-  // only when an already-oversized response's replacement still cannot fit.
   const fallback = boundedJsonUtf8Bytes(bounded, MAX_RESPONSE_BODY_BYTES).complete
     ? bounded
     : Array.isArray(bounded)
@@ -91,13 +90,18 @@ function writeRpcResponse(
   writeJsonResponse(response, 200, fallback);
 }
 
-function resolveRequestOrigin(request: IncomingMessage): string {
-  const encrypted = "encrypted" in request.socket && request.socket.encrypted;
+function resolveRequestOrigin(request: IncomingMessage, trustedProxies?: string[]): string {
+  const forwardedProto = request.headers["x-forwarded-proto"];
+  const secure =
+    ("encrypted" in request.socket && request.socket.encrypted) ||
+    (typeof forwardedProto === "string" &&
+      forwardedProto.trim().toLowerCase() === "https" &&
+      isTrustedProxyAddress(request.socket.remoteAddress, trustedProxies));
+  const scheme = secure ? "https" : "http";
   try {
-    return new URL(`${encrypted ? "https" : "http"}://${request.headers.host ?? "localhost"}`)
-      .origin;
+    return new URL(`${scheme}://${request.headers.host ?? "localhost"}`).origin;
   } catch {
-    return `${encrypted ? "https" : "http"}://localhost`;
+    return `${scheme}://localhost`;
   }
 }
 
@@ -168,11 +172,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
     },
     status: createComputedAccountStatusAdapter<ResolvedA2aChannelAccount>({
       defaultRuntime: createDefaultChannelRuntimeState(DEFAULT_ACCOUNT_ID),
-      /**
-       * Surfaces peers that config loading left unusable because a `${VAR}` credential
-       * reference did not resolve. Without this the only signal is one startup log line,
-       * while the remote peer just sees a bare 401 or a refused send.
-       */
       collectStatusIssues: (accounts) => {
         const issues: ChannelStatusIssue[] = [];
         for (const entry of accounts) {
@@ -180,7 +179,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
           if (!account) {
             continue;
           }
-          // A fully withheld channel reports configured=false, so only enabled accounts are skipped here.
           const accountId = resolveEnabledConfiguredAccountId(account) ?? account.accountId;
           if (account.enabled === false || typeof accountId !== "string" || !accountId) {
             continue;
@@ -215,7 +213,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
         configured: account.configured,
         extra: {
           peerCount: Object.keys(account.config.peers ?? {}).length,
-          // Names only: these peers stay unavailable until their token variable is set.
           ...(account.unresolvedPeers.length > 0
             ? { unresolvedPeers: account.unresolvedPeers }
             : {}),
@@ -228,7 +225,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
     gateway: {
       startAccount: async (ctx) => {
         const { account } = ctx;
-        const config = ctx.cfg;
         if (!account.configured) {
           throw new Error(`A2A channel is not configured for account "${account.accountId}"`);
         }
@@ -242,6 +238,8 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
         });
 
         const runtime = getA2aChannelRuntime();
+        // SAFETY: config.current() returns the Gateway's published host-validated config.
+        const currentConfig = () => runtime.config.current() as OpenClawConfig;
         const a2aConfig = account.config;
         const version = runtime.version;
         // SAFETY: Gateway injects its full runtime despite the narrowed public contract.
@@ -253,17 +251,22 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
         await store.restore();
         const unregisterRoutes: Array<() => void> = [];
         function createAgentCard(request: IncomingMessage) {
-          // listAgentIds reads both the canonical `agents.entries` roster and the legacy
-          // `agents.list` projection; reading either shape directly publishes a
-          // skill-less card to every peer whose operator configured the other one.
           const exposed = a2aConfig.exposeAgents;
+          const config = currentConfig();
           const agentIds = listAgentIds(config).filter(
             (agentId) => !exposed?.length || exposed.includes(agentId),
           );
           const instanceName =
             (agentIds[0] ? resolveAgentConfig(config, agentIds[0])?.name?.trim() : undefined) ||
             "OpenClaw";
-          const advertisedOrigin = a2aConfig.advertisedUrl ?? resolveRequestOrigin(request);
+          let advertisedOrigin = a2aConfig.advertisedUrl;
+          if (advertisedOrigin == null) {
+            const trustedProxies = config.gateway?.trustedProxies;
+            advertisedOrigin = resolveRequestOrigin(
+              request,
+              trustedProxies ? [...trustedProxies] : undefined,
+            );
+          }
           return {
             name: instanceName,
             description: "OpenClaw agent gateway using the Agent2Agent protocol.",
@@ -281,9 +284,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
             },
             defaultInputModes: ["text/plain"],
             defaultOutputModes: ["text/plain"],
-            // AgentSkill.description is spec-required. Operator-authored agent
-            // descriptions are deliberately not published here: the card is served
-            // unauthenticated, so only the agent id crosses the discovery boundary.
             skills: agentIds.map((agentId) => ({
               id: agentId,
               name: agentId,
@@ -379,8 +379,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                       "Message contextId does not match the referenced task",
                     );
                   }
-                  // A context-only follow-up starts new work; a task reference must never
-                  // silently allocate a replacement for an active or terminal task.
                   throw new A2aProtocolError(
                     -32004,
                     "Task continuation is not supported; omit taskId and reuse contextId to start a new task",
@@ -394,11 +392,10 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                 );
                 const started = await store.start(task.id);
                 if (started && !ctx.abortSignal.aborted) {
-                  // Reserve detached work before the HTTP request releases its admission root.
                   void runDetachedWebhookWork(async () => {
                     await dispatchA2aInbound({
                       account,
-                      config,
+                      config: currentConfig(),
                       channelRuntime,
                       store,
                       taskId: task.id,
@@ -406,7 +403,7 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
                       messageId,
                       peerName,
                       text,
-                      abortSignal: ctx.abortSignal,
+                      signal: ctx.abortSignal,
                     });
                   })
                     .catch((error: unknown) => store.fail(task.id, error))
@@ -469,7 +466,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
               readConfig: () => runtime.config.current(),
               signal: ctx.abortSignal,
             };
-            // Reject unauthenticated uploads before spending the body-read budget.
             if (!authenticateA2aPeer(authentication)) {
               writeJsonResponse(response, 401, {
                 error: "Unauthorized; configure channels.a2a.peers with a matching Bearer token",
@@ -481,7 +477,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
             try {
               body = await readRequestBodyWithLimit(request, {
                 maxBytes: MAX_REQUEST_BODY_BYTES,
-                // Defer destruction so the rejection below reaches the peer before the close.
                 destroyOnLimit: false,
               });
             } catch (error) {
@@ -512,8 +507,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
               return true;
             }
 
-            // This is the work admission boundary. Rotation before it denies the
-            // request; later rotation governs new requests, not this operation.
             const peerName = authenticateA2aPeer(authentication);
             if (!peerName) {
               writeJsonResponse(response, 401, {
@@ -568,9 +561,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
 
           for (const routePath of a2aGatewayRoutePaths) {
             unregisterRoutes.push(
-              // A2A owns fixed global paths on a single account, so a duplicate
-              // registration means a stale or conflicting owner. Fail loudly instead
-              // of replacing a live handler (GHSA-RQP8-Q22P-5J9Q).
               registerPluginHttpRoute({
                 path: routePath,
                 auth: "plugin",
@@ -587,8 +577,6 @@ export const a2aChannelPlugin: ChannelPlugin<ResolvedA2aChannelAccount> = create
           ctx.setStatus(channelReadyPatch({ accountId: account.accountId }));
           await waitUntilAbort(ctx.abortSignal);
         } finally {
-          // Stop admission before releasing blocked responses; otherwise shutdown can
-          // admit a task after its lifecycle-owned waiters and timers were cleared.
           for (const unregister of unregisterRoutes.toReversed()) {
             unregister();
           }

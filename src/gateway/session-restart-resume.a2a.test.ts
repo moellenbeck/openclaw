@@ -49,10 +49,10 @@ it.for(["crash", "graceful-marker"] as const)(
       });
       assert(receipt, "A2A input was not accepted");
       if (mode === "graceful-marker") {
-        const captured = await captureSessionQueuedInputsForRestart(target);
+        const captured = await captureSessionQueuedInputsForRestart(target, [target]);
         captured.preserve();
       }
-      receipt.finish("interrupted");
+      receipt.finish("interrupted", "failed");
       await receipt.settled?.();
       const database = openOpenClawAgentDatabase({ agentId: "main" });
       database.db
@@ -72,7 +72,7 @@ it.for(["crash", "graceful-marker"] as const)(
       if (mode === "graceful-marker") {
         replaceSessionEntrySync(target, {
           ...loadExactSessionEntry(target)!.entry,
-          resumeAfterRestart: { queuedInputIds: [receipt.inputId] },
+          resumeAfterRestart: { sourceRunId: "original-a2a-run" },
         });
       }
       const resume = vi.spyOn(sessionEvents, "enqueueSessionEventForHost").mockReturnValue({
@@ -108,7 +108,7 @@ it.for(["crash", "graceful-marker"] as const)(
       } finally {
         resume.mockRestore();
         dispatch.mockRestore();
-        receipt.finish("cancelled");
+        receipt.finish("cancelled", "failed");
         await receipt.settled?.();
       }
     }),

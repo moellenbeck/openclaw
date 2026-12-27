@@ -16,7 +16,6 @@ function readPeerToken(config: RuntimeConfig, peerName: string): string | undefi
   return channel.peers?.[peerName]?.token;
 }
 
-/** Authenticate a new request; admitted work retains only the peer identity. */
 export function authenticateA2aPeer(params: {
   authorization: string | undefined;
   accountId: string;
@@ -24,7 +23,6 @@ export function authenticateA2aPeer(params: {
   signal: AbortSignal;
 }): string | undefined {
   const { accountId, readConfig, signal } = params;
-  // A2A publishes one default account. Another owner must never borrow its credentials.
   if (accountId !== DEFAULT_ACCOUNT_ID || signal.aborted) {
     return undefined;
   }
