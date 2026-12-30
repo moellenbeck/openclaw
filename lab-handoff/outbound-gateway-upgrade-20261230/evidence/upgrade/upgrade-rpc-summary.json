@@ -1,0 +1,22 @@
+{
+  "proof": {
+    "from": "2026.12.21",
+    "to": "c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+    "peerUnchanged": true,
+    "configPreserved": true,
+    "doctorRepeated": true,
+    "sessionId": "8f6883ff-7ea9-42c1-a293-30e6cb6798c7",
+    "historyMessages": 4,
+    "historyPreserved": true
+  },
+  "historyExactlyEqual": true,
+  "historyMessageCount": 4,
+  "rawOutputSha256": {
+    "upgrade-history-before.stdout": "e7b49863cae92a553a7293aba7b699e9867b1128cb000a0fb62a2e7209c7521e",
+    "upgrade-history-after.stdout": "dc3f07a2b48d699363371b670c758bfadec6cb45f11b77975d91aa429df0868d",
+    "upgrade-sessions-before.stdout": "235dff1086fb780e04c36e0423abc70661d91964d48e46afaa65b426291a7ce3",
+    "upgrade-sessions-after.stdout": "ae6ae1ffc1b89605fbd6a67c2240a9ad59b653c29a6f2666bc788fb72f9ce07c",
+    "upgrade-doctor.stdout": "115acc6a85df3f0d0d3a89d73c44d5aed45951b53e22a625d9d1fcea419cb37d",
+    "upgrade-doctor-repeat.stdout": "affc1c1e319a40ea62ef5c8146a3167b842e8d95b529e38b609cb6012777b8cd"
+  }
+}

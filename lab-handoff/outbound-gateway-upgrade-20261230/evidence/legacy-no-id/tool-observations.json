@@ -1,0 +1,180 @@
+[
+  {
+    "nonce": "3ac5cb0a-2698-4439-926c-d927a61c0ea4",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-1",
+    "readAvailable": true,
+    "allowed": false,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "channel",
+      "contextId",
+      "deliveryStatus",
+      "mediaDelivered",
+      "mediaUrl",
+      "messageId",
+      "ok",
+      "payloadOutcomes",
+      "readAvailable",
+      "result",
+      "taskId",
+      "to",
+      "via"
+    ]
+  },
+  {
+    "nonce": "29e89f7d-3184-4526-a71b-294aebfeca4c",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-1",
+    "readAvailable": false,
+    "allowed": true,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "contextId",
+      "inputRequired",
+      "state",
+      "taskId",
+      "terminal",
+      "text",
+      "to"
+    ]
+  },
+  {
+    "nonce": "2522430a-f324-4f37-87e1-e23d8dac29ba",
+    "toolCalls": 1,
+    "readAvailable": false,
+    "allowed": false,
+    "denied": true,
+    "error": true,
+    "resultKeys": [
+      "error",
+      "status",
+      "tool"
+    ]
+  },
+  {
+    "nonce": "58d2418f-2b8a-4734-a616-62e81c3f76fa",
+    "toolCalls": 1,
+    "readAvailable": false,
+    "allowed": false,
+    "denied": true,
+    "error": true,
+    "resultKeys": [
+      "error",
+      "status",
+      "tool"
+    ]
+  },
+  {
+    "nonce": "0a31a372-38c5-4b7e-98d8-9df1ffb48378",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-2",
+    "readAvailable": true,
+    "allowed": false,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "channel",
+      "contextId",
+      "deliveryStatus",
+      "mediaDelivered",
+      "mediaUrl",
+      "messageId",
+      "ok",
+      "payloadOutcomes",
+      "readAvailable",
+      "result",
+      "taskId",
+      "to",
+      "via"
+    ]
+  },
+  {
+    "nonce": "13e1dd7c-d4f7-42ad-ad07-f42ef21d0ea3",
+    "toolCalls": 1,
+    "readAvailable": false,
+    "allowed": false,
+    "denied": true,
+    "error": true,
+    "resultKeys": [
+      "error",
+      "status",
+      "tool"
+    ]
+  },
+  {
+    "nonce": "a3722f5a-5f8a-44af-b147-bb86f5e66c14",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-2",
+    "readAvailable": false,
+    "allowed": true,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "contextId",
+      "inputRequired",
+      "state",
+      "taskId",
+      "terminal",
+      "text",
+      "to"
+    ]
+  },
+  {
+    "nonce": "3763836e-2262-4b84-a009-bdbd876c7685",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-3",
+    "readAvailable": true,
+    "allowed": false,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "channel",
+      "contextId",
+      "deliveryStatus",
+      "mediaDelivered",
+      "mediaUrl",
+      "messageId",
+      "ok",
+      "payloadOutcomes",
+      "readAvailable",
+      "result",
+      "taskId",
+      "to",
+      "via"
+    ]
+  },
+  {
+    "nonce": "7d1bad68-0044-4b61-9bb9-a2e39af90080",
+    "toolCalls": 1,
+    "taskId": "synthetic-remote-task-3",
+    "readAvailable": false,
+    "allowed": true,
+    "denied": false,
+    "error": false,
+    "resultKeys": [
+      "contextId",
+      "inputRequired",
+      "state",
+      "taskId",
+      "terminal",
+      "text",
+      "to"
+    ]
+  },
+  {
+    "nonce": "b214de87-8849-435f-a9ff-b9d99a4ec923",
+    "toolCalls": 1,
+    "readAvailable": false,
+    "allowed": false,
+    "denied": true,
+    "error": true,
+    "resultKeys": [
+      "error",
+      "status",
+      "tool"
+    ]
+  }
+]

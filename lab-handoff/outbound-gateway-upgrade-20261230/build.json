@@ -1,0 +1,107 @@
+{
+  "head": "c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+  "image": "sha256:49a6ef9836520ab2e6942e17ad5291effcd3e4baf8ed556dc2d778840faf03c2",
+  "baseImage": "docker.io/library/node:24.22.1-trixie@sha256:e8bc2eedd0e82fb45a4d9a68aff03d1fbe478fc5794a67d7dc06b72a2caaa2ec",
+  "build": {
+    "command": [
+      "docker",
+      "exec",
+      "--workdir",
+      "/work",
+      "079a60c45f7229333f804e704324f4e26397274a5a22638ab5500589d528d97b",
+      "env",
+      "GIT_COMMIT=c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+      "pnpm",
+      "build"
+    ],
+    "exitCode": 0,
+    "seconds": 288.091
+  },
+  "sourceBefore": {
+    "commit": "c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+    "archiveSha256": "8577463ea5d0503404093a34f3fa221c3bdcf1cc5cba55a4360b12ea8049c5e7",
+    "checked": 71038,
+    "mismatches": []
+  },
+  "sourceAfter": {
+    "commit": "c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+    "archiveSha256": "8577463ea5d0503404093a34f3fa221c3bdcf1cc5cba55a4360b12ea8049c5e7",
+    "checked": 71038,
+    "mismatches": []
+  },
+  "toolchain": "v24.22.1\n12.15.0\nLinux aarch64\n",
+  "sourceManifestSha256": "16a94ff9b9f15c26cdf3b8d88cd11dac3764888796a24c987821a2e4b5b2be16",
+  "stable": {
+    "package": {
+      "name": "openclaw",
+      "version": "2026.12.21",
+      "gitHead": null,
+      "dist": {
+        "shasum": "be0c9936c40226d55c8ea4527aa6b6f53fe4909e",
+        "tarball": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.21.tgz",
+        "fileCount": 20901,
+        "integrity": "sha512-+Yx0FFD8/CSCXBvWAU6N4GCFBD1w7L0tQYNkcWv0u7vsW2CzVFXrcsRVI7HdeLxSYA4rhm/M/apg41J0r+bCjQ==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCMxTCMpatz/y5w+QzR/IPPoeWqVT4mptTMjecZvtpSJAIhAOo1v2oFpbnCMkMNTOIjboqMzU3api7FZauU0X/ZlFOg",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIQCAPI6WEUOIyWvSPmSPAGJjUS7hVJcuTBobx+sqLCYEbgIgANEBsDUHDuWFSKpSddnTxCJFaqFOSEX9PwyLh0sWvec=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/openclaw@2026.12.21",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 256394632
+      },
+      "engines": {
+        "node": ">=24.16.0 <25 || >=26.1.0"
+      }
+    },
+    "versionOutput": "OpenClaw 2026.12.21 (65b513a)",
+    "install": {
+      "command": [
+        "docker",
+        "exec",
+        "--workdir",
+        "/work",
+        "079a60c45f7229333f804e704324f4e26397274a5a22638ab5500589d528d97b",
+        "npm",
+        "install",
+        "--prefix",
+        "/home/node/stable",
+        "--no-audit",
+        "--no-fund",
+        "/tmp/stable.tgz"
+      ],
+      "exitCode": 0,
+      "seconds": 48.413
+    },
+    "dependencyLockSha256": "e99c49955bc27c4fc6f03bc85c24ad78306d8c67c70609b627c0e76b9019c843"
+  },
+  "freshCandidateInstall": {
+    "command": [
+      "docker",
+      "exec",
+      "--workdir",
+      "/work",
+      "079a60c45f7229333f804e704324f4e26397274a5a22638ab5500589d528d97b",
+      "env",
+      "CI=true",
+      "pnpm",
+      "install",
+      "--frozen-lockfile"
+    ],
+    "exitCode": 0,
+    "seconds": 40.665
+  },
+  "buildContainerCleanup": {
+    "exitCode": 0,
+    "stderr": ""
+  }
+}

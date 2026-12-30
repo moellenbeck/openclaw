@@ -1,0 +1,84 @@
+{
+  "head": "c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+  "image": "sha256:49a6ef9836520ab2e6942e17ad5291effcd3e4baf8ed556dc2d778840faf03c2",
+  "fullBuildPassed": true,
+  "sourceFilesVerified": 71038,
+  "runs": {
+    "v1": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 36.721,
+      "peerMethods": {
+        "SendMessage": 3,
+        "GetTask": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    },
+    "legacy": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 34.362,
+      "peerMethods": {
+        "SendMessage": 3,
+        "message/send": 3,
+        "GetTask": 4,
+        "tasks/get": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    },
+    "legacy-no-id": {
+      "success": true,
+      "nativeTurns": 10,
+      "modelCalls": 20,
+      "seconds": 36.337,
+      "peerMethods": {
+        "SendMessage": 3,
+        "message/send": 3,
+        "GetTask": 4,
+        "tasks/get": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    },
+    "upgrade": {
+      "success": true,
+      "nativeTurns": 12,
+      "modelCalls": 24,
+      "seconds": 74.551,
+      "peerMethods": {
+        "SendMessage": 4,
+        "message/send": 4,
+        "GetTask": 4,
+        "tasks/get": 4
+      },
+      "oldKeyReused": true,
+      "newRun": true,
+      "sameSessionId": true,
+      "changedLifecycleRevision": true,
+      "postResetDeniedPeerRequests": 0,
+      "newTaskReadSucceeded": true,
+      "restartChecked": true
+    }
+  },
+  "ownedBuildAndRuntimeContainersRemoved": 5,
+  "upgradeFrom": "npm openclaw@2026.12.21"
+}

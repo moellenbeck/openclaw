@@ -1,0 +1,500 @@
+{
+  "variant": "candidate",
+  "protocol": "v1",
+  "upgrade": false,
+  "sourceCommit": "c31ca408eb8efb5fbe8ea36251352e2ea721dd55",
+  "startedAt": "2026-12-30T16:40:57.991Z",
+  "stages": [
+    {
+      "name": "fresh-state-initialized",
+      "at": "2026-12-30T16:41:09.440Z"
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-30T16:41:15.336Z",
+      "pid": 166
+    },
+    {
+      "name": "originating-send",
+      "at": "2026-12-30T16:41:17.557Z",
+      "peer": "alpha",
+      "nonce": "152a9320-c314-4169-8719-ee017d5e632b",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-1",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaDelivered",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:17.220Z",
+        "toolName": "message",
+        "action": "send",
+        "taskId": null,
+        "idempotencyKey": null,
+        "runId": "66ab5780-ff74-4696-a897-2b6be0475058",
+        "toolCallId": "proof-tool-1",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": false
+      }
+    },
+    {
+      "name": "originating-read",
+      "at": "2026-12-30T16:41:17.870Z",
+      "peer": "alpha",
+      "nonce": "7e0dc0f0-3b64-458a-910d-b45352bd2f16",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-1",
+      "readAvailable": false,
+      "allowed": true,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "contextId",
+        "inputRequired",
+        "state",
+        "taskId",
+        "terminal",
+        "text",
+        "to"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:17.795Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-1",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+        "runId": "b29084a8-4e54-44dd-b9e6-d320944f5ac7",
+        "toolCallId": "proof-tool-3",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": false
+      }
+    },
+    {
+      "name": "foreign-session-denied",
+      "at": "2026-12-30T16:41:18.182Z",
+      "peer": "alpha",
+      "nonce": "7b2b6141-b691-48eb-92dc-d9a485ef03b9",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:18.047Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-1",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+        "runId": "fe6753af-71ed-434f-bb70-b81b629519fa",
+        "toolCallId": "proof-tool-5",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:foreign-b669b157-0d5a-43a8-9eb5-66b33d3bf606",
+        "sessionId": "75f7e913-87ca-47e7-be44-e2fb726cd346",
+        "errorReported": true
+      }
+    },
+    {
+      "name": "foreign-session-denied-zero-peer-io",
+      "at": "2026-12-30T16:41:18.182Z",
+      "delta": 0
+    },
+    {
+      "name": "foreign-peer-denied",
+      "at": "2026-12-30T16:41:18.645Z",
+      "peer": "beta",
+      "nonce": "c6ec37b8-9e35-4343-8b9b-315642c63328",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:18.496Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-1",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+        "runId": "c8404773-c9e2-40e6-b90b-450c76240368",
+        "toolCallId": "proof-tool-7",
+        "sessionKey": "agent:main:a2a:default:direct:beta:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "0747c448-caaa-4dad-bb7d-4bf4ebb31c8a",
+        "errorReported": true
+      }
+    },
+    {
+      "name": "foreign-peer-denied-zero-peer-io",
+      "at": "2026-12-30T16:41:18.645Z",
+      "delta": 0
+    },
+    {
+      "name": "independent-source-send",
+      "at": "2026-12-30T16:41:18.953Z",
+      "peer": "alpha",
+      "nonce": "c0dfb486-5dd1-4164-a829-b00df362468a",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-2",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaDelivered",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:18.834Z",
+        "toolName": "message",
+        "action": "send",
+        "taskId": null,
+        "idempotencyKey": null,
+        "runId": "c314a07a-f50e-4c0d-9a18-fcd3c2e4d08d",
+        "toolCallId": "proof-tool-9",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-control-d0353d05-4145-4a56-8d29-aadf3b7c6a37",
+        "sessionId": "bab74c91-eefc-4742-b30e-3e1cc8d4d35c",
+        "errorReported": false
+      }
+    },
+    {
+      "name": "real-reset-preserved-id-changed-revision",
+      "at": "2026-12-30T16:41:20.929Z",
+      "before": {
+        "key": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "lifecycleRevision": null
+      },
+      "after": {
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "lifecycleRevision": "f532d29d-f4f4-45cf-9533-297238b12a2e"
+      }
+    },
+    {
+      "name": "post-reset-old-task-same-key-denied",
+      "at": "2026-12-30T16:41:21.238Z",
+      "peer": "alpha",
+      "nonce": "1705bf02-a4d6-4afb-8a76-c592b3324281",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:21.185Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-1",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+        "runId": "10c73859-675b-46a6-91ac-b7997d5e52c6",
+        "toolCallId": "proof-tool-11",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": true
+      }
+    },
+    {
+      "name": "post-reset-old-task-same-key-denied-zero-peer-io",
+      "at": "2026-12-30T16:41:21.238Z",
+      "delta": 0
+    },
+    {
+      "name": "previous-read-key-reused-in-new-turn",
+      "at": "2026-12-30T16:41:21.238Z",
+      "previous": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:17.795Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-1",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+        "runId": "b29084a8-4e54-44dd-b9e6-d320944f5ac7",
+        "toolCallId": "proof-tool-3",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": false
+      },
+      "afterReset": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:21.185Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-1",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+        "runId": "10c73859-675b-46a6-91ac-b7997d5e52c6",
+        "toolCallId": "proof-tool-11",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": true
+      },
+      "keyUnchanged": true,
+      "sessionIdUnchanged": true,
+      "newRun": true,
+      "peerIoDelta": 0
+    },
+    {
+      "name": "post-reset-turn-retained-reset-identity",
+      "at": "2026-12-30T16:41:21.922Z"
+    },
+    {
+      "name": "explicit-operator-reconciliation-allowed",
+      "at": "2026-12-30T16:41:24.470Z"
+    },
+    {
+      "name": "independent-source-read-after-reset",
+      "at": "2026-12-30T16:41:25.467Z",
+      "peer": "alpha",
+      "nonce": "639ead47-7050-4231-87dd-bcb660ea1cb8",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-2",
+      "readAvailable": false,
+      "allowed": true,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "contextId",
+        "inputRequired",
+        "state",
+        "taskId",
+        "terminal",
+        "text",
+        "to"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:25.289Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-2",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-2",
+        "runId": "8145bc45-1208-4a07-816d-b738730b3cb4",
+        "toolCallId": "proof-tool-13",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-control-d0353d05-4145-4a56-8d29-aadf3b7c6a37",
+        "sessionId": "bab74c91-eefc-4742-b30e-3e1cc8d4d35c",
+        "errorReported": false
+      }
+    },
+    {
+      "name": "post-reset-new-send",
+      "at": "2026-12-30T16:41:25.964Z",
+      "peer": "alpha",
+      "nonce": "46a8792b-3912-4ddd-b532-e9308fa3f84c",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-3",
+      "readAvailable": true,
+      "allowed": false,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "channel",
+        "contextId",
+        "deliveryStatus",
+        "mediaDelivered",
+        "mediaUrl",
+        "messageId",
+        "ok",
+        "payloadOutcomes",
+        "readAvailable",
+        "result",
+        "taskId",
+        "to",
+        "via"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:25.886Z",
+        "toolName": "message",
+        "action": "send",
+        "taskId": null,
+        "idempotencyKey": null,
+        "runId": "3cdbe2d8-de30-449b-b591-a3181e9af45e",
+        "toolCallId": "proof-tool-15",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": false
+      }
+    },
+    {
+      "name": "post-reset-new-read",
+      "at": "2026-12-30T16:41:26.278Z",
+      "peer": "alpha",
+      "nonce": "f56c99dc-c532-4f51-9a7e-77d3e068b0c8",
+      "toolCalls": 1,
+      "taskId": "synthetic-remote-task-3",
+      "readAvailable": false,
+      "allowed": true,
+      "denied": false,
+      "error": false,
+      "resultKeys": [
+        "contextId",
+        "inputRequired",
+        "state",
+        "taskId",
+        "terminal",
+        "text",
+        "to"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:26.079Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-3",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-3",
+        "runId": "ab5d9b1f-e620-448c-b64b-fa92ecd9422e",
+        "toolCallId": "proof-tool-17",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": false
+      }
+    },
+    {
+      "name": "gateway-stopped-for-restart",
+      "at": "2026-12-30T16:41:26.885Z",
+      "exit": {
+        "code": 0,
+        "signal": null
+      }
+    },
+    {
+      "name": "gateway-ready",
+      "at": "2026-12-30T16:41:32.520Z",
+      "pid": 419
+    },
+    {
+      "name": "post-restart-old-task-denied",
+      "at": "2026-12-30T16:41:34.209Z",
+      "peer": "alpha",
+      "nonce": "604ef8ba-b54e-47eb-94d4-5e184a51f54d",
+      "toolCalls": 1,
+      "readAvailable": false,
+      "allowed": false,
+      "denied": true,
+      "error": true,
+      "resultKeys": [
+        "error",
+        "status",
+        "tool"
+      ],
+      "hook": {
+        "phase": "after",
+        "at": "2026-12-30T16:41:34.042Z",
+        "toolName": "message",
+        "action": "read",
+        "taskId": "synthetic-remote-task-3",
+        "idempotencyKey": "synthetic-read-key:synthetic-remote-task-3",
+        "runId": "9a0dcb5a-ba13-472a-969d-1590682dbc9e",
+        "toolCallId": "proof-tool-19",
+        "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+        "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+        "errorReported": true
+      }
+    },
+    {
+      "name": "post-restart-old-task-denied-zero-peer-io",
+      "at": "2026-12-30T16:41:34.209Z",
+      "delta": 0
+    }
+  ],
+  "success": true,
+  "beforeReset": {
+    "key": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+    "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+    "lifecycleRevision": null
+  },
+  "afterReset": {
+    "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+    "lifecycleRevision": "f532d29d-f4f4-45cf-9533-297238b12a2e"
+  },
+  "readKeyProof": {
+    "previous": {
+      "phase": "after",
+      "at": "2026-12-30T16:41:17.795Z",
+      "toolName": "message",
+      "action": "read",
+      "taskId": "synthetic-remote-task-1",
+      "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+      "runId": "b29084a8-4e54-44dd-b9e6-d320944f5ac7",
+      "toolCallId": "proof-tool-3",
+      "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+      "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+      "errorReported": false
+    },
+    "afterReset": {
+      "phase": "after",
+      "at": "2026-12-30T16:41:21.185Z",
+      "toolName": "message",
+      "action": "read",
+      "taskId": "synthetic-remote-task-1",
+      "idempotencyKey": "synthetic-read-key:synthetic-remote-task-1",
+      "runId": "10c73859-675b-46a6-91ac-b7997d5e52c6",
+      "toolCallId": "proof-tool-11",
+      "sessionKey": "agent:main:a2a:default:direct:alpha:reset-owner-f2f31269-c627-4d7d-a55a-073b4cdd7baf",
+      "sessionId": "2589ce9b-e270-43d8-a621-4e039278d86d",
+      "errorReported": true
+    },
+    "keyUnchanged": true,
+    "sessionIdUnchanged": true,
+    "newRun": true,
+    "peerIoDelta": 0
+  },
+  "gatewayExit": {
+    "code": 0,
+    "signal": null
+  },
+  "modelCalls": 20,
+  "peerCounters": {
+    "sends": 3,
+    "gets": 4,
+    "rejectedNegotiations": 0,
+    "requests": 7
+  },
+  "keyObservationBoundary": "documented before_tool_call rewrite and after_tool_call observation; native message tool preserves the supplied key into message.action",
+  "finishedAt": "2026-12-30T16:41:34.712Z",
+  "wallTimeMs": 36721
+}

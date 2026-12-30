@@ -1,0 +1,31 @@
+{
+  "name": "openclaw",
+  "version": "2026.12.21",
+  "gitHead": null,
+  "dist": {
+    "shasum": "be0c9936c40226d55c8ea4527aa6b6f53fe4909e",
+    "tarball": "https://registry.npmjs.org/openclaw/-/openclaw-2026.12.21.tgz",
+    "fileCount": 20901,
+    "integrity": "sha512-+Yx0FFD8/CSCXBvWAU6N4GCFBD1w7L0tQYNkcWv0u7vsW2CzVFXrcsRVI7HdeLxSYA4rhm/M/apg41J0r+bCjQ==",
+    "signatures": [
+      {
+        "sig": "MEYCIQCMxTCMpatz/y5w+QzR/IPPoeWqVT4mptTMjecZvtpSJAIhAOo1v2oFpbnCMkMNTOIjboqMzU3api7FZauU0X/ZlFOg",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEUCIQCAPI6WEUOIyWvSPmSPAGJjUS7hVJcuTBobx+sqLCYEbgIgANEBsDUHDuWFSKpSddnTxCJFaqFOSEX9PwyLh0sWvec=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/openclaw@2026.12.21",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 256394632
+  },
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  }
+}
